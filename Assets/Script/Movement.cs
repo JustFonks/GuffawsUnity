@@ -1,0 +1,50 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class Movement : MonoBehaviour
+{
+    public float speed = 6f;
+    public float jumpSpeed = 8f;
+    public LayerMask groundLayer;
+    public bool canMove = true;
+
+    private Rigidbody2D rb;
+    private Collider2D col;
+
+    private Animator anim;
+    private SpriteRenderer sr;
+    void Start()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        col = GetComponent<Collider2D>();
+
+        anim = GetComponent<Animator>();
+        sr = GetComponent<SpriteRenderer>();
+    }
+
+    void Update()
+    {
+        if (!canMove)
+        {
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+            anim.SetFloat("Speed", 0f);
+            return;
+        }
+
+        Keyboard kb = Keyboard.current;
+        if (kb == null) return;
+
+        float x = 0f;
+        if (kb.aKey.isPressed) x -= 1f;
+        if (kb.dKey.isPressed) x += 1f;
+
+        float y = rb.linearVelocity.y;
+        if (kb.spaceKey.wasPressedThisFrame && col.IsTouchingLayers(groundLayer))
+            y = jumpSpeed;
+
+        rb.linearVelocity = new Vector2(x * speed, y);
+
+        anim.SetFloat("Speed", Mathf.Abs(x));
+        if (x != 0) sr.flipX = x < 0;
+    }
+}

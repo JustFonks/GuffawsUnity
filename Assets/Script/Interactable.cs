@@ -1,0 +1,62 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+using TMPro;
+
+public class Interactable : MonoBehaviour
+{
+    public GameObject prompt;
+    public GameObject popup;
+    public Movement player;
+
+    [Header("Só para as pistas do puzzle (deixar vazio nos outros)")]
+    public PuzzleRoom room;
+    public int digitIndex;   // 0, 1 ou 2: qual dígito do código esta pista mostra
+
+    private bool playerNear;
+
+    void Start()
+    {
+        prompt.SetActive(false);
+        popup.SetActive(false);
+    }
+
+    void Update()
+    {
+        Keyboard kb = Keyboard.current;
+
+        if (popup == null || prompt == null || player == null) return;
+
+        if (!playerNear || kb == null) return;
+
+        if (kb.eKey.wasPressedThisFrame)
+        {
+            bool open = !popup.activeSelf;
+
+            // Se esta pista está ligada ao puzzle, escreve o dígito no popup partilhado
+            if (open && room != null)
+            {
+                popup.GetComponentInChildren<TMP_Text>(true).text =
+                    "Dígito " + (digitIndex + 1) + ": " + room.Code[digitIndex] + "\n\nPress E to close";
+            }
+
+            popup.SetActive(open);
+            prompt.SetActive(!open);
+            player.canMove = !open;
+        }
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (!other.CompareTag("Player")) return;
+        playerNear = true;
+        if (prompt != null) prompt.SetActive(true);
+    }
+
+    void OnTriggerExit2D(Collider2D other)
+    {
+        if (!other.CompareTag("Player")) return;
+        playerNear = false;
+        if (prompt != null) prompt.SetActive(false);   // só mexe se ainda existir
+        if (popup != null) popup.SetActive(false);
+    }
+}
