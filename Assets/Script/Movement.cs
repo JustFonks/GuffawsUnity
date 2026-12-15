@@ -5,6 +5,10 @@ public class Movement : MonoBehaviour
 {
     public float speed = 6f;
     public float jumpSpeed = 8f;
+
+    public float gravity = 3f;       // gravidade a subir
+    public float fallGravity = 5f;   // gravidade a cair (mais forte)
+
     public LayerMask groundLayer;
     public bool canMove = true;
 
@@ -41,6 +45,8 @@ public class Movement : MonoBehaviour
         float y = rb.linearVelocity.y;
         if (kb.spaceKey.wasPressedThisFrame && col.IsTouchingLayers(groundLayer))
             y = jumpSpeed;
+        if (kb.spaceKey.wasReleasedThisFrame && y > 0f) y *= 0.5f;
+        rb.gravityScale = (y < 0f) ? fallGravity : gravity;
 
         rb.linearVelocity = new Vector2(x * speed, y);
 
