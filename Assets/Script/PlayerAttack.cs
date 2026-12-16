@@ -12,11 +12,17 @@ public class PlayerAttack : MonoBehaviour
     private float nextAttack;
     private float facing = 1f;          // 1 = direita, -1 = esquerda
 
+    private Animator anim;
+    void Start()
+    {
+        anim = GetComponent<Animator>();
+    }
     void Update()
     {
         Keyboard kb = Keyboard.current;
         Mouse mouse = Mouse.current;
         if (kb == null || mouse == null) return;
+        if (!movement.canMove) return;
 
         // Guarda para que lado o jogador está virado (A/D)
         if (kb.aKey.isPressed) facing = -1f;
@@ -34,6 +40,7 @@ public class PlayerAttack : MonoBehaviour
 
     void Attack()
     {
+        anim.SetTrigger("Attack");
         // Zona à volta do jogador (acerta nos dois lados)
         Vector2 point = transform.position;
         Debug.Log("[JOGADOR] Atacou. Zona em " + point + " com raio " + radius);
