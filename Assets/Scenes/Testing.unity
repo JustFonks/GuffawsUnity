@@ -912,6 +912,10 @@ MonoBehaviour:
   attackRange: 2.5
   damage: 1
   attackCooldown: 1
+  windupTime: 0.5
+  lungeTime: 0.15
+  lungeSpeed: 8
+  windupColor: {r: 1, g: 0.3, b: 0.3, a: 1}
 --- !u!114 &96127776
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1007,7 +1011,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 5645376118125285892, guid: 55830548fe0cd474e8362675e3dffe8e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: bfe7e98e5c5d1fe43a88b5367a1d096e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 1
   m_FlipY: 0
@@ -1026,7 +1030,7 @@ Transform:
   m_GameObject: {fileID: 96127774}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 47.304, y: -2.14, z: 0}
+  m_LocalPosition: {x: 47.304, y: -0.81, z: 0}
   m_LocalScale: {x: 0.39310125, y: 0.40292877, z: 0.2620675}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1067,17 +1071,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.22371042, y: 0}
+  m_Offset: {x: 0, y: -2.5742335}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 6.54, y: 10}
+    oldSize: {x: 17.48, y: 16.79}
     newSize: {x: 1, y: 2}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 6.092579, y: 10}
+  m_Size: {x: 5, y: 11.270524}
   m_EdgeRadius: 0
 --- !u!1 &119566143
 GameObject:
@@ -3077,7 +3081,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7841050747246315261, guid: a710c8189b4a798408f044f0cff97907, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 11edace59880c704892bf48cec077b10, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -3114,7 +3118,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 121c57b9e3db8a742a231e20d80652bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Movement
-  speed: 6
+  speed: 5.2
   jumpSpeed: 11
   gravity: 3
   fallGravity: 5
@@ -3218,7 +3222,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0}
-    oldSize: {x: 5.3680615, y: 5.41}
+    oldSize: {x: 5.3677344, y: 5.41}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -4010,7 +4014,7 @@ RectTransform:
   m_GameObject: {fileID: 1035954435}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.031533234, y: 0.030183671, z: 0.017848998}
+  m_LocalScale: {x: 0.042683385, y: 0.04085662, z: 0.024160404}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 220349523}
@@ -4018,7 +4022,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0.37467, y: 3.65}
+  m_AnchoredPosition: {x: -0.10213, y: 0.89}
   m_SizeDelta: {x: 100, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1035954437
