@@ -1,0 +1,18 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class MainMenu : MonoBehaviour
+{
+    public string gameScene = "Testing";
+
+    public void Play()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(gameScene);
+    }
+
+    public void Quit()
+    {
+        Application.Quit();   // só funciona numa build, não no Editor
+    }
+}
