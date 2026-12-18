@@ -28,6 +28,9 @@ public class Movement : MonoBehaviour
 
     void Update()
     {
+        anim.SetBool("Grounded", col.IsTouchingLayers(groundLayer));
+        anim.SetFloat("VelY", rb.linearVelocity.y);
+
         if (!canMove)
         {
             rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
