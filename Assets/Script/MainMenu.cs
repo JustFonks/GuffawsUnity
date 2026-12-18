@@ -15,4 +15,10 @@ public class MainMenu : MonoBehaviour
     {
         Application.Quit();   // só funciona numa build, não no Editor
     }
+
+    public void LoadScene(string sceneName)
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(sceneName);
+    }
 }
