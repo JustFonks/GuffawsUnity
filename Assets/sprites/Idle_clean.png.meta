@@ -103,9 +103,9 @@ TextureImporter:
       name: Idle_clean_0
       rect:
         serializedVersion: 2
-        x: 223
+        x: 201
         y: 0
-        width: 94
+        width: 92
         height: 292
       alignment: 0
       pivot: {x: 0, y: 0}
