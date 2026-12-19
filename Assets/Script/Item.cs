@@ -24,12 +24,14 @@ public class Item : MonoBehaviour
         {
             other.GetComponent<PlayerAttack>().damage += 1;
             Notificacao.Instance.Mostrar("UPGRADE: +1 DE DANO", new Color(1f, 0.5f, 0f));
+            if (Inventory.Instance != null) Inventory.Instance.AddUpgrade("dano", "Dano", new Color(1f, 0.5f, 0f));
             Debug.Log("[ITEM] Apanhou +1 de dano. Dano atual: " + other.GetComponent<PlayerAttack>().damage);
         }
         else
         {
             other.GetComponent<Health>().Heal(1);
             Notificacao.Instance.Mostrar("UPGRADE: +1 DE VIDA", Color.green);
+            if (Inventory.Instance != null) Inventory.Instance.AddUpgrade("vida", "Vida", Color.green);
             Debug.Log("[ITEM] Apanhou +1 de vida.");
         }
 

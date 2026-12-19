@@ -26,7 +26,7 @@ public class Interactable : MonoBehaviour
 
         if (popup == null || prompt == null || player == null) return;
 
-        if (!playerNear || kb == null) return;
+        if (!playerNear || kb == null || InventoryUI.IsOpen) return;
 
         if (kb.eKey.wasPressedThisFrame)
         {
