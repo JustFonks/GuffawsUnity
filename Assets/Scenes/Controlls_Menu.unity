@@ -540,8 +540,8 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2813689602151649722, guid: 2da0bf3b90b06894cba741f10cf633df, type: 3}
       propertyPath: m_text
-      value: "A / D  -  Andar\r\nEspa\xE7o  -  Saltar\r\nBot\xE3o esquerdo do rato 
-        -  Atacar\r\nE  -  Interagir (pistas e cofre)\r\n\r\n\n\r\nObjetivo: resolve
+      value: "A / D  -  Andar\r\nEspa\xE7o  -  Saltar\r\nLMB  -  Atacar\r\nE  - 
+        Interagir (pistas e cofre)\nI - Abrir Invent\xE1rio\r\n\n\r\nObjetivo: resolve
         o puzzle, derrota os inimigos e sai da sala."
       objectReference: {fileID: 0}
     - target: {fileID: 5975626944160215316, guid: 2da0bf3b90b06894cba741f10cf633df, type: 3}
