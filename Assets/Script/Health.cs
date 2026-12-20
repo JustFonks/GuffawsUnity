@@ -38,6 +38,14 @@ public class Health : MonoBehaviour
         if (current <= 0) Die();
     }
 
+    // Usado pelo RoomInfo: nos loops os inimigos ficam com mais vida
+    public void ScaleMaxHealth(float mult)
+    {
+        maxHealth = Mathf.CeilToInt(maxHealth * mult);
+        current = maxHealth;
+        UpdateText();
+    }
+
     public void Heal(int amout)
     {
         current = Mathf.Min(current + amout, maxHealth); // não deixa passar de maxHealth
@@ -71,8 +79,8 @@ public class Health : MonoBehaviour
         else
         {
             if (dropPrefab != null)
-                Instantiate(dropPrefab, transform.position, Quaternion.identity);   // larga o item onde morreu
+                Instantiate(dropPrefab, transform.position, Quaternion.identity, transform.parent);   // larga o item onde morreu
             Destroy(gameObject);
         }                                         
     }
-}
+}

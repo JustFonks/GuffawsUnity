@@ -2,11 +2,16 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
 
+public enum PopupKind { Clue, Safe }
+
 public class Interactable : MonoBehaviour
 {
     public GameObject prompt;
-    public GameObject popup;
-    public Movement player;
+    public GameObject popup;          // nas salas (prefabs) fica vazio: vem do GameRefs
+    public Movement player;           // idem
+
+    [Header("Qual popup partilhado abrir (só se 'popup' estiver vazio)")]
+    public PopupKind popupKind;
 
     [Header("Só para as pistas do puzzle (deixar vazio nos outros)")]
     public PuzzleRoom room;
@@ -16,6 +21,16 @@ public class Interactable : MonoBehaviour
 
     void Start()
     {
+        if (player == null) player = GameRefs.Instance.player;
+        if (popup == null)
+            popup = (popupKind == PopupKind.Clue) ? GameRefs.Instance.cluePopup : GameRefs.Instance.safePopup;
+
+        if (room == null && popupKind == PopupKind.Clue)
+        {
+            RoomInfo info = GetComponentInParent<RoomInfo>();
+            if (info != null) room = info.GetComponentInChildren<PuzzleRoom>();
+        }
+
         prompt.SetActive(false);
         popup.SetActive(false);
     }

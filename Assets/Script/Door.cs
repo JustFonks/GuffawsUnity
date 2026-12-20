@@ -1,55 +1,69 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
+
+public enum DoorType { Next, Loop, Finish }
 
 public class Door : MonoBehaviour
 {
-    public Transform player;          // arrastem o Player para aqui
-    public float margin = 1.5f;       // distância além da porta a partir da qual ela fecha
-
-    // Opcionais: mudar a câmara para a sala seguinte quando a porta fecha
-    public CameraFollows cam;
-    public Collider2D nextRoomBounds;
+    public DoorType type = DoorType.Next;   // Next = sala seguinte, Loop = voltar ao início (mais difícil), Finish = fim da demo
+    public bool startsOpen;                 // ligar na sala inicial
+    public GameObject prompt;               // o "E" por cima da porta (opcional)
+    public Color openColor = Color.green;   // cor da porta quando abre
+    public Door alsoOpen;                   // outra porta que abre ao mesmo tempo (o RoomInfo preenche)
 
     private bool isOpen;
-    private bool sealedForever;
-    private float entrySide;          // lado da porta de onde o jogador veio (-1 ou 1)
-
-    private Color originalColor;
+    private bool playerNear;
+    private SpriteRenderer sr;
+    private Collider2D col;
 
     void Awake()
     {
-        originalColor = GetComponent<SpriteRenderer>().color;  
+        sr = GetComponent<SpriteRenderer>();
+        col = GetComponent<Collider2D>();
+
+        if (type == DoorType.Loop)
+            GetComponent<Collider2D>().isTrigger = true;
     }
 
+    void Start()
+    {
+        if (prompt != null) prompt.SetActive(false);
+        if (startsOpen) Open();
+    }
+
+    // Chamado pelo CombatRoom / PuzzleRoom quando a sala fica resolvida
     public void Open()
     {
-        if (sealedForever) return;
-
+        if (isOpen) return;
         isOpen = true;
-        // Guarda de que lado da porta o jogador está agora (o lado da sala que acabou de resolver)
-        entrySide = Mathf.Sign(player.position.x - transform.position.x);
 
-        GetComponent<Collider2D>().enabled = false;           // deixa o jogador passar
-        GetComponent<SpriteRenderer>().color = Color.green;   // feedback visual
+        col.isTrigger = true;      // o jogador deixa de bater na porta e passa a poder entrar
+        sr.color = openColor;      // feedback visual
+
+        if (alsoOpen != null && alsoOpen.gameObject.activeInHierarchy) alsoOpen.Open();
     }
 
     void Update()
     {
-        if (!isOpen || sealedForever) return;
+        if (!isOpen || !playerNear) return;
+        if (RunManager.Instance == null || !RunManager.Instance.CanInteract) return;
 
-        // Distância do jogador à porta, com sinal (positivo = lado de entrada)
-        float side = (player.position.x - transform.position.x) * entrySide;
+        Keyboard kb = Keyboard.current;
+        if (kb != null && kb.eKey.wasPressedThisFrame)
+            RunManager.Instance.UseDoor(type);
+    }
 
-        // Passou para o outro lado e já está afastado da porta: fecha para sempre
-        if (side < -margin)
-        {
-            sealedForever = true;
-            isOpen = false;
-            GetComponent<Collider2D>().enabled = true;             // volta a bloquear
-            GetComponent<SpriteRenderer>().color = originalColor;
+    void OnTriggerStay2D(Collider2D other)
+    {
+        if (!isOpen || !other.CompareTag("Player")) return;
+        playerNear = true;
+        if (prompt != null) prompt.SetActive(true);
+    }
 
-            // Se já houver sala seguinte, a câmara passa a mostrá-la
-            if (cam != null && nextRoomBounds != null)
-                cam.roomBounds = nextRoomBounds;
-        }
+    void OnTriggerExit2D(Collider2D other)
+    {
+        if (!other.CompareTag("Player")) return;
+        playerNear = false;
+        if (prompt != null) prompt.SetActive(false);
     }
 }

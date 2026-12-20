@@ -3,12 +3,28 @@ using TMPro;
 
 public class Safe : MonoBehaviour
 {
-    public PuzzleRoom room;
-    public TMP_InputField input;   // caixa onde o jogador escreve o código
-    public TMP_Text feedback;      // texto "Código certo/errado"
+    public static Safe Current;    // o cofre da sala atual (o botão Confirmar usa este)
+
+    public PuzzleRoom room;        // se ficar vazio, procura na própria sala
+    public TMP_InputField input;   // se ficarem vazios, vêm do GameRefs
+    public TMP_Text feedback;
     private bool solved;
 
-    // Ligado ao botão "Confirmar" (On Click)
+    void Start()
+    {
+        Current = this;
+
+        RoomInfo info = GetComponentInParent<RoomInfo>();
+        if (room == null && info != null) room = info.GetComponentInChildren<PuzzleRoom>();
+
+        if (input == null) input = GameRefs.Instance.safeInput;
+        if (feedback == null) feedback = GameRefs.Instance.safeFeedback;
+
+        input.text = "";
+        feedback.text = "Introduz Código";
+    }
+
+    // Chamado pelo GameRefs.ConfirmSafe (botão "Confirmar")
     public void Check()
     {
         if (solved) return;

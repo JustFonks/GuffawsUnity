@@ -1,0 +1,44 @@
+using UnityEngine;
+
+public enum RoomType { Start, Puzzle, Combat, Boss }
+
+// Vai na raiz de cada prefab de sala. Diz ao RunManager onde pôr o jogador e a câmara.
+public class RoomInfo : MonoBehaviour
+{
+    public RoomType type;
+    public Transform playerSpawn;   // onde o jogador aparece ao entrar
+    public Collider2D bounds;       // a caixa que limita a câmara nesta sala
+
+    [Header("Só nas salas de puzzle/combate")]
+    public Door exitDoor;           // a porta normal (para a sala seguinte)
+    public Door loopDoor;           // a porta de loop: só aparece na última sala antes do boss
+
+    // Chamado pelo RunManager quando a sala é criada
+    public void Begin(int loop, bool lastBeforeBoss)
+    {
+        if (loopDoor != null)
+        {
+            loopDoor.gameObject.SetActive(lastBeforeBoss);
+            if (lastBeforeBoss && exitDoor != null) exitDoor.alsoOpen = loopDoor;   // abrem as duas juntas
+        }
+
+        ScaleEnemies(loop);
+    }
+
+    // Cada volta (loop) deixa os inimigos mais fortes
+    void ScaleEnemies(int loop)
+    {
+        if (loop <= 0) return;
+
+        float mult = 1f + 0.5f * loop;   // +50% de vida por loop
+
+        foreach (Enemy e in GetComponentsInChildren<Enemy>())
+        {
+            e.damage += loop / 2;                    // +1 de dano a cada 2 loops
+            e.chaseSpeed *= 1f + 0.1f * loop;        // +10% de velocidade por loop
+
+            Health h = e.GetComponent<Health>();
+            if (h != null) h.ScaleMaxHealth(mult);
+        }
+    }
+}
