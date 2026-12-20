@@ -29,7 +29,7 @@ public class Item : MonoBehaviour
         }
         else
         {
-            other.GetComponent<Health>().Heal(1);
+            other.GetComponent<Health>().AddMaxHealth(1);   // +1 secção de vida máxima (e cura-a)
             Notificacao.Instance.Mostrar("UPGRADE: +1 DE VIDA", Color.green);
             if (Inventory.Instance != null) Inventory.Instance.AddUpgrade("vida", "Vida", Color.green);
             Debug.Log("[ITEM] Apanhou +1 de vida.");
@@ -37,4 +37,4 @@ public class Item : MonoBehaviour
 
         Destroy(gameObject);
     }
-}
+}

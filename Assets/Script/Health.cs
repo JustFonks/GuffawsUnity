@@ -15,9 +15,17 @@ public class Health : MonoBehaviour
     public Slider healthBar;
     public GameObject dropPrefab;
 
+    public string displayName;         // opcional: nome mostrado nas estatísticas (se vazio usa o nome do objeto)
+    public bool isBoss;                // opcional: liga no boss (também deteta "boss" no nome do objeto)
+
+    public int Current { get { return current; } }
+    public int Max { get { return maxHealth; } }
+
     private int current;
     private SpriteRenderer sr;
     private Color originalColor;
+    private bool dead;
+    private string lastSource = "";
 
     void Awake()
     {
@@ -27,8 +35,16 @@ public class Health : MonoBehaviour
         UpdateText();
     }
 
-    public void TakeDamage(int amount)
+    // source = quem causou o dano (aparece no ecrã de morte)
+    public void TakeDamage(int amount, string source = null)
     {
+        if (dead) return;
+
+        int real = Mathf.Min(amount, Mathf.Max(current, 0));
+        if (isPlayer) RunStats.damageTaken += real;
+        else RunStats.damageDealt += real;
+        if (!string.IsNullOrEmpty(source)) lastSource = source;
+
         current -= amount;
         Debug.Log(name + " vida: " + current);
 
@@ -43,6 +59,14 @@ public class Health : MonoBehaviour
     {
         maxHealth = Mathf.CeilToInt(maxHealth * mult);
         current = maxHealth;
+        UpdateText();
+    }
+
+    // Upgrade de vida: aumenta a vida máxima (mais uma secção na barra) e cura essa secção
+    public void AddMaxHealth(int amount)
+    {
+        maxHealth += amount;
+        current += amount;
         UpdateText();
     }
 
@@ -74,13 +98,23 @@ public class Health : MonoBehaviour
 
     void Die()
     {
+        if (dead) return;
+        dead = true;
+
         if (isPlayer)
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);   // reinicia a tentativa
-        else
         {
-            if (dropPrefab != null)
-                Instantiate(dropPrefab, transform.position, Quaternion.identity, transform.parent);   // larga o item onde morreu
-            Destroy(gameObject);
-        }                                         
+            // Em vez de reiniciar a cena, mostra o ecrã de morte (o RunManager trata do resto)
+            if (RunManager.Instance != null) RunManager.Instance.PlayerDied(RunStats.CleanName(lastSource));
+            else SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            return;
+        }
+
+        string type = string.IsNullOrEmpty(displayName) ? name : displayName;
+        bool boss = isBoss || name.ToLower().Contains("boss");
+        RunStats.AddKill(type, boss);
+
+        if (dropPrefab != null)
+            Instantiate(dropPrefab, transform.position, Quaternion.identity, transform.parent);   // larga o item onde morreu
+        Destroy(gameObject);
     }
-}
+}

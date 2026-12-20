@@ -29,13 +29,15 @@ public class RunManager : MonoBehaviour
     public int loop;                     // 0 = primeira volta, 1 = primeiro loop, ...
 
     // Só se pode usar uma porta quando não há transição nem popup/pausa/inventário abertos
-    public bool CanInteract { get { return !busy && player != null && player.canMove; } }
+    public bool CanInteract { get { return !busy && !ended && player != null && player.canMove; } }
 
     private Movement player;
     private List<GameObject> rooms = new List<GameObject>();   // as salas sorteadas desta volta
     private int index = -1;              // -1 = sala inicial, 0..N-1 = salas sorteadas, N = boss
     private GameObject current;
     private bool busy;
+    private bool ended;                  // a run acabou (morte ou vitória)
+    private EndScreen endScreen;
 
     void Awake()
     {
@@ -46,10 +48,34 @@ public class RunManager : MonoBehaviour
     {
         player = GetComponent<GameRefs>().player;
 
+        RunStats.Reset();
+        Time.timeScale = 1f;
+
+        // O HUD e o ecrã final são criados por código, não precisas de os montar no editor
+        if (GetComponent<GameHUD>() == null) gameObject.AddComponent<GameHUD>();
+        endScreen = GetComponent<EndScreen>();
+        if (endScreen == null) endScreen = gameObject.AddComponent<EndScreen>();
+
         if (fade != null) fade.alpha = 1f;   // começa tudo a preto e abre
 
         BuildRun();
         StartCoroutine(Load(startRoom));
+    }
+
+    void Update()
+    {
+        if (!ended) RunStats.time += Time.deltaTime;   // tempo "de jogo": a pausa não conta
+    }
+
+    // Texto para o HUD: INÍCIO, SALA 2 / 4 ou BOSS
+    public string RoomLabel
+    {
+        get
+        {
+            if (index < 0) return "INÍCIO";
+            if (index >= rooms.Count) return "BOSS";
+            return "SALA " + (index + 1) + " / " + rooms.Count;
+        }
     }
 
     // Sorteia a ordem das salas: ex. puzzle, combate, combate, puzzle
@@ -88,9 +114,17 @@ public class RunManager : MonoBehaviour
         if (busy) return;
         busy = true;
 
-        if (type == DoorType.Loop) StartCoroutine(DoLoop());
+        if (type == DoorType.Loop)
+        {
+            RunStats.roomsCleared++;
+            StartCoroutine(DoLoop());
+        }
         else if (type == DoorType.Finish) StartCoroutine(DoFinish());
-        else StartCoroutine(DoNext());
+        else
+        {
+            if (index >= 0) RunStats.roomsCleared++;   // sair da sala inicial não conta
+            StartCoroutine(DoNext());
+        }
     }
 
     IEnumerator DoNext()
@@ -118,16 +152,47 @@ public class RunManager : MonoBehaviour
     IEnumerator DoFinish()
     {
         busy = true;
+        ended = true;
+        player.canMove = false;
+        RunStats.roomsCleared++;
+
+        yield return new WaitForSecondsRealtime(0.4f);
+        ShowEnd(true, "");
+    }
+
+    // Chamado pelo Health quando o jogador morre
+    public void PlayerDied(string killer)
+    {
+        if (ended) return;
+        ended = true;
+        busy = true;
+
+        StopAllCoroutines();
         player.canMove = false;
 
-        if (Notificacao.Instance != null)
-            Notificacao.Instance.Mostrar("FIM DA DEMO - OBRIGADO POR JOGAR!", Color.white);
+        Rigidbody2D rb = player.GetComponent<Rigidbody2D>();
+        if (rb != null) rb.linearVelocity = Vector2.zero;
 
-        yield return new WaitForSecondsRealtime(2.5f);
-        yield return StartCoroutine(Fade(1f));
+        StartCoroutine(DeathSequence(killer));
+    }
 
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(menuScene);
+    // Câmara lenta curta e depois o ecrã de morte
+    IEnumerator DeathSequence(string killer)
+    {
+        Time.timeScale = 0.25f;
+        yield return new WaitForSecondsRealtime(0.9f);
+        ShowEnd(false, killer);
+    }
+
+    void ShowEnd(bool won, string killer)
+    {
+        Time.timeScale = 0f;
+        if (fade != null) fade.alpha = 0f;
+
+        GameHUD hud = GetComponent<GameHUD>();
+        if (hud != null) hud.Hide();
+
+        endScreen.Show(won, loop, RoomLabel, killer);
     }
 
     // Destroi a sala atual, cria a nova, põe lá o jogador e a câmara

@@ -92,7 +92,7 @@ public class Enemy : MonoBehaviour
         float lungeSpeed = lungeDistance / lungeTime;
         rb.linearVelocity = new Vector2(d * lungeSpeed, rb.linearVelocity.y);
         float dx = Mathf.Abs(player.position.x - transform.position.x);
-        if (dx <= attackRange * 1.3f) player.GetComponent<Health>()?.TakeDamage(damage);
+        if (dx <= attackRange * 1.3f) player.GetComponent<Health>()?.TakeDamage(damage, name);
         Debug.Log("[INIMIGO] " + name + " atacou o jogador.");
         yield return new WaitForSeconds(lungeTime);
 
@@ -135,4 +135,4 @@ public class Enemy : MonoBehaviour
         lastState = state;
         Debug.Log("[INIMIGO] " + name + " passou a " + state + " (distância: " + distance.ToString("F1") + ")");
     }
-}
+}
