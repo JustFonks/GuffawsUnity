@@ -57,6 +57,7 @@ public class Interactable : MonoBehaviour
             popup.SetActive(open);
             prompt.SetActive(!open);
             player.canMove = !open;
+            Debug.Log("[POPUP] " + name + (open ? " aberto" : " fechado"));
         }
     }
 
@@ -72,6 +73,11 @@ public class Interactable : MonoBehaviour
         if (!other.CompareTag("Player")) return;
         playerNear = false;
         if (prompt != null) prompt.SetActive(false);   // só mexe se ainda existir
-        if (popup != null) popup.SetActive(false);
+        if (popup != null && popup.activeSelf)
+        {
+            popup.SetActive(false);
+            if (player != null) player.canMove = true;   // sem isto o jogador ficava preso
+            Debug.Log("[POPUP] " + name + " fechado ao sair da zona");
+        }
     }
 }

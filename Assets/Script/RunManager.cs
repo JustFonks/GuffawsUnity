@@ -62,9 +62,41 @@ public class RunManager : MonoBehaviour
         StartCoroutine(Load(startRoom));
     }
 
+    private float stuckTimer;
+
     void Update()
     {
         if (!ended) RunStats.time += Time.deltaTime;   // tempo "de jogo": a pausa não conta
+
+        CheckStuck();
+    }
+
+    // Rede de segurança: se o jogador está bloqueado mas não há nada aberto que o justifique
+    // (popup, inventário, pausa, transição), desbloqueia-o e deixa um aviso no Player.log.
+    void CheckStuck()
+    {
+        if (ended || busy || player == null) { stuckTimer = 0f; return; }
+
+        bool legitimate = player.canMove
+            || Time.timeScale == 0f
+            || InventoryUI.IsOpen
+            || PopupOpen(GameRefs.Instance.cluePopup)
+            || PopupOpen(GameRefs.Instance.safePopup);
+
+        if (legitimate) { stuckTimer = 0f; return; }
+
+        stuckTimer += Time.unscaledDeltaTime;
+        if (stuckTimer > 0.5f)
+        {
+            Debug.LogWarning("[RUN] canMove estava preso a false sem nada aberto - desbloqueado. Sala: " + RoomLabel + ", loop " + loop);
+            player.canMove = true;
+            stuckTimer = 0f;
+        }
+    }
+
+    bool PopupOpen(GameObject popup)
+    {
+        return popup != null && popup.activeSelf;
     }
 
     // Texto para o HUD: INÍCIO, SALA 2 / 4 ou BOSS
@@ -240,6 +272,7 @@ public class RunManager : MonoBehaviour
 
         player.canMove = true;
         busy = false;
+        Debug.Log("[RUN] " + RoomLabel + " | loop " + loop + " | " + prefab.name);
     }
 
     void ShowRoomName()
