@@ -21,17 +21,17 @@ public class Enemy : MonoBehaviour
     public bool artFacesRight = true;    // liga se o desenho do inimigo olha para a DIREITA; desliga se olha para a ESQUERDA
     public float faceDeadZone = 0.3f;    // abaixo desta distância em X o inimigo não vira (evita piscar)
 
-    private Rigidbody2D rb;
-    private SpriteRenderer sr;
-    private Transform player;
-    private Vector2 startPos;
-    private float dir = 1f;              // direção da patrulha
-    private float nextAttack;
-    private bool attacking;
-    private Color baseColor;
-    private string lastState = "";
+    protected Rigidbody2D rb;
+    protected SpriteRenderer sr;
+    protected Transform player;
+    protected Vector2 startPos;
+    protected float dir = 1f;              // direção da patrulha
+    protected float nextAttack;
+    protected bool attacking;
+    protected Color baseColor;
+    protected string lastState = "";
 
-    void Start()
+    protected virtual void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
@@ -40,7 +40,7 @@ public class Enemy : MonoBehaviour
         player = GameObject.FindGameObjectWithTag("Player").transform;
     }
 
-    void Update()
+    protected virtual void Update()
     {
         if (attacking) return;   // durante o ataque, quem manda é a corrotina
 
@@ -106,7 +106,7 @@ public class Enemy : MonoBehaviour
     }
 
     // Para que lado o inimigo está virado neste momento (1 = direita, -1 = esquerda)
-    float CurrentFacing()
+    protected float CurrentFacing()
     {
         bool facingRight = artFacesRight ? !sr.flipX : sr.flipX;
         return facingRight ? 1f : -1f;
@@ -114,7 +114,7 @@ public class Enemy : MonoBehaviour
 
     // Direção (-1 ou 1) para o jogador. Se estiver quase na mesma posição em X,
     // mantém a direção atual em vez de alternar a cada frame.
-    float DirectionToPlayer()
+    protected float DirectionToPlayer()
     {
         float dx = player.position.x - transform.position.x;
         if (Mathf.Abs(dx) < faceDeadZone) return CurrentFacing();
@@ -122,17 +122,17 @@ public class Enemy : MonoBehaviour
     }
 
     // Vira o sprite para o lado d (1 = direita, -1 = esquerda), tendo em conta para onde o desenho olha
-    void Face(float d)
+    protected void Face(float d)
     {
         bool wantRight = d > 0f;
         sr.flipX = artFacesRight ? !wantRight : wantRight;
     }
 
     // Só escreve na Console quando o estado muda (patrulhar -> perseguir -> atacar)
-    void SetState(string state, float distance)
+    protected void SetState(string state, float distance)
     {
         if (state == lastState) return;
         lastState = state;
         Debug.Log("[INIMIGO] " + name + " passou a " + state + " (distância: " + distance.ToString("F1") + ")");
     }
-}
+}

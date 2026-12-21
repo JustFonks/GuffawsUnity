@@ -920,7 +920,7 @@ MonoBehaviour:
   - {fileID: 6130350743929873666, guid: 2f5e23fa57cad3d4eb39e7d1d085d05a, type: 3}
   combatRooms:
   - {fileID: 7771372448516797794, guid: 4c980380b0d298d408e80d3d97498ea8, type: 3}
-  - {fileID: 7771372448516797794, guid: 4c980380b0d298d408e80d3d97498ea8, type: 3}
+  - {fileID: 7771372448516797794, guid: 54fdf9d945fae664da3d94a0f88dc95f, type: 3}
   bossRoom: {fileID: 760219199926294850, guid: d7ad9bdf718ab1946b87d4b2c0f7e5ae, type: 3}
   puzzleCount: 2
   combatCount: 2

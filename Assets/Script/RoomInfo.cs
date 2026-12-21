@@ -16,6 +16,8 @@ public class RoomInfo : MonoBehaviour
     // Chamado pelo RunManager quando a sala é criada
     public void Begin(int loop, bool lastBeforeBoss)
     {
+        if (exitDoor == null) exitDoor = FindExitDoor();   // se o slot ficou vazio, procura a porta na sala
+
         if (loopDoor != null)
         {
             loopDoor.gameObject.SetActive(lastBeforeBoss);
@@ -23,6 +25,14 @@ public class RoomInfo : MonoBehaviour
         }
 
         ScaleEnemies(loop);
+    }
+
+    // A primeira porta da sala que não seja a de loop
+    Door FindExitDoor()
+    {
+        foreach (Door d in GetComponentsInChildren<Door>(true))
+            if (d.type != DoorType.Loop) return d;
+        return null;
     }
 
     // Cada volta (loop) deixa os inimigos mais fortes

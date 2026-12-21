@@ -90,7 +90,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c661f0d396cd6eb449ce15c75075a05c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatRoom
-  exitDoor: {fileID: 5519459835280099479}
+  exitDoor: {fileID: 0}
 --- !u!1 &1862389059397090902
 GameObject:
   m_ObjectHideFlags: 0
@@ -102,7 +102,7 @@ GameObject:
   - component: {fileID: 792901367629108695}
   - component: {fileID: 1888840657493742284}
   - component: {fileID: 552258815099483064}
-  - component: {fileID: 5519459835280099479}
+  - component: {fileID: 6428273460914150780}
   m_Layer: 0
   m_Name: Door2
   m_TagString: Untagged
@@ -219,7 +219,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.00118801, y: -0.0037079304}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -229,9 +229,9 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.5270018, y: 0.9184216}
   m_EdgeRadius: 0
---- !u!114 &5519459835280099479
+--- !u!114 &6428273460914150780
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -245,9 +245,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Door
   type: 0
   startsOpen: 0
-  prompt: {fileID: 0}
-  openColor: {r: 0, g: 1, b: 0, a: 1}
+  prompt: {fileID: 5059300919614983404}
   alsoOpen: {fileID: 0}
+  openSprite: {fileID: 0}
+  hingeLeft: 0
+  openWidth: 0.18
+  swingTime: 0.6
+  doorwayColor: {r: 0.05, g: 0.04, b: 0.04, a: 1}
+  openSound: {fileID: 0}
+  openColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!1 &1938652514157954403
 GameObject:
   m_ObjectHideFlags: 0
@@ -1595,7 +1601,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.030787468, y: -0.6213541}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -1605,7 +1611,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 8.882254, y: 14.030685}
   m_EdgeRadius: 0
 --- !u!114 &1621783643838216396
 MonoBehaviour:
@@ -1621,9 +1627,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Door
   type: 1
   startsOpen: 0
-  prompt: {fileID: 0}
-  openColor: {r: 0.6640408, g: 0.1496689, b: 0.87169814, a: 1}
+  prompt: {fileID: 643941698534601609}
   alsoOpen: {fileID: 0}
+  openSprite: {fileID: 0}
+  hingeLeft: 0
+  openWidth: 0.18
+  swingTime: 0.6
+  doorwayColor: {r: 0.12156863, g: 0.03529412, b: 0.14901961, a: 1}
+  openSound: {fileID: 0}
+  openColor: {r: 0.12156863, g: 0.03529412, b: 0.14901961, a: 1}
 --- !u!1 &5332059708171557139
 GameObject:
   m_ObjectHideFlags: 0
@@ -2063,7 +2075,7 @@ MonoBehaviour:
   type: 2
   playerSpawn: {fileID: 5218323270102189911}
   bounds: {fileID: 2952798748925915400}
-  exitDoor: {fileID: 5519459835280099479}
+  exitDoor: {fileID: 0}
   loopDoor: {fileID: 1621783643838216396}
 --- !u!1 &9013614888939697073
 GameObject:

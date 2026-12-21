@@ -13,8 +13,15 @@ public class PuzzleRoom : MonoBehaviour
         for (int i = 0; i < codeLength; i++) Code += Random.Range(0, 10);
     }
 
-    public void Solve() 
-    { 
-        exitDoor.Open(); 
+    public void Solve()
+    {
+        if (exitDoor == null)
+        {
+            RoomInfo info = GetComponentInParent<RoomInfo>();
+            if (info != null) exitDoor = info.exitDoor;   // se o slot ficou vazio, usa a porta do RoomInfo
+        }
+
+        if (exitDoor != null) exitDoor.Open();
+        else Debug.LogError("[RUN] PuzzleRoom sem porta de saída!");
     }
 }

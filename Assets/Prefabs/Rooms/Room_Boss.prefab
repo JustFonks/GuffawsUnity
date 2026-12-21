@@ -1134,7 +1134,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.0010991096, y: -0.0221304}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -1144,7 +1144,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.5229931, y: 0.9557392}
   m_EdgeRadius: 0
 --- !u!114 &758880943812191315
 MonoBehaviour:
@@ -1160,9 +1160,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Door
   type: 2
   startsOpen: 0
-  prompt: {fileID: 0}
-  openColor: {r: 0, g: 1, b: 0, a: 1}
+  prompt: {fileID: 5936693086887167077}
   alsoOpen: {fileID: 0}
+  openSprite: {fileID: 0}
+  hingeLeft: 0
+  openWidth: 0.18
+  swingTime: 0.6
+  doorwayColor: {r: 0.05, g: 0.04, b: 0.04, a: 1}
+  openSound: {fileID: 0}
+  openColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!1 &7638556836996933966
 GameObject:
   m_ObjectHideFlags: 0
