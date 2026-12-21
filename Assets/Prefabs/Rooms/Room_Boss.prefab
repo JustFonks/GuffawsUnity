@@ -312,14 +312,14 @@ RectTransform:
   m_GameObject: {fileID: 4534882047602265294}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 3.9348533, y: 6.702186, z: 6.702186}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5917422994718904688}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0.28}
+  m_AnchoredPosition: {x: 15.395, y: 27.9}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &6721133278692176641
@@ -693,8 +693,8 @@ Transform:
   m_GameObject: {fileID: 5616423914683130255}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.7, y: 0.7, z: 1}
+  m_LocalPosition: {x: 15.3, y: 25.9, z: 0}
+  m_LocalScale: {x: 4.178844, y: 7.3313055, z: 10.473294}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5917422994718904688}
@@ -748,8 +748,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0.2603773, g: 0.2603773, b: 0.2603773, a: 1}
+  m_Sprite: {fileID: -5177388603050735206, guid: 8884154dfe85442a3a3578be807dbcdf, type: 3}
+  m_Color: {r: 0.5294118, g: 0.2509804, b: 0.14117648, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -784,8 +784,8 @@ Transform:
   m_GameObject: {fileID: 5737516805309838370}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -16.873322, y: 4.78026, z: 0}
-  m_LocalScale: {x: 44, y: 14.416193, z: 1}
+  m_LocalPosition: {x: -16.873, y: 4.34, z: 0}
+  m_LocalScale: {x: 2.0270405, y: 1.7359725, z: 0.0670779}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3068448208691435875}
@@ -839,8 +839,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.3660378, g: 0.3660378, b: 0.3660378, a: 1}
+  m_Sprite: {fileID: 1852888013323925517, guid: 1452086ca913bc04ab897ce807cb9dc1, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -875,8 +875,8 @@ Transform:
   m_GameObject: {fileID: 5936693086887167077}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.007, y: -0.0009999991, z: 0}
-  m_LocalScale: {x: 0.33333334, y: 0.2, z: 1}
+  m_LocalPosition: {x: -0.204, y: -0.378, z: 0}
+  m_LocalScale: {x: 0.038710717, y: 0.02322643, z: 0.11613215}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1326822244088219076}
@@ -1034,8 +1034,8 @@ Transform:
   m_GameObject: {fileID: 7475089066594661151}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.47, y: 0.8902601, z: 0}
-  m_LocalScale: {x: 3, y: 5, z: 1}
+  m_LocalPosition: {x: -1.05, y: 1.7, z: 0}
+  m_LocalScale: {x: 8.014844, y: 7.5630136, z: 2.4666317}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5917422994718904688}
@@ -1090,12 +1090,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.5, g: 0.3281352, b: 0.18160376, a: 1}
+  m_Sprite: {fileID: 5863877909521526206, guid: 972e3d54f2151e54e9c10b7c5cb9d39f, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.52, y: 0.91}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -1138,8 +1138,8 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
-    newSize: {x: 1, y: 1}
+    oldSize: {x: 0.52, y: 0.91}
+    newSize: {x: 0.52, y: 0.91}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
@@ -1383,6 +1383,8 @@ MonoBehaviour:
   flashTime: 0.1
   healthBar: {fileID: 8677803116509106367}
   dropPrefab: {fileID: 4028971123827110168, guid: 18834339a04f4154086a9989ae16f807, type: 3}
+  displayName: 
+  isBoss: 0
 --- !u!114 &6497296198186529766
 MonoBehaviour:
   m_ObjectHideFlags: 0
