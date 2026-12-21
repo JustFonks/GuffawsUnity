@@ -319,7 +319,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 15.395, y: 27.9}
+  m_AnchoredPosition: {x: 15.27, y: 27.86}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &6721133278692176641
@@ -875,7 +875,7 @@ Transform:
   m_GameObject: {fileID: 5936693086887167077}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.204, y: -0.378, z: 0}
+  m_LocalPosition: {x: -0.597, y: 0.009, z: 0}
   m_LocalScale: {x: 0.038710717, y: 0.02322643, z: 0.11613215}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1034,7 +1034,7 @@ Transform:
   m_GameObject: {fileID: 7475089066594661151}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.05, y: 1.7, z: 0}
+  m_LocalPosition: {x: -1.05, y: 1.83, z: 0}
   m_LocalScale: {x: 8.014844, y: 7.5630136, z: 2.4666317}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1383,7 +1383,7 @@ MonoBehaviour:
   flashTime: 0.1
   healthBar: {fileID: 8677803116509106367}
   dropPrefab: {fileID: 4028971123827110168, guid: 18834339a04f4154086a9989ae16f807, type: 3}
-  displayName: 
+  displayName: Guffaw
   isBoss: 0
 --- !u!114 &6497296198186529766
 MonoBehaviour:

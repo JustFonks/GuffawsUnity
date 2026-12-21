@@ -49,8 +49,6 @@ public class PlayerAttack : MonoBehaviour
 
         foreach (var hit in Physics2D.OverlapCircleAll(point, radius))
         {
-            // Mostra tudo o que o círculo apanhou, para perceber o que está dentro da zona
-            Debug.Log("[JOGADOR] Zona apanhou: " + hit.name + " (tag: " + hit.tag + ")");
 
             if (hit.CompareTag("Enemy"))
             {
