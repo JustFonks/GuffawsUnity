@@ -1,0 +1,148 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+
+// Sustos aleatórios a meio da run: escolhe uma imagem (e um som) randomly e mostra-a de repente.
+public class JumpscareManager : MonoBehaviour
+{
+    [Header("Conteúdo")]
+    public Sprite[] images;             // as imagens possíveis (Texture Type = Sprite (2D and UI))
+    public AudioClip[] sounds;          // um som sorteado por susto
+    [Range(0f, 1f)] public float volume = 1f;
+
+    [Header("Quando aparece")]
+    public float minDelay = 45f;        // espera mínima (segundos de jogo) entre sustos
+    public float maxDelay = 150f;       // espera máxima
+    [Range(0f, 1f)] public float chance = 0.7f;   // quando chega a hora, probabilidade de realmente aparecer
+    public int minRoomsCleared = 1;     // só depois de concluir X salas (não assusta logo no início)
+    public bool skipBoss = true;        // não assusta na sala do boss
+
+    [Header("Como aparece")]
+    public float showTime = 0.7f;       // quanto tempo fica totalmente visível
+    public float fadeTime = 0.25f;      // quanto demora a desaparecer
+    public float shake = 10f;           // tremor da imagem (pixéis)
+
+    [Header("Testes")]
+    public bool testWithF9 = true;      // F9 dispara um susto (só no Editor)
+
+    private Canvas canvas;
+    private Image backdrop;
+    private Image picture;
+    private AudioSource audioSrc;
+    private float timer;
+    private int lastIndex = -1;
+    private bool playing;
+
+    void Start()
+    {
+        canvas = UIKit.MakeCanvas("Jumpscare", 90, transform, false);   // por cima do HUD, por baixo do ecrã final (100)
+
+        backdrop = UIKit.Img("Backdrop", canvas.transform, Color.black);
+        UIKit.Stretch(backdrop.rectTransform, 0f);
+
+        picture = UIKit.Img("Picture", canvas.transform, Color.white);
+        UIKit.Stretch(picture.rectTransform, 0f);
+        picture.preserveAspect = true;
+
+        canvas.gameObject.SetActive(false);
+
+        audioSrc = gameObject.AddComponent<AudioSource>();
+        audioSrc.playOnAwake = false;
+        audioSrc.spatialBlend = 0f;   // som 2D
+
+        ResetTimer();
+    }
+
+    void ResetTimer()
+    {
+        timer = Random.Range(minDelay, maxDelay);
+    }
+
+    void Update()
+    {
+#if UNITY_EDITOR
+        Keyboard kb = Keyboard.current;
+        if (testWithF9 && kb != null && kb.f9Key.wasPressedThisFrame) Trigger();
+#endif
+
+        if (playing) return;
+
+        timer -= Time.deltaTime;          // tempo de jogo: a pausa não conta
+        if (timer > 0f) return;
+        if (!CanScare()) return;          // continua à espera do momento certo
+
+        if (Random.value <= chance) Trigger();
+        ResetTimer();
+    }
+
+    // Só assusta quando o jogador está a jogar normalmente
+    bool CanScare()
+    {
+        RunManager rm = RunManager.Instance;
+        if (rm == null || !rm.CanInteract) return false;   // transição, popup, inventário, pausa ou fim de run
+        if (RunStats.roomsCleared < minRoomsCleared) return false;
+        if (skipBoss && rm.RoomLabel == "BOSS") return false;
+        return true;
+    }
+
+    public void Trigger()
+    {
+        if (playing || images == null || images.Length == 0) return;
+        StartCoroutine(Play());
+    }
+
+    IEnumerator Play()
+    {
+        playing = true;
+
+        // escolhe uma imagem diferente da última
+        int i;
+        do { i = Random.Range(0, images.Length); }
+        while (images.Length > 1 && i == lastIndex);
+        lastIndex = i;
+
+        picture.sprite = images[i];
+        SetAlpha(1f);
+        canvas.gameObject.SetActive(true);
+
+        if (sounds != null && sounds.Length > 0)
+        {
+            AudioClip clip = sounds[Random.Range(0, sounds.Length)];
+            if (clip != null) audioSrc.PlayOneShot(clip, volume);
+        }
+
+        // aparece de repente e treme
+        float t = 0f;
+        while (t < showTime)
+        {
+            t += Time.unscaledDeltaTime;
+            picture.rectTransform.anchoredPosition = Random.insideUnitCircle * shake;
+            yield return null;
+        }
+        picture.rectTransform.anchoredPosition = Vector2.zero;
+
+        // desaparece
+        t = 0f;
+        while (t < fadeTime)
+        {
+            t += Time.unscaledDeltaTime;
+            SetAlpha(1f - Mathf.Clamp01(t / fadeTime));
+            yield return null;
+        }
+
+        canvas.gameObject.SetActive(false);
+        playing = false;
+    }
+
+    void SetAlpha(float a)
+    {
+        Color c = picture.color;
+        c.a = a;
+        picture.color = c;
+
+        c = backdrop.color;
+        c.a = a;
+        backdrop.color = c;
+    }
+}
