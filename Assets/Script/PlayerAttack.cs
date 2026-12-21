@@ -41,8 +41,8 @@ public class PlayerAttack : MonoBehaviour
     void Attack()
     {
         anim.SetTrigger("Attack");
-        // Zona à volta do jogador (acerta nos dois lados)
-        Vector2 point = transform.position;
+        // Zona à frente do jogador, para o lado em que está virado
+        Vector2 point = (Vector2)transform.position + Vector2.right * facing * range;
         Debug.Log("[JOGADOR] Atacou. Zona em " + point + " com raio " + radius);
 
         bool acertou = false;
