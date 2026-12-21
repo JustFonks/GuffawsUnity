@@ -136,7 +136,7 @@ public class InventoryUI : MonoBehaviour
         ataqueTxt.text = ataquesPorSegundo.ToString("0.0");
         dpsTxt.text = (attack.damage * ataquesPorSegundo).ToString("0.0");
         alcanceTxt.text = (attack.range + attack.radius).ToString("0.0");
-        velTxt.text = player.speed.ToString("0.0");
+        velTxt.text = player.speed.ToString("0.0") + Bonus("velocidade");
         saltoTxt.text = player.jumpSpeed.ToString("0.0");
 
         RefreshSlots();

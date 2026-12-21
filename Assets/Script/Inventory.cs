@@ -22,7 +22,7 @@ public class Inventory : MonoBehaviour
         // Os 5 slots. Quando souberes os nomes dos 3 últimos, muda-os aqui.
         Criar("dano", "Dano", new Color(1f, 0.5f, 0f));
         Criar("vida", "Vida", Color.green);
-        Criar("upgrade3", "Upgrade 3", new Color(0f, 0.7f, 0.9f));
+        Criar("velocidade", "Velocidade", Color.blue);
         Criar("upgrade4", "Upgrade 4", new Color(0.7f, 0.3f, 1f));
         Criar("upgrade5", "Upgrade 5", new Color(1f, 0.9f, 0.2f));
     }

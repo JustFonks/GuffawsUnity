@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum ItemType { Damage, Heal }
+public enum ItemType { Damage, Heal, Speed }
 
 public class Item : MonoBehaviour
 {
@@ -10,10 +10,15 @@ public class Item : MonoBehaviour
     void Start()
     {
         if (randomType)
-            type = (Random.value < 0.5f) ? ItemType.Damage : ItemType.Heal;
+            type = (ItemType)Random.Range(0, 3);
 
-        // Cor para o jogador perceber qual é: laranja = dano, verde = vida
-        GetComponent<SpriteRenderer>().color = (type == ItemType.Damage) ? new Color(1f, 0.5f, 0f) : Color.green;
+        // Cor para o jogador perceber qual é: laranja = dano, verde = vida, azul = velocidade
+        Color cor;
+        if (type == ItemType.Damage) cor = new Color(1f, 0.5f, 0f);
+        else if (type == ItemType.Heal) cor = Color.green;
+        else cor = Color.blue;
+
+        GetComponent<SpriteRenderer>().color = cor;
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -27,14 +32,21 @@ public class Item : MonoBehaviour
             if (Inventory.Instance != null) Inventory.Instance.AddUpgrade("dano", "Dano", new Color(1f, 0.5f, 0f));
             Debug.Log("[ITEM] Apanhou +1 de dano. Dano atual: " + other.GetComponent<PlayerAttack>().damage);
         }
-        else
+        else if (type == ItemType.Heal)
         {
             other.GetComponent<Health>().AddMaxHealth(1);   // +1 secção de vida máxima (e cura-a)
             Notificacao.Instance.Mostrar("UPGRADE: +1 DE VIDA", Color.green);
             if (Inventory.Instance != null) Inventory.Instance.AddUpgrade("vida", "Vida", Color.green);
             Debug.Log("[ITEM] Apanhou +1 de vida.");
         }
+        else
+        {
+            other.GetComponent<Movement>().speed += 1;
+            Notificacao.Instance.Mostrar("UPGRADE: +1 DE VELOCIDADE", Color.blue);
+            if (Inventory.Instance != null) Inventory.Instance.AddUpgrade("velocidade", "Velocidade", Color.blue);
+            Debug.Log("[ITEM] Apanhou +1 de velocidade. Velocidade atual: " + other.GetComponent<Movement>().speed);
+        }
 
-        Destroy(gameObject);
+            Destroy(gameObject);
     }
 }
