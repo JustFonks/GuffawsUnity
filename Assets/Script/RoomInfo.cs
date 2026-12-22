@@ -24,6 +24,10 @@ public class RoomInfo : MonoBehaviour
             if (lastBeforeBoss && exitDoor != null) exitDoor.alsoOpen = loopDoor;   // abrem as duas juntas
         }
 
+        // Salas de combate: o jogo sorteia os inimigos (tem de ser antes de ScaleEnemies, para os loops os reforçarem)
+        if (type == RoomType.Combat && EnemySpawner.Instance != null)
+            EnemySpawner.Instance.Spawn(this, loop);
+
         ScaleEnemies(loop);
     }
 
