@@ -1404,17 +1404,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   patrolSpeed: 1.5
-  chaseSpeed: 3
-  patrolDistance: 3
-  detectRange: 5
-  attackRange: 2.5
+  chaseSpeed: 4
+  patrolDistance: 6
+  detectRange: 7
+  attackRange: 3.5
   damage: 2
   attackCooldown: 1
   windupTime: 0.5
   lungeTime: 0.15
   lungeDistance: 3.5
-  attackColor: {r: 1, g: 0.9, b: 0.2, a: 1}
-  artFacesRight: 0
+  attackColor: {r: 0.0495038, g: 0.007824819, b: 0.5924529, a: 1}
+  artFacesRight: 1
   faceDeadZone: 0.3
 --- !u!61 &2875059186725074544
 BoxCollider2D:
