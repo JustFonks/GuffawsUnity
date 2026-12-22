@@ -36,6 +36,7 @@ public class RunManager : MonoBehaviour
     private int index = -1;              // -1 = sala inicial, 0..N-1 = salas sorteadas, N = boss
     private GameObject current;
     private bool busy;
+    public float deathAnimTime = 1.4f;   // segundos até aparecer o ecrã de morte (tempo da animação + uma pausa)
     private bool ended;                  // a run acabou (morte ou vitória)
     private EndScreen endScreen;
 
@@ -205,14 +206,34 @@ public class RunManager : MonoBehaviour
         Rigidbody2D rb = player.GetComponent<Rigidbody2D>();
         if (rb != null) rb.linearVelocity = Vector2.zero;
 
+        PlayDeathAnimation();
         StartCoroutine(DeathSequence(killer));
     }
 
-    // Câmara lenta curta e depois o ecrã de morte
+    // Toca a animação de morte do jogador (o Animator precisa de um Trigger chamado "Die")
+    void PlayDeathAnimation()
+    {
+        Animator anim = player.GetComponent<Animator>();
+        if (anim == null) return;
+
+        anim.updateMode = AnimatorUpdateMode.UnscaledTime;   // a animação corre à velocidade normal, mesmo com o jogo em câmara lenta
+
+        foreach (AnimatorControllerParameter p in anim.parameters)
+        {
+            if (p.name == "Die")
+            {
+                anim.SetTrigger("Die");
+                return;
+            }
+        }
+        Debug.LogWarning("[RUN] O Animator do jogador não tem o parâmetro Trigger 'Die' (animação de morte).");
+    }
+
+    // Câmara lenta enquanto o jogador cai, e depois o ecrã de morte
     IEnumerator DeathSequence(string killer)
     {
         Time.timeScale = 0.25f;
-        yield return new WaitForSecondsRealtime(0.9f);
+        yield return new WaitForSecondsRealtime(deathAnimTime);
         ShowEnd(false, killer);
     }
 

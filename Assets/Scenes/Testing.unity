@@ -930,6 +930,7 @@ MonoBehaviour:
   fadeTime: 0.3
   menuScene: Main_Menu
   loop: 0
+  deathAnimTime: 2
 --- !u!114 &530204104
 MonoBehaviour:
   m_ObjectHideFlags: 0

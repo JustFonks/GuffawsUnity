@@ -231,7 +231,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: 66}
+  m_AnchoredPosition: {x: 28, y: 152.8}
   m_SizeDelta: {x: 160, y: 20}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &8677803116509106367
@@ -1333,12 +1333,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: bfe7e98e5c5d1fe43a88b5367a1d096e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ffaa6781bff9d7541a8ca105d8b22816, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 2}
+  m_Size: {x: 17.48, y: 16.79}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -1390,7 +1390,7 @@ MonoBehaviour:
   healthBar: {fileID: 8677803116509106367}
   dropPrefab: {fileID: 4028971123827110168, guid: 18834339a04f4154086a9989ae16f807, type: 3}
   displayName: Guffaw
-  isBoss: 0
+  isBoss: 1
 --- !u!114 &6497296198186529766
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1414,7 +1414,7 @@ MonoBehaviour:
   lungeTime: 0.15
   lungeDistance: 3.5
   attackColor: {r: 1, g: 0.9, b: 0.2, a: 1}
-  artFacesRight: 1
+  artFacesRight: 0
   faceDeadZone: 0.3
 --- !u!61 &2875059186725074544
 BoxCollider2D:
@@ -1455,7 +1455,7 @@ BoxCollider2D:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 17.48, y: 16.79}
-    newSize: {x: 1, y: 2}
+    newSize: {x: 17.48, y: 16.79}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
