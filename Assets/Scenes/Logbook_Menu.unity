@@ -258,40 +258,8 @@ MonoBehaviour:
   menuScene: Main_Menu
   folha: {fileID: 0}
   cadeado: {fileID: 0}
+  icones: []
   loopsDeTeste: -1
-  entradas:
-  - titulo: Bilhete de Entrada
-    loops: 1
-    texto: Bilhete de entrada.
-    icone: {fileID: 0}
-  - titulo: Cartaz Rasgado
-    loops: 2
-    texto: Nunca pensei voltar aqui.
-    icone: {fileID: 0}
-  - titulo: Presentes
-    loops: 3
-    texto: "Ele oferece sempre qualquer coisa. Nunca de gra\xE7a."
-    icone: {fileID: 0}
-  - titulo: "Boneca de Cart\xE3o"
-    loops: 5
-    texto: "A Cornea s\xF3 se mexe quando n\xE3o olho. Acho eu."
-    icone: {fileID: 0}
-  - titulo: Guffaw
-    loops: 7
-    texto: ola Guffaw
-    icone: {fileID: 0}
-  - titulo: ui olha mais um
-    loops: 10
-    texto: mas que chatisse
-    icone: {fileID: 0}
-  - titulo: n sei really
-    loops: 12
-    texto: um aqui
-    icone: {fileID: 0}
-  - titulo: ultimo dos que n sei
-    loops: 15
-    texto: fizeste bueda loops
-    icone: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

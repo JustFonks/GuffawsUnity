@@ -20,14 +20,14 @@ public class Logbook : MonoBehaviour
     // As folhas estão aqui para o jogo e o Logbook usarem a mesma lista
     public static readonly Entrada[] Todas =
     {
-        new Entrada { titulo = "O Primeiro Riso", loops = 1, texto = "Voltei à mesma porta. Jurava que a tinha deixado para trás." },
-        new Entrada { titulo = "Cartaz Rasgado", loops = 2, texto = "GUFFAW'S: entrada grátis. A saída paga-se depois." },
-        new Entrada { titulo = "Presentes", loops = 3, texto = "Ele oferece sempre qualquer coisa. Nunca de graça." },
-        new Entrada { titulo = "O Boneco de Cartão", loops = 5, texto = "O Cornea só se mexe quando não olho. Acho eu." },
-        new Entrada { titulo = "Camarim", loops = 7, texto = "Há um fato pendurado com o meu tamanho." },
-        new Entrada { titulo = "Bilhete Antigo", loops = 10, texto = "A data do bilhete é de amanhã." },
-        new Entrada { titulo = "Atrás do Pano", loops = 12, texto = "Ouvi aplausos. A tenda estava vazia." },
-        new Entrada { titulo = "A Última Gargalhada", loops = 15, texto = "Agora sou eu que espero junto à porta." },
+        new Entrada { titulo = "uh", loops = 1, texto = "Né lol" },
+        new Entrada { titulo = "uh2", loops = 2, texto = "" },
+        new Entrada { titulo = "uh3", loops = 3, texto = "" },
+        new Entrada { titulo = "uh4", loops = 5, texto = "" },
+        new Entrada { titulo = "uh5", loops = 7, texto = "" },
+        new Entrada { titulo = "uh6", loops = 10, texto = "" },
+        new Entrada { titulo = "uh7", loops = 12, texto = "" },
+        new Entrada { titulo = "uh8", loops = 15, texto = "" },
     };
 
     public string menuScene = "Main_Menu";

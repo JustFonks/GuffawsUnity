@@ -7,6 +7,18 @@ public class CameraFollows : MonoBehaviour
 
     private Camera cam;
 
+    // Tremor de câmara: CameraFollows.Shake(força, duração) a partir de qualquer script
+    private static float shakeAmount;
+    private static float shakeTime;
+    private static float shakeLeft;
+
+    public static void Shake(float amount, float time)
+    {
+        shakeAmount = amount;
+        shakeTime = Mathf.Max(time, 0.01f);
+        shakeLeft = time;
+    }
+
     void Awake()
     {
         cam = GetComponent<Camera>();
@@ -28,6 +40,15 @@ public class CameraFollows : MonoBehaviour
         // Se a sala for mais pequena que o ecrã, centra a câmara na sala
         if (b.size.x < halfW * 2f) x = b.center.x;
         if (b.size.y < halfH * 2f) y = b.center.y;
+
+        // Tremor (diminui até parar)
+        if (shakeLeft > 0f)
+        {
+            shakeLeft -= Time.unscaledDeltaTime;
+            float k = Mathf.Clamp01(shakeLeft / shakeTime);
+            x += Random.Range(-1f, 1f) * shakeAmount * k;
+            y += Random.Range(-1f, 1f) * shakeAmount * k;
+        }
 
         transform.position = new Vector3(x, y, transform.position.z);
     }

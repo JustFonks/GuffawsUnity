@@ -1,0 +1,482 @@
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+// O Guffaw. Herda do Enemy (vida, direção, loops) mas decide sozinho o que fazer:
+// golpe de perto, investida, salto com ondas de choque e (fase 2) invocar Sackers.
+// Todos os ataques avisam antes (pisca) e todos podem levar parry.
+public class Boss : Enemy
+{
+    [Header("Geral")]
+    public string bossName = "GUFFAW";
+    public float introTime = 2f;          // parado no início, enquanto a barra aparece
+    public float attackPause = 1.2f;      // pausa entre ataques
+    [Range(0.1f, 0.9f)] public float phase2At = 0.5f;   // fase 2 quando a vida chega a esta fração
+    public float phase2Speed = 1.3f;      // multiplicador de velocidade na fase 2
+    public float phase2PauseMult = 0.6f;  // pausas mais curtas na fase 2
+    public float parryStun = 2f;          // atordoado se levar parry (fica vulnerável)
+
+    [Header("Golpe de perto")]
+    public float slamReach = 1.5f;        // alcance além da largura do corpo
+    public float slamWindup = 0.7f;
+    public float slamRecovery = 0.7f;
+
+    [Header("Investida")]
+    public float chargeWindup = 1f;
+    public float chargeSpeed = 14f;
+    public float chargeStun = 1.6f;       // fica vulnerável depois de bater na parede
+    public float clearHeight = 1.2f;      // se os teus pés estiverem acima disto (saltaste), não levas dano
+    public Color chargeColor = new Color(1f, 0.25f, 0.2f);
+
+    [Header("Salto")]
+    public float leapWindup = 0.6f;
+    public float leapTime = 1.1f;         // tempo no ar
+    public float maxLeapSpeed = 14f;
+    public float leapRecovery = 0.8f;
+    public float shockSpeed = 8f;         // velocidade das ondas de choque no chão
+    public float shockScale = 0.7f;
+    public Sprite shockSprite;            // vazio = bola amarela simples
+    public Color leapColor = new Color(0.4f, 1f, 0.5f);
+
+    [Header("Invocar (só na fase 2)")]
+    public Enemy minionPrefab;            // arrasta aqui o prefab do Sacker
+    public int maxMinions = 2;
+    public float summonTime = 1.2f;
+    public Color summonColor = new Color(0.8f, 0.4f, 1f);
+
+    public Color stunColor = new Color(0.5f, 0.7f, 1f);
+
+    private enum Move { Slam, Charge, Leap, Summon }
+
+    private Health health;
+    private Collider2D col;
+    private Collider2D[] playerCols;
+    private RoomInfo room;
+    private bool phase2;
+    private float nextAction;
+    private float stuckTimer, lastX;
+    private Move lastMove = Move.Summon;
+    private readonly List<Enemy> minions = new List<Enemy>();
+
+    // barra de vida grande
+    private GameObject barCanvas;
+    private CanvasGroup barGroup;
+    private RectTransform barFill, barTrail;
+    private float trail = 1f;
+
+    private float Reach { get { return col.bounds.extents.x + slamReach; } }
+    private float Speed { get { return chaseSpeed * (phase2 ? phase2Speed : 1f); } }
+
+    protected override void Start()
+    {
+        base.Start();
+        health = GetComponent<Health>();
+        col = GetComponent<Collider2D>();
+        playerCols = player.GetComponents<Collider2D>();
+        room = GetComponentInParent<RoomInfo>();
+        lastX = transform.position.x;
+
+        BuildBar();
+        StartCoroutine(Intro());
+    }
+
+    IEnumerator Intro()
+    {
+        attacking = true;   // parado durante a apresentação
+        for (float t = 0f; t < introTime; t += Time.deltaTime)
+        {
+            barGroup.alpha = Mathf.Clamp01(t / (introTime * 0.5f));
+            yield return null;
+        }
+        barGroup.alpha = 1f;
+        nextAction = Time.time + 0.5f;
+        attacking = false;
+    }
+
+    // ---------- Decisão ----------
+
+    protected override void Update()
+    {
+        if (attacking || player == null) return;
+
+        if (!phase2 && health.Current <= health.Max * phase2At)
+        {
+            StartCoroutine(Enrage());
+            return;
+        }
+
+        float dist = Mathf.Abs(player.position.x - transform.position.x);
+        float toPlayer = DirectionToPlayer();
+        Face(toPlayer);
+
+        bool close = dist <= Reach;
+        SetState(close ? "PERTO" : "PERSEGUIR", dist);
+        rb.linearVelocity = new Vector2(close ? 0f : toPlayer * Speed, rb.linearVelocity.y);
+
+        // Anti-preso: se anda a tentar chegar ao jogador e não sai do sítio, salta por cima
+        stuckTimer += Time.deltaTime;
+        if (stuckTimer >= 1f)
+        {
+            stuckTimer = 0f;
+            bool stuck = !close && Mathf.Abs(transform.position.x - lastX) < 0.3f;
+            lastX = transform.position.x;
+            if (stuck) { StartCoroutine(Run(Move.Leap)); return; }
+        }
+
+        if (Time.time >= nextAction) StartCoroutine(Run(Choose(close)));
+    }
+
+    // Sorteia o próximo ataque (com pesos) e evita repetir o último
+    Move Choose(bool close)
+    {
+        bool nearWall = NearWall();
+        float slam = close && !nearWall ? 4f : 0f;
+        float charge = close ? 1f : 3f;
+        float leap = close ? 1f : 2f;
+        if (nearWall) { charge = 3f; leap = 3f; }   // sai da parede em vez de ficar preso nela
+        float summon = (phase2 && minionPrefab != null && AliveMinions() < maxMinions) ? 2f : 0f;
+
+        float[] w = { slam, charge, leap, summon };
+        if (TotalWeight(w) > w[(int)lastMove]) w[(int)lastMove] *= 0.2f;   // quase nunca repete o ataque anterior
+
+        float roll = Random.value * TotalWeight(w);
+        for (int i = 0; i < w.Length; i++)
+        {
+            roll -= w[i];
+            if (roll <= 0f && w[i] > 0f) return (Move)i;
+        }
+        return Move.Charge;
+    }
+
+    float TotalWeight(float[] w)
+    {
+        float s = 0f;
+        foreach (float f in w) s += f;
+        return s;
+    }
+
+    // Corre um ataque do princípio ao fim e depois volta a perseguir
+    IEnumerator Run(Move move)
+    {
+        attacking = true;
+        lastMove = move;
+
+        if (move == Move.Slam) yield return StartCoroutine(Slam());
+        else if (move == Move.Charge) yield return StartCoroutine(Charge());
+        else if (move == Move.Leap) yield return StartCoroutine(Leap());
+        else yield return StartCoroutine(Summon());
+
+        sr.color = baseColor;
+        SetPassThrough(false);
+        stuckTimer = 0f;
+        lastX = transform.position.x;
+        nextAction = Time.time + attackPause * (phase2 ? phase2PauseMult : 1f);
+        attacking = false;
+    }
+
+    // ---------- Ataques ----------
+
+    IEnumerator Slam()
+    {
+        yield return StartCoroutine(Telegraph(slamWindup, attackColor, true));
+
+        float d = DirectionToPlayer();
+        rb.linearVelocity = new Vector2(d * lungeDistance / lungeTime, rb.linearVelocity.y);
+
+        bool parried = false;
+        if (Mathf.Abs(player.position.x - transform.position.x) <= Reach * 1.1f) parried = HitPlayer();
+        CameraFollows.Shake(0.25f, 0.2f);
+
+        yield return new WaitForSeconds(lungeTime);
+        Stop();
+        yield return StartCoroutine(Recover(parried ? parryStun : slamRecovery, parried));
+    }
+
+    IEnumerator Charge()
+    {
+        yield return StartCoroutine(Telegraph(chargeWindup, chargeColor, true));
+
+        float d = DirectionToPlayer();
+        Face(d);
+        Bounds b = room.bounds.bounds;
+        float half = col.bounds.extents.x;
+        float limit = d > 0f ? b.max.x - half : b.min.x + half;
+
+        SetPassThrough(true);   // atravessa o jogador: se saltares, não levas dano
+        bool hit = false, parried = false;
+
+        for (float t = 0f; t < 3f; t += Time.deltaTime)
+        {
+            float x = transform.position.x;
+            if (d > 0f ? x >= limit : x <= limit) break;                    // chegou à parede
+            if (t > 0.3f && Mathf.Abs(rb.linearVelocity.x) < 0.5f) break;   // bateu em algo
+
+            rb.linearVelocity = new Vector2(d * chargeSpeed, rb.linearVelocity.y);
+
+            if (!hit && Overlap(col.bounds, playerCols[0].bounds)
+                && playerCols[0].bounds.min.y < col.bounds.min.y + clearHeight)
+            {
+                hit = true;
+                parried = HitPlayer();
+            }
+            yield return null;
+        }
+
+        Stop();
+        SetPassThrough(false);
+        CameraFollows.Shake(0.5f, 0.35f);
+
+        // Bateu na parede: fica tonto e vulnerável
+        yield return StartCoroutine(Recover(parried ? parryStun : chargeStun, true));
+    }
+
+    IEnumerator Leap()
+    {
+        yield return StartCoroutine(Telegraph(leapWindup, leapColor, true));
+
+        // Calcula um salto que cai em cima de onde o jogador está agora
+        Bounds b = room.bounds.bounds;
+        float half = col.bounds.extents.x;
+        float targetX = Mathf.Clamp(player.position.x, b.min.x + half, b.max.x - half);
+        float g = Mathf.Abs(Physics2D.gravity.y * rb.gravityScale);
+        float vx = Mathf.Clamp((targetX - transform.position.x) / leapTime, -maxLeapSpeed, maxLeapSpeed);
+
+        SetPassThrough(true);
+        rb.linearVelocity = new Vector2(vx, g * leapTime * 0.5f);
+
+        yield return new WaitForSeconds(leapTime * 0.9f);
+        for (float t = 0f; t < 1.5f && Mathf.Abs(rb.linearVelocity.y) > 0.1f; t += Time.deltaTime)
+            yield return null;
+
+        // Aterrou
+        Stop();
+        CameraFollows.Shake(0.6f, 0.4f);
+
+        bool parried = false;
+        bool grounded = playerCols[0].bounds.min.y < col.bounds.min.y + clearHeight;
+        if (grounded && Mathf.Abs(player.position.x - transform.position.x) <= half) parried = HitPlayer();
+
+        SetPassThrough(false);
+        Shockwave();
+        if (phase2)
+        {
+            yield return new WaitForSeconds(0.45f);
+            Shockwave();   // segunda onda: o jogador tem de saltar duas vezes
+        }
+
+        yield return StartCoroutine(Recover(parried ? parryStun : leapRecovery, true));
+    }
+
+    IEnumerator Summon()
+    {
+        yield return StartCoroutine(Telegraph(summonTime, summonColor, false));
+
+        Bounds b = room.bounds.bounds;
+        float y = room.playerSpawn != null ? room.playerSpawn.position.y + 6f : transform.position.y + 6f;
+        int toSpawn = maxMinions - AliveMinions();
+
+        for (int i = 0; i < toSpawn; i++)
+        {
+            float x = MinionX(b);
+            Enemy e = Instantiate(minionPrefab, new Vector3(x, y, transform.position.z), Quaternion.identity, transform.parent);
+
+            // mesmos reforços dos loops que o resto dos inimigos
+            int loop = RunManager.Instance != null ? RunManager.Instance.loop : 0;
+            if (loop > 0)
+            {
+                e.damage += loop / 2;
+                Health h = e.GetComponent<Health>();
+                if (h != null) h.ScaleMaxHealth(1f + 0.5f * loop);
+            }
+            minions.Add(e);
+        }
+
+        yield return StartCoroutine(Recover(0.6f, false));
+    }
+
+    IEnumerator Enrage()
+    {
+        attacking = true;
+        phase2 = true;
+        Stop();
+        if (Notificacao.Instance != null) Notificacao.Instance.Mostrar(bossName + " ENFURECEU-SE", new Color(1f, 0.25f, 0.25f));
+        CameraFollows.Shake(0.4f, 0.8f);
+
+        yield return StartCoroutine(Telegraph(1.2f, chargeColor, false));
+
+        nextAction = Time.time + 0.5f;
+        attacking = false;
+    }
+
+    // ---------- Ferramentas ----------
+
+    // Pisca na cor c durante 'time' segundos (o aviso do ataque)
+    IEnumerator Telegraph(float time, Color c, bool trackPlayer)
+    {
+        for (float t = 0f; t < time; t += Time.deltaTime)
+        {
+            if (trackPlayer) Face(DirectionToPlayer());
+            sr.color = (Mathf.FloorToInt(t / 0.1f) % 2 == 0) ? c : baseColor;
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+            yield return null;
+        }
+        sr.color = baseColor;
+    }
+
+    // Parado depois do ataque: é a tua janela para bater
+    IEnumerator Recover(float time, bool tinted)
+    {
+        Stop();
+        sr.color = tinted ? stunColor : baseColor;
+        yield return new WaitForSeconds(time);
+        sr.color = baseColor;
+    }
+
+    void Stop()
+    {
+        rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+    }
+
+    // Dá dano ao jogador. Devolve true se ele fez parry (a vida não mudou).
+    bool HitPlayer()
+    {
+        Health h = player.GetComponent<Health>();
+        int before = h.Current;
+        h.TakeDamage(damage, bossName);
+        return h.Current == before;
+    }
+
+    // Enquanto salta ou investe, o boss atravessa o jogador (assim podes saltar "por dentro")
+    void SetPassThrough(bool on)
+    {
+        foreach (Collider2D c in playerCols)
+            if (c != null) Physics2D.IgnoreCollision(col, c, on);
+    }
+
+    // Duas ondas de choque rasteiras, uma para cada lado. Salta por cima ou faz parry.
+    void Shockwave()
+    {
+        Bounds b = col.bounds;
+        float radius = 0.5f * shockScale;
+        float y = b.min.y + radius + 0.05f;
+
+        for (int side = -1; side <= 1; side += 2)
+        {
+            Vector3 pos = new Vector3(transform.position.x + side * (b.extents.x + 0.3f), y, transform.position.z);
+            Projectile.Spawn(shockSprite, sr.sharedMaterial, pos, new Vector2(side * shockSpeed, 0f),
+                             damage, bossName, shockScale, 0f, transform.parent);
+        }
+    }
+
+    bool NearWall()
+    {
+        Bounds b = room.bounds.bounds;
+        float half = col.bounds.extents.x;
+        return transform.position.x - half < b.min.x + 1.5f || transform.position.x + half > b.max.x - 1.5f;
+    }
+
+    static bool Overlap(Bounds a, Bounds b)
+    {
+        return a.min.x < b.max.x && a.max.x > b.min.x && a.min.y < b.max.y && a.max.y > b.min.y;
+    }
+
+    int AliveMinions()
+    {
+        minions.RemoveAll(m => m == null);
+        return minions.Count;
+    }
+
+    // X para um Sacker: longe do jogador e fora das portas
+    float MinionX(Bounds b)
+    {
+        float x = b.center.x;
+        for (int i = 0; i < 12; i++)
+        {
+            x = Random.Range(b.min.x + 2f, b.max.x - 2f);
+            if (Mathf.Abs(x - player.position.x) < 6f) continue;
+            if (!OnDoor(x)) return x;
+        }
+        return x;
+    }
+
+    bool OnDoor(float x)
+    {
+        foreach (Door door in room.GetComponentsInChildren<Door>())
+        {
+            SpriteRenderer dsr = door.GetComponent<SpriteRenderer>();
+            if (dsr == null) continue;
+            if (x > dsr.bounds.min.x - 2f && x < dsr.bounds.max.x + 2f) return true;
+        }
+        return false;
+    }
+
+    // ---------- Barra de vida grande (topo do ecrã) ----------
+
+    void BuildBar()
+    {
+        Canvas canvas = UIKit.MakeCanvas("BossBar", 0, null, false);
+        barCanvas = canvas.gameObject;
+        barGroup = barCanvas.AddComponent<CanvasGroup>();
+        barGroup.alpha = 0f;
+
+        Vector2 top = new Vector2(0.5f, 1f);
+
+        TextMeshProUGUI label = UIKit.Label(canvas.transform, bossName, 40f, new Color(0.9f, 0.8f, 1f), TextAlignmentOptions.Center, true);
+        UIKit.Place(label.rectTransform, top, top, new Vector2(0f, -25f), new Vector2(900f, 50f));
+
+        Image frame = UIKit.Img("Moldura", canvas.transform, new Color(0.95f, 0.75f, 0.2f));
+        UIKit.Place(frame.rectTransform, top, top, new Vector2(0f, -78f), new Vector2(1012f, 38f));
+
+        Image back = UIKit.Img("Fundo", frame.transform, new Color(0.08f, 0.02f, 0.1f));
+        UIKit.Stretch(back.rectTransform, 4f);
+
+        Image trailImg = UIKit.Img("Rasto", back.transform, new Color(1f, 1f, 1f, 0.85f));
+        barTrail = trailImg.rectTransform;
+        Image fillImg = UIKit.Img("Vida", back.transform, new Color(0.65f, 0.1f, 0.7f));
+        barFill = fillImg.rectTransform;
+
+        // marca da fase 2
+        Image mark = UIKit.Img("Fase2", back.transform, new Color(1f, 1f, 1f, 0.9f));
+        RectTransform mr = mark.rectTransform;
+        mr.anchorMin = new Vector2(phase2At, 0f);
+        mr.anchorMax = new Vector2(phase2At, 1f);
+        mr.sizeDelta = new Vector2(3f, 0f);
+
+        SetBar(barFill, 1f);
+        SetBar(barTrail, 1f);
+    }
+
+    static void SetBar(RectTransform rt, float ratio)
+    {
+        rt.anchorMin = Vector2.zero;
+        rt.anchorMax = new Vector2(Mathf.Clamp01(ratio), 1f);
+        rt.offsetMin = Vector2.zero;
+        rt.offsetMax = Vector2.zero;
+    }
+
+    void LateUpdate()
+    {
+        if (barGroup == null || health == null) return;
+
+        float ratio = Mathf.Clamp01(health.Current / (float)health.Max);
+        SetBar(barFill, ratio);
+
+        // o rasto branco desce devagar até à vida real
+        trail = Mathf.MoveTowards(trail, ratio, 0.4f * Time.unscaledDeltaTime);
+        if (trail < ratio) trail = ratio;
+        SetBar(barTrail, trail);
+
+        // esconde a barra se o jogador morreu
+        Health playerHealth = player != null ? player.GetComponent<Health>() : null;
+        if (playerHealth != null && playerHealth.Current <= 0) barGroup.alpha = 0f;
+    }
+
+    void OnDestroy()
+    {
+        if (barCanvas != null) Destroy(barCanvas);
+        foreach (Enemy m in minions)
+            if (m != null) Destroy(m.gameObject);
+    }
+}
