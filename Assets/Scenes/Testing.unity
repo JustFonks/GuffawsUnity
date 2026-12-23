@@ -983,6 +983,9 @@ MonoBehaviour:
   - prefab: {fileID: 5645028990184694809, guid: c7979471183a38748bc4d57d1a118847, type: 3}
     weight: 1
     minLoop: 0
+  - prefab: {fileID: 6359604314357986624, guid: e6cff40fa26998b4a910283d67b0b083, type: 3}
+    weight: 1
+    minLoop: 1
   startMax: 2
   extraPerLoop: 1
   absoluteMax: 6
@@ -1412,6 +1415,7 @@ MonoBehaviour:
   flashTime: 0.1
   healthBar: {fileID: 0}
   dropPrefab: {fileID: 0}
+  invulnerable: 0
   displayName: 
   isBoss: 0
 --- !u!95 &726434313

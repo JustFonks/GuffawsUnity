@@ -15,6 +15,8 @@ public class Health : MonoBehaviour
     public Slider healthBar;
     public GameObject dropPrefab;
 
+    [HideInInspector] public bool invulnerable;   // Cornea em modo cartão
+
     public string displayName;         // opcional: nome mostrado nas estatísticas (se vazio usa o nome do objeto)
     public bool isBoss;                // opcional: liga no boss (também deteta "boss" no nome do objeto)
 
@@ -55,6 +57,12 @@ public class Health : MonoBehaviour
     public void TakeDamage(int amount, string source = null)
     {
         if (dead) return;
+
+        if (invulnerable)
+        {
+            if (Notificacao.Instance != null) Notificacao.Instance.Mostrar("É SÓ CARTÃO...", Color.gray);
+            return;
+        }
 
         // Parry
         if (isPlayer && source != "Dado Viciado")
