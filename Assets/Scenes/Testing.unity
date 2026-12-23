@@ -1775,8 +1775,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JumpscareManager
   images:
-  - {fileID: 1208040086343421634, guid: 7d73429b0d191634db46ac8a60b2e61f, type: 3}
-  - {fileID: -5412910156287300836, guid: 10ec45f1786276743a9422352277924b, type: 3}
+  - {fileID: 8103711560134816040, guid: 5c5bbd18e10b0e647b2886230f5c3db9, type: 3}
+  - {fileID: -5924880301499292779, guid: 2aeb151f29956a042bf490cbe3c59195, type: 3}
+  - {fileID: 6645402752705250587, guid: b571f02de63a75043aa7815a1a7de16d, type: 3}
   sounds: []
   volume: 1
   minDelay: 45
@@ -1784,9 +1785,14 @@ MonoBehaviour:
   chance: 0.7
   minRoomsCleared: 1
   skipBoss: 1
-  showTime: 0.7
-  fadeTime: 0.25
-  shake: 10
+  showTime: 0.5
+  fadeTime: 0.05
+  shake: 40
+  startZoom: 0.8
+  punchZoom: 1.35
+  punchTime: 0.1
+  creepZoom: 0.15
+  tilt: 6
   testWithF9: 1
 --- !u!4 &1233111958
 Transform:

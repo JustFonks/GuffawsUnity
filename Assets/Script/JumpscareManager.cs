@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -22,6 +22,13 @@ public class JumpscareManager : MonoBehaviour
     public float showTime = 0.7f;       // quanto tempo fica totalmente visível
     public float fadeTime = 0.25f;      // quanto demora a desaparecer
     public float shake = 10f;           // tremor da imagem (pixéis)
+
+    [Header("Susto")]
+    public float startZoom = 0.8f;      // tamanho no primeiro instante
+    public float punchZoom = 1.35f;     // salta para este tamanho (parece que vem contra ti)
+    public float punchTime = 0.1f;      // duração desse salto
+    public float creepZoom = 0.15f;     // continua a aproximar-se devagar
+    public float tilt = 6f;             // inclinação máxima (graus)
 
     [Header("Testes")]
     public bool testWithF9 = true;      // F9 dispara um susto (só no Editor)
@@ -113,11 +120,18 @@ public class JumpscareManager : MonoBehaviour
         }
 
         // aparece de repente e treme
+        RectTransform rt = picture.rectTransform;
+        rt.localRotation = Quaternion.Euler(0f, 0f, Random.Range(-tilt, tilt));
+
         float t = 0f;
         while (t < showTime)
         {
+            float zoom = (t < punchTime)
+                ? Mathf.Lerp(startZoom, punchZoom, t / punchTime)
+                : punchZoom + creepZoom * ((t - punchTime) / showTime);
+            rt.localScale = Vector3.one * zoom;
+            rt.anchoredPosition = Random.insideUnitCircle * shake;
             t += Time.unscaledDeltaTime;
-            picture.rectTransform.anchoredPosition = Random.insideUnitCircle * shake;
             yield return null;
         }
         picture.rectTransform.anchoredPosition = Vector2.zero;
