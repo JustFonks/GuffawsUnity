@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -19,7 +19,23 @@ public class Health : MonoBehaviour
     public bool isBoss;                // opcional: liga no boss (também deteta "boss" no nome do objeto)
 
     public int Current { get { return current; } }
-    public int Max { get { return maxHealth; } }
+    public int Max
+    {
+        get
+        {
+            if (!isPlayer) return maxHealth;   // os Gifts só afetam o jogador
+            Gift g = GuffawGifts.Current;
+            if (g.vidaFixa > 0) return g.vidaFixa;
+            return Mathf.Max(1, maxHealth + g.maxHealthBonus);
+        }
+    }
+
+    // Chamado depois de trocar de Gift: a vida atual não pode passar do novo máximo
+    public void RefreshGift()
+    {
+        current = Mathf.Min(current, Max);
+        UpdateText();
+    }
 
     private int current;
     private SpriteRenderer sr;
@@ -39,6 +55,15 @@ public class Health : MonoBehaviour
     public void TakeDamage(int amount, string source = null)
     {
         if (dead) return;
+
+        // Parry
+        if (isPlayer && source != "Dado Viciado")
+        {
+            PlayerParry parry = GetComponent<PlayerParry>();
+            if (parry != null && parry.TryBlock()) return;
+        }
+
+        if (isPlayer) amount *= GuffawGifts.Current.damageTakenMult;
 
         int real = Mathf.Min(amount, Mathf.Max(current, 0));
         if (isPlayer) RunStats.damageTaken += real;
@@ -66,13 +91,13 @@ public class Health : MonoBehaviour
     public void AddMaxHealth(int amount)
     {
         maxHealth += amount;
-        current += amount;
+        current = Mathf.Min(current + amount, Max);
         UpdateText();
     }
 
     public void Heal(int amout)
     {
-        current = Mathf.Min(current + amout, maxHealth); // não deixa passar de maxHealth
+        current = Mathf.Min(current + amout, Max); // não deixa passar de maxHealth
         UpdateText(); // atualiza a barra
     }
 
@@ -87,11 +112,11 @@ public class Health : MonoBehaviour
     void UpdateText()
     {
         if (healthText != null)
-            healthText.text = "Vida: " + Mathf.Max(current, 0) + " / " + maxHealth;
+            healthText.text = "Vida: " + Mathf.Max(current, 0) + " / " + Max;
 
         if (healthBar != null)
         {
-            healthBar.maxValue = maxHealth;            // a barra acompanha a vida máxima
+            healthBar.maxValue = Max;            // a barra acompanha a vida máxima
             healthBar.value = Mathf.Max(current, 0);   // e enche-se conforme a vida atual
         }
     }
@@ -112,6 +137,10 @@ public class Health : MonoBehaviour
         string type = string.IsNullOrEmpty(displayName) ? name : displayName;
         bool boss = isBoss || name.ToLower().Contains("boss");
         RunStats.AddKill(type, boss);
+
+        // Dentes de Vampiro
+        if (GuffawGifts.Current.healOnKill > 0 && GameRefs.Instance != null)
+            GameRefs.Instance.player.GetComponent<Health>().Heal(GuffawGifts.Current.healOnKill);
 
         if (dropPrefab != null)
             Instantiate(dropPrefab, transform.position, Quaternion.identity, transform.parent);   // larga o item onde morreu

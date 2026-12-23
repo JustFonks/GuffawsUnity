@@ -28,6 +28,7 @@ public class EnemySpawner : MonoBehaviour
     public float minDistanceFromPlayer = 12f; // não nascem em cima de ti
     public float minSpacing = 4f;             // distância mínima entre inimigos
     public float dropHeight = 6f;             // nascem a esta altura acima do chão e caem
+    public float doorMargin = 2f;             // espaço livre de cada lado das portas
 
     void Awake()
     {
@@ -61,7 +62,7 @@ public class EnemySpawner : MonoBehaviour
         for (int i = 0; i < count; i++)
         {
             Option option = Pick(loop);
-            float x = PickX(minX, maxX, playerX, used);
+            float x = PickX(room, minX, maxX, playerX, used);
             used.Add(x);
 
             Vector3 pos = new Vector3(x, y + dropHeight, 0f);
@@ -106,14 +107,17 @@ public class EnemySpawner : MonoBehaviour
     }
 
     // Escolhe uma posição X longe do jogador e dos outros inimigos (tenta algumas vezes)
-    float PickX(float minX, float maxX, float playerX, List<float> used)
+    float PickX(RoomInfo room, float minX, float maxX, float playerX, List<float> used)
     {
         if (maxX <= minX) return (minX + maxX) * 0.5f;
 
-        float x = Random.Range(minX, maxX);
+        float fallback = (minX + maxX) * 0.5f;
         for (int attempt = 0; attempt < 30; attempt++)
         {
-            x = Random.Range(minX, maxX);
+            float x = Random.Range(minX, maxX);
+            if (OnDoor(room, x)) continue;   // nunca em cima de uma porta
+            fallback = x;
+
             if (Mathf.Abs(x - playerX) < minDistanceFromPlayer) continue;
 
             bool tooClose = false;
@@ -123,7 +127,21 @@ public class EnemySpawner : MonoBehaviour
 
             return x;
         }
-        return x;   // não encontrou sítio perfeito: usa o último sorteado
+        return fallback;   // não encontrou sítio perfeito: usa o último que não era numa porta
+    }
+
+    // Verdadeiro se este X fica em cima de (ou colado a) uma porta visível nesta sala
+    bool OnDoor(RoomInfo room, float x)
+    {
+        foreach (Door door in room.GetComponentsInChildren<Door>())
+        {
+            SpriteRenderer sr = door.GetComponent<SpriteRenderer>();
+            if (sr == null) continue;
+
+            Bounds b = sr.bounds;
+            if (x > b.min.x - doorMargin && x < b.max.x + doorMargin) return true;
+        }
+        return false;
     }
 
     // A faixa horizontal da sala (vem do Bounds) e a altura do chão (vem do PlayerSpawn)

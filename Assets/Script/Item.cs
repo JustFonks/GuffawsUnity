@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public enum ItemType { Damage, Heal, Speed }
 
@@ -32,6 +32,11 @@ public class Item : MonoBehaviour
             if (Inventory.Instance != null) Inventory.Instance.AddUpgrade("dano", "Dano", new Color(1f, 0.5f, 0f));
             Debug.Log("[ITEM] Apanhou +1 de dano. Dano atual: " + other.GetComponent<PlayerAttack>().damage);
         }
+        else if (type == ItemType.Heal && GuffawGifts.Current.vidaFixa > 0)
+        {
+            // Coração de Vidro: o item desaparece mas não conta
+            Notificacao.Instance.Mostrar("O CORAÇÃO DE VIDRO RECUSA A VIDA", new Color(0.6f, 0.9f, 1f));
+        }
         else if (type == ItemType.Heal)
         {
             other.GetComponent<Health>().AddMaxHealth(1);   // +1 secção de vida máxima (e cura-a)
@@ -49,4 +54,4 @@ public class Item : MonoBehaviour
 
             Destroy(gameObject);
     }
-}
+}

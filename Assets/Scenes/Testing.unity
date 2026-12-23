@@ -896,6 +896,7 @@ GameObject:
   - component: {fileID: 530204104}
   - component: {fileID: 530204103}
   - component: {fileID: 530204106}
+  - component: {fileID: 530204107}
   m_Layer: 0
   m_Name: RunManager
   m_TagString: Untagged
@@ -982,13 +983,33 @@ MonoBehaviour:
   - prefab: {fileID: 5645028990184694809, guid: c7979471183a38748bc4d57d1a118847, type: 3}
     weight: 1
     minLoop: 0
-  startMax: 1
+  startMax: 2
   extraPerLoop: 1
-  absoluteMax: 4
+  absoluteMax: 6
   edgeMargin: 4
   minDistanceFromPlayer: 14
   minSpacing: 2
   dropHeight: 6
+  doorMargin: 2
+--- !u!114 &530204107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 530204102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae42b9cabe5b7094c8da295899ff8ad3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GiftScreen
+  icons:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -1224,6 +1245,7 @@ GameObject:
   - component: {fileID: 726434310}
   - component: {fileID: 726434312}
   - component: {fileID: 726434311}
+  - component: {fileID: 726434315}
   - component: {fileID: 726434313}
   - component: {fileID: 726434314}
   m_Layer: 0
@@ -1460,6 +1482,20 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.9866941, y: 2.8885133}
   m_EdgeRadius: 0
+--- !u!114 &726434315
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 726434305}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa77e45ffc33f3d438f60f209bf2d01a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerParry
+  window: 0.25
+  cooldown: 0.8
 --- !u!1 &827958474
 GameObject:
   m_ObjectHideFlags: 0

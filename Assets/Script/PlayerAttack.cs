@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerAttack : MonoBehaviour
@@ -8,6 +8,12 @@ public class PlayerAttack : MonoBehaviour
     public float radius = 0.8f;         // tamanho da zona de ataque
     public float cooldown = 0.4f;       // tempo mínimo entre ataques
     public Movement movement;           // para não atacar durante popups
+
+    // Stats já com o Gift aplicado
+    public int FinalDamage { get { return Mathf.RoundToInt(damage * GuffawGifts.Current.damageMult) + GuffawGifts.Current.damageBonus; } }
+    public float FinalRange { get { return range * GuffawGifts.Current.reachMult; } }
+    public float FinalRadius { get { return radius * GuffawGifts.Current.reachMult; } }
+    public float FinalCooldown { get { return cooldown * GuffawGifts.Current.cooldownMult; } }
 
     private float nextAttack;
     private float facing = 1f;          // 1 = direita, -1 = esquerda
@@ -33,7 +39,7 @@ public class PlayerAttack : MonoBehaviour
 
         if (mouse.leftButton.wasPressedThisFrame && Time.time >= nextAttack)
         {
-            nextAttack = Time.time + cooldown;
+            nextAttack = Time.time + FinalCooldown;
             Attack();
         }
     }
@@ -42,12 +48,16 @@ public class PlayerAttack : MonoBehaviour
     {
         anim.SetTrigger("Attack");
         // Zona à frente do jogador, para o lado em que está virado
-        Vector2 point = (Vector2)transform.position + Vector2.right * facing * range;
-        Debug.Log("[JOGADOR] Atacou. Zona em " + point + " com raio " + radius);
+        Vector2 point = (Vector2)transform.position + Vector2.right * facing * FinalRange;
+        Debug.Log("[JOGADOR] Atacou. Zona em " + point + " com raio " + FinalRadius);
+
+        // Dado Viciado (12 lados): 1-4 = dano x4 (1 em 3), 5-7 = azar (1 em 4), 8-12 = normal
+        int roll = GuffawGifts.Current.dado ? Random.Range(1, 13) : 0;
+        int dano = (roll >= 1 && roll <= 4) ? FinalDamage * 4 : FinalDamage;
 
         bool acertou = false;
 
-        foreach (var hit in Physics2D.OverlapCircleAll(point, radius))
+        foreach (var hit in Physics2D.OverlapCircleAll(point, FinalRadius))
         {
 
             if (hit.CompareTag("Enemy"))
@@ -59,13 +69,20 @@ public class PlayerAttack : MonoBehaviour
                     continue;
                 }
 
-                h.TakeDamage(damage);
-                Debug.Log("[JOGADOR] Deu " + damage + " de dano a " + hit.name);
+                h.TakeDamage(dano);
+                Debug.Log("[JOGADOR] Deu " + dano + " de dano a " + hit.name);
                 acertou = true;
             }
         }
 
         if (!acertou) Debug.Log("[JOGADOR] O ataque não acertou em nenhum inimigo.");
+
+        // O azar do dado só conta se acertaste, e nunca te mata
+        if (acertou && roll >= 5 && roll <= 7)
+        {
+            Health eu = GetComponent<Health>();
+            if (eu.Current > 1) eu.TakeDamage(1, "Dado Viciado");
+        }
 
     }
 
@@ -73,6 +90,6 @@ public class PlayerAttack : MonoBehaviour
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position + Vector3.right * facing * range, radius);
+        Gizmos.DrawWireSphere(transform.position + Vector3.right * facing * FinalRange, FinalRadius);
     }
 }

@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using TMPro;
+using UnityEngine.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -23,6 +24,10 @@ public class InventoryUI : MonoBehaviour
     // textos com os valores (criados uma vez no Start)
     private TextMeshProUGUI vidaTxt, danoTxt, ataqueTxt, dpsTxt, alcanceTxt, velTxt, saltoTxt;
 
+    // secção Guffaw's Gifts
+    private Image giftIcon;
+    private TextMeshProUGUI giftNome, giftTxt;
+
     void Start()
     {
         group = panel.GetComponent<CanvasGroup>();
@@ -30,6 +35,7 @@ public class InventoryUI : MonoBehaviour
         attack = player.GetComponent<PlayerAttack>();
         ArrumarLayout();
         BuildStats();
+        BuildGift();
 
         IsOpen = false;
         panel.SetActive(false);
@@ -38,7 +44,7 @@ public class InventoryUI : MonoBehaviour
     void Update()
     {
         Keyboard kb = Keyboard.current;
-        if (kb == null || !kb.iKey.wasPressedThisFrame) return;
+        if (kb == null || !kb.tabKey.wasPressedThisFrame) return;
 
         if (IsOpen) Close();
         else if (player.canMove) Open();   // não abre com popup ou pausa abertos
@@ -91,7 +97,7 @@ public class InventoryUI : MonoBehaviour
     // Slots em cima, stats por baixo
     void ArrumarLayout()
     {
-        panel.GetComponent<RectTransform>().sizeDelta = new Vector2(700f, 440f);
+        panel.GetComponent<RectTransform>().sizeDelta = new Vector2(700f, 590f);
 
         Vector2 topo = new Vector2(0.5f, 1f);
         UIKit.Place((RectTransform)slotParent, topo, topo, new Vector2(0f, -70f), new Vector2(660f, 150f));
@@ -127,19 +133,56 @@ public class InventoryUI : MonoBehaviour
         return valor;
     }
 
+    void BuildGift()
+    {
+        Vector2 tl = new Vector2(0f, 1f);
+
+        TextMeshProUGUI titulo = UIKit.Label(panel.transform, "GUFFAW'S GIFTS", 26f, new Color(0.78f, 0.42f, 1f), TextAlignmentOptions.Left, true);
+        UIKit.Place(titulo.rectTransform, tl, tl, new Vector2(30f, -430f), new Vector2(640f, 36f));
+
+        giftIcon = UIKit.Img("GiftIcon", panel.transform, Color.gray);
+        UIKit.Place(giftIcon.rectTransform, tl, tl, new Vector2(30f, -475f), new Vector2(90f, 90f));
+
+        giftNome = UIKit.Label(panel.transform, "", 26f, Color.white, TextAlignmentOptions.Left, true);
+        UIKit.Place(giftNome.rectTransform, tl, tl, new Vector2(140f, -470f), new Vector2(230f, 100f));
+
+        giftTxt = UIKit.Label(panel.transform, "", 19f, Color.white, TextAlignmentOptions.Left, false);
+        giftTxt.richText = true;
+        UIKit.Place(giftTxt.rectTransform, tl, tl, new Vector2(380f, -465f), new Vector2(300f, 115f));
+    }
+
+    void RefreshGift()
+    {
+        Gift g = GuffawGifts.Current;
+
+        if (g == GuffawGifts.None)
+        {
+            giftIcon.sprite = null;
+            giftIcon.color = new Color(0.3f, 0.3f, 0.3f);
+            giftNome.text = "Sem presente";
+            giftTxt.text = "Faz um loop para ganhares um.";
+            return;
+        }
+
+        RunManager.Instance.GetComponent<GiftScreen>().SetIcon(giftIcon, g);
+        giftNome.text = g.nome;
+        giftTxt.text = "<color=#66FF73>" + g.bom + "</color>\n<color=#FF6666>" + g.mau + "</color>";
+    }
+
     void Refresh()
     {
-        float ataquesPorSegundo = 1f / Mathf.Max(attack.cooldown, 0.01f);
+        float ataquesPorSegundo = 1f / Mathf.Max(attack.FinalCooldown, 0.01f);
 
         vidaTxt.text = Mathf.Max(health.Current, 0) + " / " + health.Max + Bonus("vida");
-        danoTxt.text = attack.damage + Bonus("dano");
+        danoTxt.text = attack.FinalDamage + Bonus("dano");
         ataqueTxt.text = ataquesPorSegundo.ToString("0.0");
-        dpsTxt.text = (attack.damage * ataquesPorSegundo).ToString("0.0");
-        alcanceTxt.text = (attack.range + attack.radius).ToString("0.0");
-        velTxt.text = player.speed.ToString("0.0") + Bonus("velocidade");
-        saltoTxt.text = player.jumpSpeed.ToString("0.0");
+        dpsTxt.text = (attack.FinalDamage * ataquesPorSegundo).ToString("0.0");
+        alcanceTxt.text = (attack.FinalRange + attack.FinalRadius).ToString("0.0");
+        velTxt.text = player.FinalSpeed.ToString("0.0") + Bonus("velocidade");
+        saltoTxt.text = player.FinalJump.ToString("0.0");
 
         RefreshSlots();
+        RefreshGift();
     }
 
     void RefreshSlots()

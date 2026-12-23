@@ -146,7 +146,7 @@ public class GameHUD : MonoBehaviour
             chipTxts.Add(num);
         }
 
-        TextMeshProUGUI hint = UIKit.Label(chipRow, "[I]", 22f, grey, TextAlignmentOptions.Left, false);
+        TextMeshProUGUI hint = UIKit.Label(chipRow, "[TAB]", 22f, grey, TextAlignmentOptions.Left, false);
         UIKit.Place(hint.rectTransform, mid, mid, new Vector2(n * 92f + 4f, 0f), new Vector2(60f, 28f));
     }
 

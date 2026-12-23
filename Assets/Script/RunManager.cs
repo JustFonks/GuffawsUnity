@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -39,6 +39,7 @@ public class RunManager : MonoBehaviour
     public float deathAnimTime = 1.4f;   // segundos até aparecer o ecrã de morte (tempo da animação + uma pausa)
     private bool ended;                  // a run acabou (morte ou vitória)
     private EndScreen endScreen;
+    private GiftScreen giftScreen;
 
     void Awake()
     {
@@ -50,12 +51,16 @@ public class RunManager : MonoBehaviour
         player = GetComponent<GameRefs>().player;
 
         RunStats.Reset();
+        GuffawGifts.Current = GuffawGifts.None;   // cada run começa sem Gift
         Time.timeScale = 1f;
 
         // O HUD e o ecrã final são criados por código, não precisas de os montar no editor
         if (GetComponent<GameHUD>() == null) gameObject.AddComponent<GameHUD>();
         endScreen = GetComponent<EndScreen>();
         if (endScreen == null) endScreen = gameObject.AddComponent<EndScreen>();
+
+        giftScreen = GetComponent<GiftScreen>();
+        if (giftScreen == null) giftScreen = gameObject.AddComponent<GiftScreen>();
 
         if (fade != null) fade.alpha = 1f;   // começa tudo a preto e abre
 
@@ -175,6 +180,14 @@ public class RunManager : MonoBehaviour
         loop++;
         index = -1;
         BuildRun();
+
+        // Escolha do Guffaw's Gift antes de voltar ao início (jogo parado)
+        player.canMove = false;
+        player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+        Time.timeScale = 0f;
+        yield return StartCoroutine(giftScreen.Choose());
+        player.GetComponent<Health>().RefreshGift();
+        Time.timeScale = 1f;
 
         yield return StartCoroutine(Load(startRoom));
 
