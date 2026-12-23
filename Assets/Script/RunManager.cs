@@ -178,6 +178,7 @@ public class RunManager : MonoBehaviour
     IEnumerator DoLoop()
     {
         loop++;
+        LogbookAviso.RegistarLoop(loop);
         index = -1;
         BuildRun();
 
