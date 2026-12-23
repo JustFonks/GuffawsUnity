@@ -918,8 +918,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RunManager
   startRoom: {fileID: 4953416070732044834, guid: 12e6e4fa8a95d7d4d993b90c2adef4e5, type: 3}
   puzzleRooms:
-  - {fileID: 6130350743929873666, guid: 2f5e23fa57cad3d4eb39e7d1d085d05a, type: 3}
-  - {fileID: 6130350743929873666, guid: 2f5e23fa57cad3d4eb39e7d1d085d05a, type: 3}
+  - {fileID: 6130350743929873666, guid: 35e834cfe3034a040af6db9a48d9229e, type: 3}
+  - {fileID: 6130350743929873666, guid: 35e834cfe3034a040af6db9a48d9229e, type: 3}
   combatRooms:
   - {fileID: 7771372448516797794, guid: 4c980380b0d298d408e80d3d97498ea8, type: 3}
   - {fileID: 7771372448516797794, guid: 4c980380b0d298d408e80d3d97498ea8, type: 3}

@@ -1928,7 +1928,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -4.062046, y: 2.1447964}
+  m_Offset: {x: -3.9533691, y: 2.0485487}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -1938,7 +1938,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 43.785378, y: 14.552036}
+  m_Size: {x: 44.00273, y: 14.359541}
   m_EdgeRadius: 0
 --- !u!1 &3959663226375085636
 GameObject:
@@ -1969,7 +1969,7 @@ Transform:
   m_GameObject: {fileID: 3959663226375085636}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 15.26, y: -1.0689, z: 0}
+  m_LocalPosition: {x: 12.48, y: -1.0689, z: 0}
   m_LocalScale: {x: 0.09162154, y: 0.08082064, z: 1.0283}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2069,7 +2069,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.02810669, y: 0.031859875}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -2079,7 +2079,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3, y: 2}
+  m_Size: {x: 10.701862, y: 14.427566}
   m_EdgeRadius: 0
 --- !u!114 &6650676753998732346
 MonoBehaviour:
@@ -2835,7 +2835,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.16286516, y: 0.075172424}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -2845,7 +2845,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 8.166109, y: 15.883457}
   m_EdgeRadius: 0
 --- !u!114 &1953576615066376757
 MonoBehaviour:
@@ -3420,7 +3420,7 @@ Transform:
   m_GameObject: {fileID: 7013721907891540081}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 13.17, y: -1.51, z: 0}
+  m_LocalPosition: {x: 14.98, y: -1.47, z: 0}
   m_LocalScale: {x: 5.25, y: 5.85, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3520,7 +3520,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: -0.0039018095, y: 0.0074555427}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -3530,7 +3530,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.5291925, y: 0.9010521}
   m_EdgeRadius: 0
 --- !u!114 &3528569709746447247
 MonoBehaviour:
