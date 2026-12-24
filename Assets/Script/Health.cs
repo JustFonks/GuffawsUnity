@@ -20,6 +20,11 @@ public class Health : MonoBehaviour
     public string displayName;         // opcional: nome mostrado nas estatísticas (se vazio usa o nome do objeto)
     public bool isBoss;                // opcional: liga no boss (também deteta "boss" no nome do objeto)
 
+    public float invincibleTime = 0.8f;   // só no Player: tempo sem levar dano depois de um golpe
+    private float safeUntil;
+
+    public bool Parried { get; private set; }   // o último golpe foi bloqueado com parry?
+
     public int Current { get { return current; } }
     public int Max
     {
@@ -56,6 +61,7 @@ public class Health : MonoBehaviour
     // source = quem causou o dano (aparece no ecrã de morte)
     public void TakeDamage(int amount, string source = null)
     {
+        Parried = false;
         if (dead) return;
 
         if (invulnerable)
@@ -68,7 +74,12 @@ public class Health : MonoBehaviour
         if (isPlayer && source != "Dado Viciado")
         {
             PlayerParry parry = GetComponent<PlayerParry>();
-            if (parry != null && parry.TryBlock()) return;
+            if (parry != null && parry.TryBlock())
+            {
+                Parried = true;
+                return;
+            }
+            if (Time.time < safeUntil) return;   // ainda está invencível
         }
 
         if (isPlayer) amount *= GuffawGifts.Current.damageTakenMult;
@@ -85,6 +96,11 @@ public class Health : MonoBehaviour
         StartCoroutine(Flash());
 
         if (current <= 0) Die();
+        else if (isPlayer && source != "Dado Viciado")
+        {
+            safeUntil = Time.time + invincibleTime;
+            StartCoroutine(Blink());
+        }
     }
 
     // Usado pelo RoomInfo: nos loops os inimigos ficam com mais vida
@@ -107,6 +123,17 @@ public class Health : MonoBehaviour
     {
         current = Mathf.Min(current + amout, Max); // não deixa passar de maxHealth
         UpdateText(); // atualiza a barra
+    }
+
+    // O jogador pisca enquanto está invencível
+    IEnumerator Blink()
+    {
+        while (Time.time < safeUntil)
+        {
+            sr.enabled = !sr.enabled;
+            yield return new WaitForSeconds(0.1f);
+        }
+        sr.enabled = true;
     }
 
     // Pisca com outra cor durante uma fração de segundo

@@ -1393,7 +1393,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
   damage: 1
   range: 1.2
-  radius: 2.5
+  radius: 1.2
   cooldown: 0.4
   movement: {fileID: 726434310}
 --- !u!114 &726434312
@@ -1416,8 +1416,9 @@ MonoBehaviour:
   healthBar: {fileID: 0}
   dropPrefab: {fileID: 0}
   invulnerable: 0
-  displayName: 
+  displayName: Player
   isBoss: 0
+  invincibleTime: 0.4
 --- !u!95 &726434313
 Animator:
   serializedVersion: 7

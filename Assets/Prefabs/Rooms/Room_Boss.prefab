@@ -1195,7 +1195,7 @@ Transform:
   m_GameObject: {fileID: 7638556836996933966}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -39.35, y: 2.29, z: 0}
+  m_LocalPosition: {x: -50.02, y: 2.29, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1432,6 +1432,35 @@ MonoBehaviour:
   chargeStun: 1.6
   clearHeight: 1.2
   chargeColor: {r: 1, g: 0.25, b: 0.2, a: 1}
+  foldFrames:
+  - {fileID: 5209688562914534949, guid: 16aab4c3d28e27841ad1c19a932de8a6, type: 3}
+  - {fileID: 5896356831632441524, guid: 16aab4c3d28e27841ad1c19a932de8a6, type: 3}
+  - {fileID: -4645554937742810395, guid: 16aab4c3d28e27841ad1c19a932de8a6, type: 3}
+  - {fileID: 5173535477002405809, guid: 16aab4c3d28e27841ad1c19a932de8a6, type: 3}
+  - {fileID: 4677203545892204970, guid: 16aab4c3d28e27841ad1c19a932de8a6, type: 3}
+  - {fileID: -5399572882864187088, guid: 16aab4c3d28e27841ad1c19a932de8a6, type: 3}
+  - {fileID: -4139859210535614484, guid: 16aab4c3d28e27841ad1c19a932de8a6, type: 3}
+  - {fileID: -4852725432510238659, guid: 16aab4c3d28e27841ad1c19a932de8a6, type: 3}
+  rollFrames:
+  - {fileID: 891222473882718727, guid: 07cfd9ef8df762d43a3b29c2813aab02, type: 3}
+  - {fileID: 6870412207124781276, guid: 07cfd9ef8df762d43a3b29c2813aab02, type: 3}
+  - {fileID: 4397050688738021383, guid: 07cfd9ef8df762d43a3b29c2813aab02, type: 3}
+  - {fileID: 3599422585036490486, guid: 07cfd9ef8df762d43a3b29c2813aab02, type: 3}
+  - {fileID: 7220051956366054231, guid: 07cfd9ef8df762d43a3b29c2813aab02, type: 3}
+  - {fileID: -8216973390566126611, guid: 07cfd9ef8df762d43a3b29c2813aab02, type: 3}
+  - {fileID: -1724612277127528064, guid: 07cfd9ef8df762d43a3b29c2813aab02, type: 3}
+  - {fileID: 8349273395643560864, guid: 07cfd9ef8df762d43a3b29c2813aab02, type: 3}
+  unfoldFrames:
+  - {fileID: 2382409515052133217, guid: a800cb16715269a48913e129893c15ab, type: 3}
+  - {fileID: 7023967505365579323, guid: a800cb16715269a48913e129893c15ab, type: 3}
+  - {fileID: -1717571410731532817, guid: a800cb16715269a48913e129893c15ab, type: 3}
+  - {fileID: -7562425752845467675, guid: a800cb16715269a48913e129893c15ab, type: 3}
+  - {fileID: -3888744718238467014, guid: a800cb16715269a48913e129893c15ab, type: 3}
+  - {fileID: -5435648567940762087, guid: a800cb16715269a48913e129893c15ab, type: 3}
+  - {fileID: -8733999525674671081, guid: a800cb16715269a48913e129893c15ab, type: 3}
+  - {fileID: 8321540012173856977, guid: a800cb16715269a48913e129893c15ab, type: 3}
+  rollFps: 8
+  unfoldTime: 0.5
   leapWindup: 0.6
   leapTime: 1.1
   maxLeapSpeed: 14
@@ -1693,7 +1722,7 @@ Transform:
   m_GameObject: {fileID: 9204362647125437877}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -35.47, y: -1.52, z: 0}
+  m_LocalPosition: {x: -40.92, y: -1.52, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

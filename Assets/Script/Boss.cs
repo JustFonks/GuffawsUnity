@@ -24,11 +24,18 @@ public class Boss : Enemy
     public float slamRecovery = 0.7f;
 
     [Header("Investida")]
-    public float chargeWindup = 1f;
+    public float chargeWindup = 1.2f;
     public float chargeSpeed = 14f;
     public float chargeStun = 1.6f;       // fica vulnerável depois de bater na parede
     public float clearHeight = 1.2f;      // se os teus pés estiverem acima disto (saltaste), não levas dano
     public Color chargeColor = new Color(1f, 0.25f, 0.2f);
+
+    [Header("Sprites da investida (opcional)")]
+    public Sprite[] foldFrames;           // dobra-se numa bola, salta e aterra (windup)
+    public Sprite[] rollFrames;           // a bola a rodar (em ciclo)
+    public Sprite[] unfoldFrames;         // desdobra-se depois de bater
+    public float rollFps = 8f;            // velocidade da rotação (sobe se parecer que patina)
+    public float unfoldTime = 0.5f;
 
     [Header("Salto")]
     public float leapWindup = 0.6f;
@@ -58,6 +65,7 @@ public class Boss : Enemy
     private float nextAction;
     private float stuckTimer, lastX;
     private Move lastMove = Move.Summon;
+    private Sprite standSprite;               // o sprite normal, para voltar a ele
     private readonly List<Enemy> minions = new List<Enemy>();
 
     // barra de vida grande
@@ -65,6 +73,9 @@ public class Boss : Enemy
     private CanvasGroup barGroup;
     private RectTransform barFill, barTrail;
     private float trail = 1f;
+    private TextMeshProUGUI warnLabel;          // "SALTA!"
+    private static Sprite whiteSprite;
+    private readonly List<GameObject> strips = new List<GameObject>();   // faixas de aviso ativas
 
     private float Reach { get { return col.bounds.extents.x + slamReach; } }
     private float Speed { get { return chaseSpeed * (phase2 ? phase2Speed : 1f); } }
@@ -76,6 +87,7 @@ public class Boss : Enemy
         col = GetComponent<Collider2D>();
         playerCols = player.GetComponents<Collider2D>();
         room = GetComponentInParent<RoomInfo>();
+        standSprite = sr.sprite;
         lastX = transform.position.x;
 
         BuildBar();
@@ -169,6 +181,7 @@ public class Boss : Enemy
         else yield return StartCoroutine(Summon());
 
         sr.color = baseColor;
+        if (standSprite != null) sr.sprite = standSprite;
         SetPassThrough(false);
         stuckTimer = 0f;
         lastX = transform.position.x;
@@ -196,12 +209,31 @@ public class Boss : Enemy
 
     IEnumerator Charge()
     {
-        yield return StartCoroutine(Telegraph(chargeWindup, chargeColor, true));
-
-        float d = DirectionToPlayer();
-        Face(d);
         Bounds b = room.bounds.bounds;
         float half = col.bounds.extents.x;
+
+        // Aviso: faixa vermelha no chão com o caminho da investida + "SALTA!"
+        SpriteRenderer lane, line;
+        MakeLane(out lane, out line);
+        SetWarn(true);
+
+        float d = DirectionToPlayer();
+        for (float t = 0f; t < chargeWindup; t += Time.deltaTime)
+        {
+            if (t < chargeWindup - 0.3f) d = DirectionToPlayer();   // nos últimos 0,3 s a direção fica fixa
+            Face(d);
+            float lim = d > 0f ? b.max.x - half : b.min.x + half;
+            UpdateLane(lane, line, lim, t);
+
+            if (foldFrames != null && foldFrames.Length > 0)
+                ShowFrame(foldFrames, t / chargeWindup);   // dobra-se, salta e aterra como bola
+            else
+                sr.color = (Mathf.FloorToInt(t / 0.1f) % 2 == 0) ? chargeColor : baseColor;
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+            yield return null;
+        }
+        sr.color = baseColor;
+
         float limit = d > 0f ? b.max.x - half : b.min.x + half;
 
         SetPassThrough(true);   // atravessa o jogador: se saltares, não levas dano
@@ -214,6 +246,9 @@ public class Boss : Enemy
             if (t > 0.3f && Mathf.Abs(rb.linearVelocity.x) < 0.5f) break;   // bateu em algo
 
             rb.linearVelocity = new Vector2(d * chargeSpeed, rb.linearVelocity.y);
+            UpdateLane(lane, line, limit, 0.1f);
+            if (rollFrames != null && rollFrames.Length > 0)
+                sr.sprite = rollFrames[Mathf.FloorToInt(t * rollFps) % rollFrames.Length];   // a bola roda
 
             if (!hit && Overlap(col.bounds, playerCols[0].bounds)
                 && playerCols[0].bounds.min.y < col.bounds.min.y + clearHeight)
@@ -226,9 +261,21 @@ public class Boss : Enemy
 
         Stop();
         SetPassThrough(false);
+        SetWarn(false);
+        if (lane != null) Destroy(lane.gameObject);
+        if (line != null) Destroy(line.gameObject);
         CameraFollows.Shake(0.5f, 0.35f);
 
-        // Bateu na parede: fica tonto e vulnerável
+        // Bateu na parede: desdobra-se e fica tonto (vulnerável)
+        if (unfoldFrames != null && unfoldFrames.Length > 0)
+        {
+            for (float u = 0f; u < unfoldTime; u += Time.deltaTime)
+            {
+                ShowFrame(unfoldFrames, u / unfoldTime);
+                yield return null;
+            }
+            sr.sprite = standSprite;
+        }
         yield return StartCoroutine(Recover(parried ? parryStun : chargeStun, true));
     }
 
@@ -325,6 +372,13 @@ public class Boss : Enemy
         sr.color = baseColor;
     }
 
+    // Mostra o frame correspondente a um progresso de 0 a 1
+    void ShowFrame(Sprite[] frames, float progress)
+    {
+        int i = Mathf.Clamp(Mathf.FloorToInt(progress * frames.Length), 0, frames.Length - 1);
+        sr.sprite = frames[i];
+    }
+
     // Parado depois do ataque: é a tua janela para bater
     IEnumerator Recover(float time, bool tinted)
     {
@@ -343,9 +397,8 @@ public class Boss : Enemy
     bool HitPlayer()
     {
         Health h = player.GetComponent<Health>();
-        int before = h.Current;
         h.TakeDamage(damage, bossName);
-        return h.Current == before;
+        return h.Parried;
     }
 
     // Enquanto salta ou investe, o boss atravessa o jogador (assim podes saltar "por dentro")
@@ -368,6 +421,59 @@ public class Boss : Enemy
             Projectile.Spawn(shockSprite, sr.sharedMaterial, pos, new Vector2(side * shockSpeed, 0f),
                              damage, bossName, shockScale, 0f, transform.parent);
         }
+    }
+
+    // Cria a faixa de aviso: zona vermelha até à altura que tens de saltar + linha branca no topo
+    void MakeLane(out SpriteRenderer lane, out SpriteRenderer line)
+    {
+        if (whiteSprite == null)
+        {
+            Texture2D tex = new Texture2D(4, 4);
+            Color[] px = new Color[16];
+            for (int i = 0; i < px.Length; i++) px[i] = Color.white;
+            tex.SetPixels(px);
+            tex.Apply();
+            whiteSprite = Sprite.Create(tex, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4f);   // 1 unidade
+        }
+
+        lane = NewStrip("AvisoInvestida", 4);
+        line = NewStrip("AvisoLinha", 5);
+    }
+
+    SpriteRenderer NewStrip(string n, int order)
+    {
+        GameObject go = new GameObject(n);
+        go.transform.SetParent(transform.parent, true);
+        SpriteRenderer r = go.AddComponent<SpriteRenderer>();
+        r.sprite = whiteSprite;
+        r.sortingOrder = order;
+        strips.Add(go);
+        return r;
+    }
+
+    // Posiciona a faixa entre o boss e a parede de destino
+    void UpdateLane(SpriteRenderer lane, SpriteRenderer line, float limitX, float t)
+    {
+        if (lane == null) return;
+
+        float footY = col.bounds.min.y;
+        float x0 = transform.position.x;
+        float width = Mathf.Max(0.1f, Mathf.Abs(limitX - x0));
+        float cx = (x0 + limitX) * 0.5f;
+        float pulse = 0.25f + 0.2f * Mathf.Abs(Mathf.Sin(t * 12f));
+
+        lane.transform.position = new Vector3(cx, footY + clearHeight * 0.5f, transform.position.z);
+        lane.transform.localScale = new Vector3(width, clearHeight, 1f);
+        lane.color = new Color(1f, 0.1f, 0.1f, pulse);
+
+        line.transform.position = new Vector3(cx, footY + clearHeight, transform.position.z);
+        line.transform.localScale = new Vector3(width, 0.12f, 1f);
+        line.color = new Color(1f, 1f, 1f, 0.9f);
+    }
+
+    void SetWarn(bool on)
+    {
+        if (warnLabel != null) warnLabel.gameObject.SetActive(on);
     }
 
     bool NearWall()
@@ -426,6 +532,10 @@ public class Boss : Enemy
         TextMeshProUGUI label = UIKit.Label(canvas.transform, bossName, 40f, new Color(0.9f, 0.8f, 1f), TextAlignmentOptions.Center, true);
         UIKit.Place(label.rectTransform, top, top, new Vector2(0f, -25f), new Vector2(900f, 50f));
 
+        warnLabel = UIKit.Label(canvas.transform, "!! SALTA !!", 72f, new Color(1f, 0.2f, 0.2f), TextAlignmentOptions.Center, true);
+        UIKit.Place(warnLabel.rectTransform, top, top, new Vector2(0f, -150f), new Vector2(900f, 90f));
+        warnLabel.gameObject.SetActive(false);
+
         Image frame = UIKit.Img("Moldura", canvas.transform, new Color(0.95f, 0.75f, 0.2f));
         UIKit.Place(frame.rectTransform, top, top, new Vector2(0f, -78f), new Vector2(1012f, 38f));
 
@@ -468,6 +578,10 @@ public class Boss : Enemy
         if (trail < ratio) trail = ratio;
         SetBar(barTrail, trail);
 
+        // o texto SALTA! pisca
+        if (warnLabel != null && warnLabel.gameObject.activeSelf)
+            warnLabel.alpha = Mathf.FloorToInt(Time.time * 8f) % 2 == 0 ? 1f : 0.35f;
+
         // esconde a barra se o jogador morreu
         Health playerHealth = player != null ? player.GetComponent<Health>() : null;
         if (playerHealth != null && playerHealth.Current <= 0) barGroup.alpha = 0f;
@@ -476,6 +590,8 @@ public class Boss : Enemy
     void OnDestroy()
     {
         if (barCanvas != null) Destroy(barCanvas);
+        foreach (GameObject g in strips)
+            if (g != null) Destroy(g);
         foreach (Enemy m in minions)
             if (m != null) Destroy(m.gameObject);
     }

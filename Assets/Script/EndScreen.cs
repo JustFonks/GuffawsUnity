@@ -7,7 +7,7 @@ using UnityEngine.UI;
 using TMPro;
 
 // Ecrã final (morte ou vitória), construído por código e inspirado no "Game Report" do Risk of Rain 2.
-// O RunManager chama Show(...). Não precisas de montar nada no editor.
+// O RunManager chama Show(...).
 public class EndScreen : MonoBehaviour
 {
     private CanvasGroup rootGroup;
@@ -84,7 +84,7 @@ public class EndScreen : MonoBehaviour
         Row(c1, "Boss derrotado", RunStats.bossDefeated ? "Sim" : "Não", RunStats.bossDefeated ? gold : Color.white, Color.white, false);
         Row(c1, "Dano causado", RunStats.damageDealt.ToString(), Color.white, Color.white, false);
         Row(c1, "Dano sofrido", RunStats.damageTaken.ToString(), Color.white, Color.white, false);
-        Row(c1, "Dano por ataque", pa != null ? pa.damage.ToString() : "-", Color.white, Color.white, false);
+        Row(c1, "Dano por ataque", pa != null ? pa.FinalDamage.ToString() : "-", Color.white, Color.white, false);
         Row(c1, "Vida máxima", ph != null ? ph.Max.ToString() : "-", Color.white, Color.white, false);
 
         // Coluna 2: inimigos derrotados

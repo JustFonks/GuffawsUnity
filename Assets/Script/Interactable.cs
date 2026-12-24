@@ -39,6 +39,8 @@ public class Interactable : MonoBehaviour
     {
         Keyboard kb = Keyboard.current;
 
+        if (Time.timeScale == 0f) return;
+
         if (popup == null || prompt == null || player == null) return;
 
         if (!playerNear || kb == null || InventoryUI.IsOpen) return;

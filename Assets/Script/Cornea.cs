@@ -107,9 +107,8 @@ public class Cornea : Enemy
         if (Mathf.Abs(player.position.x - transform.position.x) <= attackRange * 1.3f)
         {
             Health target = player.GetComponent<Health>();
-            int before = target.Current;
             target.TakeDamage(damage, name);
-            parried = target.Current == before;   // não perdeu vida = fez parry
+            parried = target.Parried;
         }
 
         yield return new WaitForSeconds(lungeTime);
