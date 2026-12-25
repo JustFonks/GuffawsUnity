@@ -22,6 +22,10 @@ public class Boss : Enemy
     public float slamReach = 1.5f;        // alcance além da largura do corpo
     public float slamWindup = 0.7f;
     public float slamRecovery = 0.7f;
+    public float slamLungeDistance = 3.5f;  // quanto avança no golpe (em unidades)
+    public float slamLungeTime = 0.15f;     // duração do avanço
+    public Color slamColor = new Color(1f, 0.9f, 0.2f);   // cor do aviso (sem sprites)
+    public Sprite[] slamFrames;             // opcional, 4 frames: preparação 1, preparação 2, golpe, recuperação
 
     [Header("Investida")]
     public float chargeWindup = 1.2f;
@@ -193,17 +197,35 @@ public class Boss : Enemy
 
     IEnumerator Slam()
     {
-        yield return StartCoroutine(Telegraph(slamWindup, attackColor, true));
+        bool frames = slamFrames != null && slamFrames.Length >= 4;
+
+        if (frames)
+        {
+            // preparação com sprites: 1.º frame na primeira metade, 2.º na segunda
+            for (float t = 0f; t < slamWindup; t += Time.deltaTime)
+            {
+                Face(DirectionToPlayer());
+                sr.sprite = slamFrames[t < slamWindup * 0.5f ? 0 : 1];
+                rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+                yield return null;
+            }
+        }
+        else
+        {
+            yield return StartCoroutine(Telegraph(slamWindup, slamColor, true));
+        }
 
         float d = DirectionToPlayer();
-        rb.linearVelocity = new Vector2(d * lungeDistance / lungeTime, rb.linearVelocity.y);
+        rb.linearVelocity = new Vector2(d * slamLungeDistance / slamLungeTime, rb.linearVelocity.y);
+        if (frames) sr.sprite = slamFrames[2];
 
         bool parried = false;
         if (Mathf.Abs(player.position.x - transform.position.x) <= Reach * 1.1f) parried = HitPlayer();
         CameraFollows.Shake(0.25f, 0.2f);
 
-        yield return new WaitForSeconds(lungeTime);
+        yield return new WaitForSeconds(slamLungeTime);
         Stop();
+        if (frames) sr.sprite = slamFrames[3];
         yield return StartCoroutine(Recover(parried ? parryStun : slamRecovery, parried));
     }
 
@@ -596,3 +618,25 @@ public class Boss : Enemy
             if (m != null) Destroy(m.gameObject);
     }
 }
+
+#if UNITY_EDITOR
+// Esconde no Inspector os campos do Enemy que o Guffaw não usa (ou que passaram para "Golpe de perto").
+// Os campos continuam a existir no Enemy: só deixam de aparecer aqui.
+[UnityEditor.CustomEditor(typeof(Boss))]
+public class BossEditor : UnityEditor.Editor
+{
+    static readonly string[] hidden =
+    {
+        "patrolSpeed", "patrolDistance", "detectRange",
+        "attackRange", "attackCooldown", "windupTime",
+        "lungeTime", "lungeDistance", "attackColor"
+    };
+
+    public override void OnInspectorGUI()
+    {
+        serializedObject.Update();
+        DrawPropertiesExcluding(serializedObject, hidden);
+        serializedObject.ApplyModifiedProperties();
+    }
+}
+#endif
