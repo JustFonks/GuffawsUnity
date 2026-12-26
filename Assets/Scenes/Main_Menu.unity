@@ -291,8 +291,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -15, y: -10}
-  m_SizeDelta: {x: 186.80402, y: 76.164795}
+  m_AnchoredPosition: {x: -10, y: -10}
+  m_SizeDelta: {x: 164.936, y: 67.9643}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &905656838
 MonoBehaviour:
@@ -315,7 +315,7 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.4339623, g: 0.051584173, b: 0.051584173, a: 1}
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -370,7 +370,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -8605645539181391653, guid: b656ea5ef73f7d643badac0416cb5936, type: 3}
+  m_Sprite: {fileID: -3465843983445927688, guid: fe7246b7e52bc5048a1138ea3eb8a1f4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -423,7 +423,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -240, y: 131.1}
+  m_AnchoredPosition: {x: -419.25, y: 54.935}
   m_SizeDelta: {x: 186.80402, y: 76.164795}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &983140172
@@ -447,7 +447,7 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.86415094, g: 0.5983838, b: 0.5983838, a: 1}
+    m_NormalColor: {r: 0.5924529, g: 0.5924529, b: 0.5924529, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -502,7 +502,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 2398076087424357371, guid: ea59e87498a628c4d9fd975bf1cd56ca, type: 3}
+  m_Sprite: {fileID: 1594481078308097237, guid: efee8061ed6b21d4fad67bea485c3d29, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -802,11 +802,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1963509416138116203, guid: 048f9ed574b1ec341a431c8f8795ab47, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 6
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1963509416138116203, guid: 048f9ed574b1ec341a431c8f8795ab47, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 60
+      value: 131.1
       objectReference: {fileID: 0}
     - target: {fileID: 3265549949603177260, guid: 048f9ed574b1ec341a431c8f8795ab47, type: 3}
       propertyPath: m_AnchorMax.x
@@ -826,11 +826,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3265549949603177260, guid: 048f9ed574b1ec341a431c8f8795ab47, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 249
+      value: 254
       objectReference: {fileID: 0}
     - target: {fileID: 3265549949603177260, guid: 048f9ed574b1ec341a431c8f8795ab47, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 61
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 3282943104940954193, guid: 048f9ed574b1ec341a431c8f8795ab47, type: 3}
       propertyPath: m_Sprite
@@ -866,11 +866,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4690711371681650547, guid: 048f9ed574b1ec341a431c8f8795ab47, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -240
+      value: -246
       objectReference: {fileID: 0}
     - target: {fileID: 4690711371681650547, guid: 048f9ed574b1ec341a431c8f8795ab47, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 62
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 6308432155441028258, guid: 048f9ed574b1ec341a431c8f8795ab47, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
