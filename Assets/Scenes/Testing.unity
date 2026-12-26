@@ -1408,7 +1408,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce61c0ac623a7ec48a8b8032fe16cc02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 3
+  maxHealth: 40
   isPlayer: 1
   healthText: {fileID: 0}
   flashColor: {r: 1, g: 1, b: 1, a: 1}

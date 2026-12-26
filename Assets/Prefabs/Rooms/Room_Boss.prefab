@@ -1425,13 +1425,17 @@ MonoBehaviour:
   phase2Speed: 1.4
   phase2PauseMult: 0.6
   parryStun: 2
-  slamReach: 1.5
+  slamReach: 2.9
   slamWindup: 0.7
   slamRecovery: 0.7
-  slamLungeDistance: 4
-  slamLungeTime: 0.15
+  slamLungeDistance: 1.5
+  slamLungeTime: 0.25
   slamColor: {r: 1, g: 0.9, b: 0.2, a: 1}
-  slamFrames: []
+  slamFrames:
+  - {fileID: 1496434763856463256, guid: e112daab96fc1584aa151285d1578287, type: 3}
+  - {fileID: -8644699221142085777, guid: e112daab96fc1584aa151285d1578287, type: 3}
+  - {fileID: 2684028280963592741, guid: e112daab96fc1584aa151285d1578287, type: 3}
+  - {fileID: 3793291378936039993, guid: e112daab96fc1584aa151285d1578287, type: 3}
   chargeWindup: 1
   chargeSpeed: 14
   chargeStun: 1.6

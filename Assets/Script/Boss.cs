@@ -24,8 +24,9 @@ public class Boss : Enemy
     public float slamRecovery = 0.7f;
     public float slamLungeDistance = 3.5f;  // quanto avança no golpe (em unidades)
     public float slamLungeTime = 0.15f;     // duração do avanço
+    public float slamStrikeHold = 0.35f;    // tempo que o frame do golpe (língua esticada) fica visível
     public Color slamColor = new Color(1f, 0.9f, 0.2f);   // cor do aviso (sem sprites)
-    public Sprite[] slamFrames;             // opcional, 4 frames: preparação 1, preparação 2, golpe, recuperação
+    public Sprite[] slamFrames;             // 4 frames: preparação 1, preparação 2, golpe, recuperação
 
     [Header("Investida")]
     public float chargeWindup = 1.2f;
@@ -225,6 +226,7 @@ public class Boss : Enemy
 
         yield return new WaitForSeconds(slamLungeTime);
         Stop();
+        if (frames && slamStrikeHold > slamLungeTime) yield return new WaitForSeconds(slamStrikeHold - slamLungeTime);
         if (frames) sr.sprite = slamFrames[3];
         yield return StartCoroutine(Recover(parried ? parryStun : slamRecovery, parried));
     }
