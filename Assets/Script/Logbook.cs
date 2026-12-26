@@ -19,16 +19,183 @@ public class Logbook : MonoBehaviour
 
     // As folhas estão aqui para o jogo e o Logbook usarem a mesma lista
     public static readonly Entrada[] Todas =
+{
+    new Entrada
     {
-        new Entrada { titulo = "uh", loops = 1, texto = "Né lol" },
-        new Entrada { titulo = "uh2", loops = 2, texto = "" },
-        new Entrada { titulo = "uh3", loops = 3, texto = "" },
-        new Entrada { titulo = "uh4", loops = 5, texto = "" },
-        new Entrada { titulo = "uh5", loops = 7, texto = "" },
-        new Entrada { titulo = "uh6", loops = 10, texto = "" },
-        new Entrada { titulo = "uh7", loops = 12, texto = "" },
-        new Entrada { titulo = "uh8", loops = 15, texto = "" },
-    };
+        titulo = "17 de janeiro de 1980",
+        loops = 1,
+        texto = @"Todas as crianças chegaram alegremente para brincar no parque de diversões!
+
+Sorrisos espalhei,
+doces a todas dei,
+cada criança ao chegar,
+sabe que um feliz dia vai passar!
+
+Todas as crianças merecem ser felizes, todas sem exceção."
+    },
+
+    new Entrada
+    {
+        titulo = "9 de setembro de 1985",
+        loops = 2,
+        texto = @"Hoje foi um dia maravilhoso!
+
+As famílias continuam a chegar e o parque nunca pareceu tão cheio. Ouvir as gargalhadas das crianças é a melhor recompensa que poderia pedir.
+
+Uma menina perguntou-me se eu estaria aqui amanhã. Claro que sim! O Guffaw nunca abandona os seus pequenos amigos.
+
+Enquanto houver crianças para fazer sorrir, haverá sempre um motivo para continuar!
+
+Amanhã será outro dia de alegria!"
+    },
+
+    new Entrada
+    {
+        titulo = "22 de fevereiro de 1993",
+        loops = 3,
+        texto = @"Cada vez menos famílias aparecem,
+as crianças parecem nem sorrir.
+
+Vejo-as de nariz enfiado em umas máquinas.
+Que farão elas?
+
+Ficam horas a olhar para aqueles ecrãs,
+carregam em botões e não falam com ninguém.
+
+Será que já não gostam dos nossos brinquedos?
+
+Pobres crianças...
+Esqueceram-se de como é brincar?"
+    },
+
+    new Entrada
+    {
+        titulo = "14 de junho de 1998",
+        loops = 5,
+        texto = @"Já não sei quando foi a última vez que ouvi uma gargalhada verdadeira.
+
+Os pais chegam, olham à sua volta e vão embora. Alguns nem deixam os filhos entrar. Outros dizem que os pequenos preferem ficar em casa a jogar nas suas consolas.
+
+Mas o Guffaw continua aqui! Continuo a preparar os doces, a limpar os brinquedos e a arranjar os velhos carrinhos.
+
+Hoje encontrei um desenho de uma criança junto à entrada. Era um desenho meu, com um grande sorriso!
+
+Pelo menos alguém ainda se lembra de como era feliz aqui.
+
+Não vou desistir. Não posso desistir."
+    },
+
+    new Entrada
+    {
+        titulo = "2 de março de 2001",
+        loops = 7,
+        texto = @"Hoje vi uma criança, pela primeira vez em dois meses.
+
+Não a consegui fazer sorrir. Será que o Guffaw já não é bom o suficiente?
+
+Será que o Guffaw perdeu o poder de trazer sorrisos ao rosto de todos?
+
+Ouvi os diretores falarem em fechar algumas atrações. Dizem que já não há dinheiro para as manter.
+
+Que marotos!
+
+Se fecharem as portas, como poderão as crianças entrar? Não terão eles pensado nisto?"
+    },
+
+    new Entrada
+    {
+        titulo = "8 de agosto de 2004",
+        loops = 10,
+        texto = @"Tenho tentado de tudo.
+
+Os doces já não resultam. Os brinquedos estão parados. Até as músicas parecem ter perdido a alegria.
+
+Hoje tentei brincar com um dos funcionários. Ele afastou-se. Será que não tenho piada? Será que ele era um maroto?
+
+O Guffaw nunca incomodou ninguém! O Guffaw só quer fazer sorrir!
+
+Dizem que agora as crianças preferem jogar em casa, que podem ter aventuras sem sequer sair do sofá.
+
+Mas que aventuras são essas, se não há amigos para abraçar?
+
+Talvez precisem de algo diferente. Talvez as crianças precisem de uma surpresa maior, de uma brincadeira que nunca esquecerão.
+
+Vou pensar nisso.
+
+Tenho muito tempo para pensar."
+    },
+
+    new Entrada
+    {
+        titulo = "20 de novembro de 2006",
+        loops = 12,
+        texto = @"O Guffaw está sozinho.
+
+O Guffaw não tem a quem fazer sorrisos.
+
+O Guffaw está com funcionários.
+Funcionários não serem bons para visitas.
+
+Guffaw está a mudar.
+
+Guffaw ter medo.
+
+As portas ainda estão abertas, mas ninguém entra. Ninguém quer brincar.
+
+Todos têm máquinas em casa.
+Todos têm jogos novos.
+Todos se esqueceram do Guffaw.
+
+Guffaw não gosta de estar sozinho.
+
+Guffaw precisa de crianças.
+
+As portas fecharam."
+    },
+
+    new Entrada
+    {
+        titulo = "7 de abril de 2008",
+        loops = 15,
+        texto = @"Já não tenho a certeza de quanto tempo passou.
+
+Os funcionários diziam que eu estava diferente. Agora já não estão cá para o dizer.
+
+Descobri uma coisa nova.
+
+Assustar pessoas faz-me rir.
+
+E eu só quero brincar!
+
+Tenho preparado uma nova atração. Uma surpresa especial, só para os marotos que ainda se lembrarem de mim.
+
+Desta vez, ninguém vai querer ir embora.
+
+Não vou deixar que se vão embora.
+
+O Guffaw promete!"
+    },
+
+    new Entrada
+    {
+        titulo = "12 de maio de 2010",
+        loops = 18,
+        texto = @"O Guffaw está diferente,
+pronto para tudo de si apresentar.
+
+Quem quiser brincar com a gente,
+o seu último sorriso irá dar!
+
+As consolas podem esperar,
+os videojogos podem ficar,
+há uma última brincadeira,
+que ninguém vai querer terminar!
+
+Venham daí todos brincar,
+que a última viagem
+está só a começar!"
+    }
+};
 
     public string menuScene = "Main_Menu";
 
@@ -66,7 +233,7 @@ public class Logbook : MonoBehaviour
 
         Canvas canvas = UIKit.MakeCanvas("LogbookCanvas", 10, transform, true);
 
-        Image fundo = UIKit.Img("Fundo", canvas.transform, new Color(0.07f, 0.04f, 0.09f));
+        Image fundo = UIKit.Img("Fundo", canvas.transform, new Color(0.21f, 0.26f, 0.25f));
         UIKit.Stretch(fundo.rectTransform, 0f);
 
         CriarBotaoVoltar(canvas.transform);
@@ -86,7 +253,7 @@ public class Logbook : MonoBehaviour
 
     void CriarBotaoVoltar(Transform parent)
     {
-        Image img = UIKit.Img("Voltar", parent, new Color(0.2f, 0.15f, 0.25f));
+        Image img = UIKit.Img("Voltar", parent, new Color(0.06f, 0.12f, 0.12f));
         Vector2 tl = new Vector2(0f, 1f);
         UIKit.Place(img.rectTransform, tl, tl, new Vector2(40f, -30f), new Vector2(120f, 70f));
         img.raycastTarget = true;
@@ -103,7 +270,7 @@ public class Logbook : MonoBehaviour
 
     void CriarLista(Transform parent)
     {
-        Image moldura = UIKit.Img("Lista", parent, new Color(0.13f, 0.09f, 0.16f));
+        Image moldura = UIKit.Img("Lista", parent, new Color(0.137f, 0.200f, 0.204f));
         UIKit.Place(moldura.rectTransform, centro, centro, new Vector2(-460f, -50f), new Vector2(800f, 880f));
         moldura.raycastTarget = true;
         ScrollRect scroll = moldura.gameObject.AddComponent<ScrollRect>();
@@ -128,14 +295,14 @@ public class Logbook : MonoBehaviour
         conteudo.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
         // barra de scroll
-        Image barra = UIKit.Img("Barra", moldura.transform, new Color(0.05f, 0.03f, 0.07f));
+        Image barra = UIKit.Img("Barra", moldura.transform, new Color(0.043f, 0.067f, 0.075f));
         barra.rectTransform.anchorMin = new Vector2(1f, 0f);
         barra.rectTransform.anchorMax = new Vector2(1f, 1f);
         barra.rectTransform.offsetMin = new Vector2(-34f, 20f);
         barra.rectTransform.offsetMax = new Vector2(-16f, -20f);
         barra.raycastTarget = true;
 
-        Image pega = UIKit.Img("Pega", barra.transform, new Color(0.7f, 0.45f, 1f));
+        Image pega = UIKit.Img("Pega", barra.transform, new Color(0.196f, 0.286f, 0.294f));
         pega.raycastTarget = true;
         pega.rectTransform.offsetMin = pega.rectTransform.offsetMax = Vector2.zero;
 
@@ -162,7 +329,7 @@ public class Logbook : MonoBehaviour
     {
         bool aberto = Progresso >= e.loops;
 
-        Image slot = UIKit.Img("Slot", parent, new Color(0.35f, 0.28f, 0.42f));
+        Image slot = UIKit.Img("Slot", parent, new Color(0.043f, 0.067f, 0.075f));
         slot.raycastTarget = true;
 
         // bloqueado = silhueta preta
@@ -170,7 +337,7 @@ public class Logbook : MonoBehaviour
         icone.sprite = sprite;
         icone.preserveAspect = true;
         UIKit.Stretch(icone.rectTransform, 35f);
-        if (aberto) icone.color = sprite != null ? Color.white : new Color(0.9f, 0.85f, 0.65f);
+        if (aberto) icone.color = sprite != null ? Color.white : new Color(0.729f, 0.376f, 0.208f);
 
         Button b = slot.gameObject.AddComponent<Button>();
         b.targetGraphic = slot;
@@ -207,8 +374,8 @@ public class Logbook : MonoBehaviour
         }
         else
         {
-            Color metal = new Color(0.75f, 0.7f, 0.8f);
-            Color escuro = new Color(0.07f, 0.04f, 0.09f);
+            Color metal = new Color(0.729f, 0.376f, 0.208f);
+            Color escuro = new Color(0.243f, 0.169f, 0.141f);
             Caixa(bloq, metal, new Vector2(-90f, 250f), new Vector2(45f, 190f));   // argola
             Caixa(bloq, metal, new Vector2(90f, 250f), new Vector2(45f, 190f));
             Caixa(bloq, metal, new Vector2(0f, 345f), new Vector2(225f, 45f));
@@ -218,7 +385,7 @@ public class Logbook : MonoBehaviour
         }
 
         Texto(bloq, "BLOQUEADO", 52f, Color.white, new Vector2(0f, -190f), new Vector2(700f, 70f));
-        condicao = Texto(bloq, "", 34f, new Color(0.75f, 0.7f, 0.8f), new Vector2(0f, -265f), new Vector2(700f, 60f));
+        condicao = Texto(bloq, "", 34f, new Color(0.043f, 0.067f, 0.075f), new Vector2(0f, -265f), new Vector2(700f, 60f));
 
         // folha com o texto
         RectTransform pagina = UIKit.Rect("Folha", painel);

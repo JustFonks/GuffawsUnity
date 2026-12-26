@@ -259,7 +259,7 @@ MonoBehaviour:
   folha: {fileID: 0}
   cadeado: {fileID: 0}
   icones: []
-  loopsDeTeste: -1
+  loopsDeTeste: 10
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
