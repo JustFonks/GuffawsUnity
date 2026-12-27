@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
@@ -21,9 +21,12 @@ public class PauseManager : MonoBehaviour
         Keyboard kb = Keyboard.current;
         if (kb == null || !kb.escapeKey.wasPressedThisFrame) return;
 
+        // com as Settings abertas, o Esc é delas
+        if (SceneManager.GetSceneByName("Settings_Menu").isLoaded) return;
+
         bool loaded = SceneManager.GetSceneByName(pauseScene).isLoaded;
         if (paused && loaded) Resume();
-        else if (!paused && player.canMove) Pause();   // n�o pausa com popup/painel aberto
+        else if (!paused && player.canMove) Pause();   // não pausa com popup/painel aberto
     }
 
     void Pause()

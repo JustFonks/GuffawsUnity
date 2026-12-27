@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
@@ -13,12 +13,18 @@ public class MainMenu : MonoBehaviour
 
     public void Quit()
     {
-        Application.Quit();   // s� funciona numa build, n�o no Editor
+        Application.Quit();   // só funciona numa build, não no Editor
     }
 
     public void LoadScene(string sceneName)
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(sceneName);
+    }
+
+    // Para o botão Settings do menu de PAUSA: abre por cima sem perder a run
+    public void AbrirSettings()
+    {
+        SceneManager.LoadScene("Settings_Menu", LoadSceneMode.Additive);
     }
 }

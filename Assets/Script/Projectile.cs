@@ -58,7 +58,7 @@ public class Projectile : MonoBehaviour
             h.TakeDamage(damage, source);
 
             PlayerParry parry = other.GetComponent<PlayerParry>();
-            if (h.Parried)
+            if (h.Parried && parry.juggler > 0)   // só reflete com o upgrade
             {
                 Return(parry.juggler);
                 return;
