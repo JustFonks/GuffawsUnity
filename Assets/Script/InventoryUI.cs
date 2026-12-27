@@ -175,7 +175,7 @@ public class InventoryUI : MonoBehaviour
 
         vidaTxt.text = Mathf.Max(health.Current, 0) + " / " + health.Max + Bonus("vida");
         danoTxt.text = attack.FinalDamage + Bonus("dano");
-        ataqueTxt.text = ataquesPorSegundo.ToString("0.0");
+        ataqueTxt.text = ataquesPorSegundo.ToString("0.0") + Bonus("ataque");
         dpsTxt.text = (attack.FinalDamage * ataquesPorSegundo).ToString("0.0");
         alcanceTxt.text = (attack.FinalRange + attack.FinalRadius).ToString("0.0");
         velTxt.text = player.FinalSpeed.ToString("0.0") + Bonus("velocidade");

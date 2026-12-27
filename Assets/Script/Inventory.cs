@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 [System.Serializable]
@@ -7,7 +7,7 @@ public class InventoryEntry
     public string id;
     public string nome;
     public Color cor;
-    public int quantidade;   // 0 = ainda não tens
+    public int quantidade;   // 0 = ainda nÃ£o tens
 }
 
 public class Inventory : MonoBehaviour
@@ -19,12 +19,12 @@ public class Inventory : MonoBehaviour
     {
         Instance = this;
 
-        // Os 5 slots. Quando souberes os nomes dos 3 últimos, muda-os aqui.
+        // Os 5 slots.
         Criar("dano", "Dano", new Color(1f, 0.5f, 0f));
         Criar("vida", "Vida", Color.green);
         Criar("velocidade", "Velocidade", Color.blue);
-        Criar("upgrade4", "Upgrade 4", new Color(0.7f, 0.3f, 1f));
-        Criar("upgrade5", "Upgrade 5", new Color(1f, 0.9f, 0.2f));
+        Criar("ataque", "Ataque", new Color(0.7f, 0.3f, 1f));
+        Criar("reflexao", "Reflexao", new Color(1f, 0.9f, 0.2f));
     }
 
     void Criar(string id, string nome, Color cor)
