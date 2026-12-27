@@ -5,6 +5,7 @@ public class PlayerAttack : MonoBehaviour
 {
     public int damage = 1;
     public float range = 1.2f;          // alcance do ataque à frente do jogador
+    public float attackHeight = 2f;     // altura do ataque acima dos pés
     public float radius = 0.8f;         // tamanho da zona de ataque
     public float cooldown = 0.4f;       // tempo mínimo entre ataques
     public Movement movement;           // para não atacar durante popups
@@ -48,7 +49,7 @@ public class PlayerAttack : MonoBehaviour
     {
         anim.SetTrigger("Attack");
         // Zona à frente do jogador, para o lado em que está virado
-        Vector2 point = (Vector2)transform.position + Vector2.right * facing * FinalRange;
+        Vector2 point = (Vector2)transform.position + new Vector2(facing * FinalRange, attackHeight);
         Debug.Log("[JOGADOR] Atacou. Zona em " + point + " com raio " + FinalRadius);
 
         // Dado Viciado (12 lados): 1-4 = dano x4 (1 em 3), 5-7 = azar (1 em 4), 8-12 = normal
@@ -90,6 +91,6 @@ public class PlayerAttack : MonoBehaviour
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position + Vector3.right * facing * FinalRange, FinalRadius);
+        Gizmos.DrawWireSphere(transform.position + new Vector3(facing * FinalRange, attackHeight, 0f), FinalRadius);
     }
 }

@@ -50,7 +50,7 @@ public class Movement : MonoBehaviour
         if (kb.dKey.isPressed) x += 1f;
 
         float y = rb.linearVelocity.y;
-        if (kb.spaceKey.wasPressedThisFrame && col.IsTouchingLayers(groundLayer))
+        if (kb.spaceKey.wasPressedThisFrame && col.IsTouchingLayers(groundLayer) && rb.linearVelocity.y <= 0.1f)
             y = jumpSpeed * GuffawGifts.Current.jumpMult;
         if (kb.spaceKey.wasReleasedThisFrame && y > 0f) y *= 0.5f;
         rb.gravityScale = (y < 0f) ? fallGravity : gravity;

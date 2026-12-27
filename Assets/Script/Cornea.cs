@@ -70,7 +70,7 @@ public class Cornea : Enemy
         float toPlayer = DirectionToPlayer();
         Face(toPlayer);
 
-        if (distance > attackRange)
+        if (distance > attackRange || !SameHeight())
         {
             SetState("APROXIMAR", distance);
             rb.linearVelocity = new Vector2(toPlayer * chaseSpeed, rb.linearVelocity.y);
@@ -104,7 +104,7 @@ public class Cornea : Enemy
         rb.linearVelocity = new Vector2(d * lungeDistance / lungeTime, rb.linearVelocity.y);
 
         bool parried = false;
-        if (Mathf.Abs(player.position.x - transform.position.x) <= attackRange * 1.3f)
+        if (Mathf.Abs(player.position.x - transform.position.x) <= attackRange * 1.3f && SameHeight())
         {
             Health target = player.GetComponent<Health>();
             target.TakeDamage(damage, name);

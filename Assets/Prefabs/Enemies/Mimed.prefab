@@ -519,8 +519,10 @@ MonoBehaviour:
   flashTime: 0.1
   healthBar: {fileID: 5396413748132471045}
   dropPrefab: {fileID: 4028971123827110168, guid: 18834339a04f4154086a9989ae16f807, type: 3}
+  invulnerable: 0
   displayName: Mimed
   isBoss: 0
+  invincibleTime: 0.8
 --- !u!114 &5408337124825970527
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -536,7 +538,7 @@ MonoBehaviour:
   patrolSpeed: 1.5
   chaseSpeed: 3
   patrolDistance: 3
-  detectRange: 5
+  detectRange: 14
   attackRange: 2.5
   damage: 1
   attackCooldown: 1
@@ -546,6 +548,7 @@ MonoBehaviour:
   attackColor: {r: 1, g: 0.9, b: 0.2, a: 1}
   artFacesRight: 1
   faceDeadZone: 0.3
+  jumpForce: 7
 --- !u!61 &895652903311934034
 BoxCollider2D:
   m_ObjectHideFlags: 0

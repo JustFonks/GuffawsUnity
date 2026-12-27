@@ -47,7 +47,7 @@ public class Enemy : MonoBehaviour
         float distance = Mathf.Abs(player.position.x - transform.position.x);
         float toPlayer = DirectionToPlayer();
 
-        if (distance <= attackRange)
+        if (distance <= attackRange && SameHeight())
         {
             SetState("ATACAR", distance);
             Face(toPlayer);
@@ -92,7 +92,7 @@ public class Enemy : MonoBehaviour
         float lungeSpeed = lungeDistance / lungeTime;
         rb.linearVelocity = new Vector2(d * lungeSpeed, rb.linearVelocity.y);
         float dx = Mathf.Abs(player.position.x - transform.position.x);
-        if (dx <= attackRange * 1.3f) player.GetComponent<Health>()?.TakeDamage(damage, name);
+        if (dx <= attackRange * 1.3f && SameHeight()) player.GetComponent<Health>()?.TakeDamage(damage, name);
         Debug.Log("[INIMIGO] " + name + " atacou o jogador.");
         yield return new WaitForSeconds(lungeTime);
 
@@ -103,6 +103,14 @@ public class Enemy : MonoBehaviour
 
         nextAttack = Time.time + attackCooldown;
         attacking = false;
+    }
+
+    // Verdadeiro se o jogador está mais ou menos à mesma altura que o inimigo
+    protected bool SameHeight()
+    {
+        float mine = GetComponent<Collider2D>().bounds.min.y;
+        float theirs = player.GetComponent<Collider2D>().bounds.min.y;
+        return Mathf.Abs(theirs - mine) < 1.5f;
     }
 
     // Para que lado o inimigo está virado neste momento (1 = direita, -1 = esquerda)

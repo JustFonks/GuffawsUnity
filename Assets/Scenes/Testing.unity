@@ -921,8 +921,8 @@ MonoBehaviour:
   - {fileID: 6130350743929873666, guid: 35e834cfe3034a040af6db9a48d9229e, type: 3}
   - {fileID: 6130350743929873666, guid: 35e834cfe3034a040af6db9a48d9229e, type: 3}
   combatRooms:
-  - {fileID: 7771372448516797794, guid: 4c980380b0d298d408e80d3d97498ea8, type: 3}
-  - {fileID: 7771372448516797794, guid: 4c980380b0d298d408e80d3d97498ea8, type: 3}
+  - {fileID: 7771372448516797794, guid: 9a3886d87648c09478acaee40d3a407c, type: 3}
+  - {fileID: 7771372448516797794, guid: 081b2ff85a576104e8d135ca5a28341b, type: 3}
   bossRoom: {fileID: 760219199926294850, guid: d7ad9bdf718ab1946b87d4b2c0f7e5ae, type: 3}
   puzzleCount: 2
   combatCount: 2
@@ -992,7 +992,7 @@ MonoBehaviour:
   edgeMargin: 4
   minDistanceFromPlayer: 14
   minSpacing: 2
-  dropHeight: 6
+  dropHeight: 10
   doorMargin: 2
 --- !u!114 &530204107
 MonoBehaviour:

@@ -519,8 +519,10 @@ MonoBehaviour:
   flashTime: 0.1
   healthBar: {fileID: 6698286609745096796}
   dropPrefab: {fileID: 4028971123827110168, guid: 18834339a04f4154086a9989ae16f807, type: 3}
+  invulnerable: 0
   displayName: Sacker
   isBoss: 0
+  invincibleTime: 0.8
 --- !u!114 &6326568744938102711
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -546,11 +548,12 @@ MonoBehaviour:
   attackColor: {r: 1, g: 0.9, b: 0.2, a: 1}
   artFacesRight: 1
   faceDeadZone: 0.3
+  jumpForce: 7
   ballSprite: {fileID: 0}
   ballScale: 0.8
   ballSpeed: 9
   ballGravity: 0.2
-  throwRange: 10
+  throwRange: 14
   keepDistance: 6
   throwCooldown: 2
   throwWindup: 0.5
