@@ -33,6 +33,8 @@ public class RunManager : MonoBehaviour
 
     private Movement player;
     private List<GameObject> rooms = new List<GameObject>();   // as salas sorteadas desta volta
+    private List<GameObject> puzzleDeck = new List<GameObject>();   // baralho sem repetição
+    private List<GameObject> combatDeck = new List<GameObject>();
     private int index = -1;              // -1 = sala inicial, 0..N-1 = salas sorteadas, N = boss
     private GameObject current;
     private bool busy;
@@ -116,7 +118,7 @@ public class RunManager : MonoBehaviour
         }
     }
 
-    // Sorteia a ordem das salas: ex. puzzle, combate, combate, puzzle
+    // Sorteia a ordem das salas sem repetir dentro do mesmo loop nem até esgotar o baralho entre loops
     void BuildRun()
     {
         List<bool> isPuzzle = new List<bool>();
@@ -125,14 +127,53 @@ public class RunManager : MonoBehaviour
         Shuffle(isPuzzle);
 
         rooms.Clear();
+        GameObject lastPuzzle = null;
+        GameObject lastCombat = null;
+
         foreach (bool p in isPuzzle)
         {
-            GameObject[] pool = p ? puzzleRooms : combatRooms;
-            if (pool == null || pool.Length == 0) pool = p ? combatRooms : puzzleRooms;   // se faltar um tipo, usa o outro
-            if (pool == null || pool.Length == 0) continue;
+            GameObject pick = p
+                ? DrawFromDeck(puzzleRooms, puzzleDeck, ref lastPuzzle)
+                : DrawFromDeck(combatRooms, combatDeck, ref lastCombat);
 
-            rooms.Add(pool[Random.Range(0, pool.Length)]);
+            // Fallback se faltar um dos tipos
+            if (pick == null)
+                pick = p
+                    ? DrawFromDeck(combatRooms, combatDeck, ref lastCombat)
+                    : DrawFromDeck(puzzleRooms, puzzleDeck, ref lastPuzzle);
+
+            if (pick != null) rooms.Add(pick);
         }
+    }
+
+    GameObject DrawFromDeck(GameObject[] pool, List<GameObject> deck, ref GameObject lastPicked)
+    {
+        if (pool == null || pool.Length == 0) return null;
+
+        if (deck.Count == 0)
+        {
+            // Evita duplicados caso o mesmo prefab esteja listado duas vezes no Inspector
+            foreach (GameObject r in pool)
+                if (r != null && !deck.Contains(r)) deck.Add(r);
+
+            if (deck.Count == 0) return null;
+
+            Shuffle(deck);
+
+            // Ao reencher o baralho, evita repetir imediatamente a última sala sorteada
+            if (deck.Count > 1 && deck[0] == lastPicked)
+            {
+                int swap = Random.Range(1, deck.Count);
+                GameObject tmp = deck[0];
+                deck[0] = deck[swap];
+                deck[swap] = tmp;
+            }
+        }
+
+        GameObject chosen = deck[0];
+        deck.RemoveAt(0);
+        lastPicked = chosen;
+        return chosen;
     }
 
     void Shuffle<T>(List<T> list)

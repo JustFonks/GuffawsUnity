@@ -919,7 +919,7 @@ MonoBehaviour:
   startRoom: {fileID: 4953416070732044834, guid: 12e6e4fa8a95d7d4d993b90c2adef4e5, type: 3}
   puzzleRooms:
   - {fileID: 6130350743929873666, guid: 35e834cfe3034a040af6db9a48d9229e, type: 3}
-  - {fileID: 6130350743929873666, guid: 35e834cfe3034a040af6db9a48d9229e, type: 3}
+  - {fileID: 6130350743929873666, guid: 806a53e825bdbb34eba5c0e8074b2aea, type: 3}
   combatRooms:
   - {fileID: 7771372448516797794, guid: 9a3886d87648c09478acaee40d3a407c, type: 3}
   - {fileID: 7771372448516797794, guid: 081b2ff85a576104e8d135ca5a28341b, type: 3}
