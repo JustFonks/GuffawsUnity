@@ -7,6 +7,8 @@ public class PlayerParry : MonoBehaviour
     public float window = 0.25f;     // quanto tempo o parry está ativo (segundos)
     public float cooldown = 0.8f;    // tempo mínimo entre parries (evita spam)
 
+    [HideInInspector] public int juggler;   // Reflexao: 0 = não devolves bolas
+
     private Movement movement;
     private Animator anim;
     private float activeUntil;

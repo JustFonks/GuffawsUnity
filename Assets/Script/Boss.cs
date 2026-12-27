@@ -42,12 +42,16 @@ public class Boss : Enemy
     public float clearHeight = 1.2f;      // se os teus pés estiverem acima disto (saltaste), não levas dano
     public Color chargeColor = new Color(1f, 0.25f, 0.2f);
 
-    [Header("Sprites da investida (opcional)")]
+    [Header("Sprites da investida")]
     public Sprite[] foldFrames;           // dobra-se numa bola, salta e aterra (windup)
     public Sprite[] rollFrames;           // a bola a rodar (em ciclo)
     public Sprite[] unfoldFrames;         // desdobra-se depois de bater
     public float rollFps = 8f;            // velocidade da rotação (sobe se parecer que patina)
     public float unfoldTime = 0.5f;
+
+    [Header("Sprites de andar")]
+    public Sprite[] walkFrames;       // ciclo a andar
+    public float walkFps = 9f;
 
     [Header("Salto")]
     public float leapWindup = 0.6f;
@@ -139,6 +143,12 @@ public class Boss : Enemy
         bool close = dist <= Reach;
         SetState(close ? "PERTO" : "PERSEGUIR", dist);
         rb.linearVelocity = new Vector2(close ? 0f : toPlayer * Speed, rb.linearVelocity.y);
+
+        if (walkFrames != null && walkFrames.Length > 0)
+        {
+            sr.sprite = close ? standSprite
+                : walkFrames[(int)(Time.time * walkFps) % walkFrames.Length];
+        }
 
         // Anti-preso: se anda a tentar chegar ao jogador e não sai do sítio, salta por cima
         stuckTimer += Time.deltaTime;

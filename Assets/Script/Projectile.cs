@@ -1,10 +1,11 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 // A bola que o Sacker atira. É criada por código (não precisas de prefab).
 public class Projectile : MonoBehaviour
 {
     private int damage;
     private string source;
+    private bool returned;   // já foi devolvida por um parry?
 
     private static Sprite fallback;
 
@@ -43,15 +44,51 @@ public class Projectile : MonoBehaviour
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.isTrigger) return;               // ignora zonas invisíveis (Bounds, pistas, portas abertas)
-        if (other.CompareTag("Enemy")) return;     // não bate nos outros inimigos
 
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("Enemy"))
         {
+            if (!returned) return;                 // as bolas normais não batem nos inimigos
+            Health enemy = other.GetComponent<Health>();
+            if (enemy != null) enemy.TakeDamage(damage);
+        }
+        else if (other.CompareTag("Player"))
+        {
+            if (returned) return;                  // a bola devolvida já não te magoa
             Health h = other.GetComponent<Health>();
-            if (h != null) h.TakeDamage(damage, source);
+            h.TakeDamage(damage, source);
+
+            PlayerParry parry = other.GetComponent<PlayerParry>();
+            if (h.Parried)
+            {
+                Return(parry.juggler);
+                return;
+            }
         }
 
-        Destroy(gameObject);   // bateu no jogador, no chão, numa parede ou numa porta fechada
+        Destroy(gameObject);   // bateu no jogador, num inimigo, no chão, numa parede ou numa porta fechada
+    }
+
+    // Manda a bola para o inimigo mais próximo, maior e mais forte
+    void Return(int stacks)
+    {
+        returned = true;
+        damage += stacks;
+        transform.localScale *= 1f + 0.25f * stacks;
+
+        Rigidbody2D rb = GetComponent<Rigidbody2D>();
+        Vector2 velocity = -rb.linearVelocity;
+        float best = float.MaxValue;
+
+        foreach (GameObject e in GameObject.FindGameObjectsWithTag("Enemy"))
+        {
+            Vector2 to = e.GetComponent<Collider2D>().bounds.center - transform.position;
+            if (to.magnitude >= best) continue;
+            best = to.magnitude;
+            velocity = to.normalized * rb.linearVelocity.magnitude * 1.5f;
+        }
+
+        rb.gravityScale = 0f;
+        rb.linearVelocity = velocity;
     }
 
     // Desenha uma bola amarela com uma estrela vermelha no centro
