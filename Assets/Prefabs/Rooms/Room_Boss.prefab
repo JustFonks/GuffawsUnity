@@ -1484,6 +1484,16 @@ MonoBehaviour:
   - {fileID: 8321540012173856977, guid: a800cb16715269a48913e129893c15ab, type: 3}
   rollFps: 8
   unfoldTime: 0.5
+  walkFrames:
+  - {fileID: -4967262895552235288, guid: aa4d4b031eb3bc54b8b52c5a9b61252f, type: 3}
+  - {fileID: -8221699670687471436, guid: aa4d4b031eb3bc54b8b52c5a9b61252f, type: 3}
+  - {fileID: -9045448238760440915, guid: aa4d4b031eb3bc54b8b52c5a9b61252f, type: 3}
+  - {fileID: 8214546683908299111, guid: aa4d4b031eb3bc54b8b52c5a9b61252f, type: 3}
+  - {fileID: -2009676411681131500, guid: aa4d4b031eb3bc54b8b52c5a9b61252f, type: 3}
+  - {fileID: 4203586479351664974, guid: aa4d4b031eb3bc54b8b52c5a9b61252f, type: 3}
+  - {fileID: 1382511003031067229, guid: aa4d4b031eb3bc54b8b52c5a9b61252f, type: 3}
+  - {fileID: 6837454837708117495, guid: aa4d4b031eb3bc54b8b52c5a9b61252f, type: 3}
+  walkFps: 9
   leapWindup: 0.6
   leapTime: 1.1
   maxLeapSpeed: 14
