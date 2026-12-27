@@ -920,6 +920,7 @@ MonoBehaviour:
   puzzleRooms:
   - {fileID: 6130350743929873666, guid: 35e834cfe3034a040af6db9a48d9229e, type: 3}
   - {fileID: 6130350743929873666, guid: 806a53e825bdbb34eba5c0e8074b2aea, type: 3}
+  - {fileID: 6130350743929873666, guid: 0a7a1d9f35a101141a57791579a6262f, type: 3}
   combatRooms:
   - {fileID: 7771372448516797794, guid: 9a3886d87648c09478acaee40d3a407c, type: 3}
   - {fileID: 7771372448516797794, guid: 081b2ff85a576104e8d135ca5a28341b, type: 3}
@@ -1393,6 +1394,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
   damage: 1
   range: 1.2
+  attackHeight: 2
   radius: 1.2
   cooldown: 0.4
   movement: {fileID: 726434310}
@@ -1501,6 +1503,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerParry
   window: 0.25
   cooldown: 0.8
+  juggler: 0
 --- !u!1 &827958474
 GameObject:
   m_ObjectHideFlags: 0
