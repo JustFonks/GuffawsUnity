@@ -16,13 +16,16 @@ public class Interactable : MonoBehaviour
     [Header("Só para as pistas do puzzle (deixar vazio nos outros)")]
     public PuzzleRoom room;
     public int digitIndex;   // 0, 1 ou 2: qual dígito do código esta pista mostra
+    public string clueTitle; // opcional: ex. "Cartaz Rasgado", "Diário"
+    [TextArea(2, 4)]
+    public string clueText;  // opcional: texto personalizado (usa {D} para inserir o dígito)
 
     private bool playerNear;
 
     void Start()
     {
-        if (player == null) player = GameRefs.Instance.player;
-        if (popup == null)
+        if (player == null && GameRefs.Instance != null) player = GameRefs.Instance.player;
+        if (popup == null && GameRefs.Instance != null)
             popup = (popupKind == PopupKind.Clue) ? GameRefs.Instance.cluePopup : GameRefs.Instance.safePopup;
 
         if (room == null && popupKind == PopupKind.Clue)
@@ -31,8 +34,8 @@ public class Interactable : MonoBehaviour
             if (info != null) room = info.GetComponentInChildren<PuzzleRoom>();
         }
 
-        prompt.SetActive(false);
-        popup.SetActive(false);
+        if (prompt != null) prompt.SetActive(false);
+        if (popup != null) popup.SetActive(false);
     }
 
     void Update()
@@ -49,17 +52,53 @@ public class Interactable : MonoBehaviour
         {
             bool open = !popup.activeSelf;
 
-            // Se esta pista está ligada ao puzzle, escreve o dígito no popup partilhado
-            if (open && room != null)
-            {
-                popup.GetComponentInChildren<TMP_Text>(true).text =
-                    "Dígito " + (digitIndex + 1) + ": " + room.Code[digitIndex] + "\n\nPress E to close";
-            }
+            if (open && popupKind == PopupKind.Clue)
+                FillClueText();
 
             popup.SetActive(open);
             prompt.SetActive(!open);
             player.canMove = !open;
+
+            if (open && popupKind == PopupKind.Safe && GameRefs.Instance != null && GameRefs.Instance.safeInput != null)
+            {
+                GameRefs.Instance.safeInput.Select();
+                GameRefs.Instance.safeInput.ActivateInputField();
+            }
+
             Debug.Log("[POPUP] " + name + (open ? " aberto" : " fechado"));
+        }
+    }
+
+    // Permite que scripts de puzzle (ex.: BalloonCountPuzzle) atualizem a pista dinamicamente
+    public void SetClue(string title, string text)
+    {
+        clueTitle = title;
+        clueText = text;
+    }
+
+    void FillClueText()
+    {
+        TMP_Text label = popup.GetComponentInChildren<TMP_Text>(true);
+        if (label == null) return;
+
+        bool hasDigit = room != null && !string.IsNullOrEmpty(room.Code) && digitIndex >= 0 && digitIndex < room.Code.Length;
+        string digit = hasDigit ? room.Code[digitIndex].ToString() : "?";
+
+        if (!string.IsNullOrEmpty(clueText))
+        {
+            string body = clueText.Replace("{D}", digit);
+            string footer = "\n\n<size=78%><color=#5C4330>[E] Fechar</color></size>";
+            if (!string.IsNullOrEmpty(clueTitle))
+                label.text = "<size=118%><b>" + clueTitle + "</b></size>\n\n" + body + footer;
+            else
+                label.text = body + footer;
+            return;
+        }
+
+        if (hasDigit)
+        {
+            string header = string.IsNullOrEmpty(clueTitle) ? "" : "<size=118%><b>" + clueTitle + "</b></size>\n\n";
+            label.text = header + "Dígito " + (digitIndex + 1) + ": " + digit + "\n\n<size=78%><color=#5C4330>[E] Fechar</color></size>";
         }
     }
 

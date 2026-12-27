@@ -17,28 +17,49 @@ public class Safe : MonoBehaviour
         RoomInfo info = GetComponentInParent<RoomInfo>();
         if (room == null && info != null) room = info.GetComponentInChildren<PuzzleRoom>();
 
-        if (input == null) input = GameRefs.Instance.safeInput;
-        if (feedback == null) feedback = GameRefs.Instance.safeFeedback;
+        if (input == null && GameRefs.Instance != null) input = GameRefs.Instance.safeInput;
+        if (feedback == null && GameRefs.Instance != null) feedback = GameRefs.Instance.safeFeedback;
 
-        input.text = "";
-        feedback.text = "Introduz Código";
+        if (input != null)
+        {
+            input.contentType = TMP_InputField.ContentType.IntegerNumber;
+            if (room != null) input.characterLimit = room.codeLength;
+            input.text = "";
+        }
+
+        if (feedback != null)
+        {
+            feedback.color = Color.white;
+            feedback.text = "Introduz o Código";
+        }
     }
 
     // Chamado pelo GameRefs.ConfirmSafe (botão "Confirmar")
     public void Check()
     {
-        if (solved) return;
+        if (solved || room == null || input == null) return;
 
         if (input.text == room.Code)
         {
             solved = true;
-            feedback.text = "A porta abriu!";
+            if (feedback != null)
+            {
+                feedback.color = new Color(0.45f, 1f, 0.55f);
+                feedback.text = "A porta abriu! ([E] Fechar)";
+            }
             room.Solve();
         }
         else
         {
-            feedback.text = "Código errado";
+            if (feedback != null)
+            {
+                feedback.color = new Color(1f, 0.35f, 0.35f);
+                feedback.text = "Código errado";
+            }
+            CameraFollows.Shake(0.12f, 0.15f);
             input.text = "";
+            input.Select();
+            input.ActivateInputField();
         }
     }
 }
