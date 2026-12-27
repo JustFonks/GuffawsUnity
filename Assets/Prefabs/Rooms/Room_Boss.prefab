@@ -1430,12 +1430,26 @@ MonoBehaviour:
   slamRecovery: 0.7
   slamLungeDistance: 1.5
   slamLungeTime: 0.25
+  slamStrikeHold: 0.35
   slamColor: {r: 1, g: 0.9, b: 0.2, a: 1}
   slamFrames:
   - {fileID: 1496434763856463256, guid: e112daab96fc1584aa151285d1578287, type: 3}
   - {fileID: -8644699221142085777, guid: e112daab96fc1584aa151285d1578287, type: 3}
   - {fileID: 2684028280963592741, guid: e112daab96fc1584aa151285d1578287, type: 3}
   - {fileID: 3793291378936039993, guid: e112daab96fc1584aa151285d1578287, type: 3}
+  deathFrames:
+  - {fileID: 7943621589186087457, guid: cbf8395609741314b95aea94b76a341a, type: 3}
+  - {fileID: 3668165028984723004, guid: cbf8395609741314b95aea94b76a341a, type: 3}
+  - {fileID: 1975184091394633277, guid: cbf8395609741314b95aea94b76a341a, type: 3}
+  - {fileID: 8768605163289205531, guid: cbf8395609741314b95aea94b76a341a, type: 3}
+  - {fileID: -145938019815989449, guid: cbf8395609741314b95aea94b76a341a, type: 3}
+  - {fileID: -2340324967366331385, guid: cbf8395609741314b95aea94b76a341a, type: 3}
+  - {fileID: 6223751204803058593, guid: cbf8395609741314b95aea94b76a341a, type: 3}
+  - {fileID: 7825739720311999587, guid: cbf8395609741314b95aea94b76a341a, type: 3}
+  deathFps: 6
+  deathHold: 1
+  deathFade: 1.5
+  deathShake: 0.3
   chargeWindup: 1
   chargeSpeed: 14
   chargeStun: 1.6

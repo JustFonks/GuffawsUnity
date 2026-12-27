@@ -179,6 +179,8 @@ public class Health : MonoBehaviour
 
         if (dropPrefab != null)
             Instantiate(dropPrefab, transform.position, Quaternion.identity, transform.parent);   // larga o item onde morreu
+        Boss bossScript = GetComponent<Boss>();
+        if (bossScript != null) { bossScript.BeginDeath(); return; }   // o boss morre com animação
         Destroy(gameObject);
     }
 }

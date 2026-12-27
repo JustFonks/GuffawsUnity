@@ -26,7 +26,14 @@ public class Boss : Enemy
     public float slamLungeTime = 0.15f;     // duração do avanço
     public float slamStrikeHold = 0.35f;    // tempo que o frame do golpe (língua esticada) fica visível
     public Color slamColor = new Color(1f, 0.9f, 0.2f);   // cor do aviso (sem sprites)
-    public Sprite[] slamFrames;             // 4 frames: preparação 1, preparação 2, golpe, recuperação
+    public Sprite[] slamFrames;             // opcional, 4 frames: preparação 1, preparação 2, golpe, recuperação
+
+    [Header("Morte")]
+    public Sprite[] deathFrames;          // opcional: o derretimento, por ordem (sem sprites ele achata-se e desaparece)
+    public float deathFps = 6f;           // velocidade dos frames
+    public float deathHold = 1f;          // quanto tempo o último frame (o charco) fica parado
+    public float deathFade = 1.5f;        // tempo a desaparecer no fim
+    public float deathShake = 0.3f;       // tremor de câmara quando morre
 
     [Header("Investida")]
     public float chargeWindup = 1.2f;
@@ -67,6 +74,7 @@ public class Boss : Enemy
     private Collider2D[] playerCols;
     private RoomInfo room;
     private bool phase2;
+    private bool dying;
     private float nextAction;
     private float stuckTimer, lastX;
     private Move lastMove = Move.Summon;
@@ -609,6 +617,89 @@ public class Boss : Enemy
         // esconde a barra se o jogador morreu
         Health playerHealth = player != null ? player.GetComponent<Health>() : null;
         if (playerHealth != null && playerHealth.Current <= 0) barGroup.alpha = 0f;
+    }
+
+    // ---------- Morte ----------
+
+    // Chamado pelo Health quando a vida chega a 0 (em vez de destruir logo o boss).
+    public void BeginDeath()
+    {
+        if (dying) return;
+        dying = true;
+
+        StopAllCoroutines();
+        attacking = true;                 // o Update deixa de decidir ataques
+        Stop();
+        SetWarn(false);
+        SetPassThrough(true);             // o jogador passa por ele e deixa de levar dano de contacto
+        foreach (GameObject g in strips)
+            if (g != null) Destroy(g);
+        strips.Clear();
+        foreach (Enemy m in minions)
+            if (m != null) Destroy(m.gameObject);
+        minions.Clear();
+
+        StartCoroutine(FadeBar());
+        StartCoroutine(DeathRoutine());
+    }
+
+    IEnumerator FadeBar()
+    {
+        if (barGroup == null) yield break;
+        float start = barGroup.alpha;
+        for (float t = 0f; t < 1f; t += Time.deltaTime)
+        {
+            barGroup.alpha = start * (1f - t);
+            yield return null;
+        }
+        barGroup.alpha = 0f;
+    }
+
+    IEnumerator DeathRoutine()
+    {
+        CameraFollows.Shake(deathShake, 0.6f);
+        if (Notificacao.Instance != null)
+            Notificacao.Instance.Mostrar(bossName + " DERROTADO", new Color(1f, 0.85f, 0.2f));
+        sr.color = baseColor;
+
+        // se morreu no ar, espera até pousar
+        yield return new WaitForSeconds(0.15f);
+        for (float w = 0f; w < 1.5f && Mathf.Abs(rb.linearVelocity.y) > 0.1f; w += Time.deltaTime)
+            yield return null;
+        rb.linearVelocity = Vector2.zero;
+        rb.constraints = RigidbodyConstraints2D.FreezeAll;
+
+        if (deathFrames != null && deathFrames.Length > 0)
+        {
+            float step = 1f / Mathf.Max(1f, deathFps);
+            foreach (Sprite f in deathFrames)
+            {
+                sr.sprite = f;
+                yield return new WaitForSeconds(step);
+            }
+            yield return new WaitForSeconds(deathHold);
+        }
+        else
+        {
+            // sem sprites: achata-se contra o chão
+            Vector3 s = transform.localScale;
+            float d = 2.5f;
+            for (float t = 0f; t < d; t += Time.deltaTime)
+            {
+                float k = t / d;
+                transform.localScale = new Vector3(s.x * (1f + 0.3f * k), s.y * (1f - 0.85f * k), s.z);
+                yield return null;
+            }
+        }
+
+        Color c = sr.color;
+        for (float t = 0f; t < deathFade; t += Time.deltaTime)
+        {
+            sr.color = new Color(c.r, c.g, c.b, 1f - t / deathFade);
+            yield return null;
+        }
+
+        Destroy(gameObject);              // o CombatRoom vê que já não há inimigos e abre a porta
     }
 
     void OnDestroy()
