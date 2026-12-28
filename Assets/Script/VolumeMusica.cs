@@ -1,37 +1,30 @@
-using System;
-using UnityEngine;
+﻿using UnityEngine;
 
+// Põe no mesmo objeto do AudioSource da música
 [RequireComponent(typeof(AudioSource))]
 public class VolumeMusica : MonoBehaviour
 {
-    private static event Action<float> VolumeMudou;
+    public float fadeIn = 0f;    // segundos (0 = sem fade)
 
-    private AudioSource audioSource;
-    private float volumeOriginal;
-
-    public static float VolumeGuardado => PlayerPrefs.GetFloat("VolumeMusica", 1f);
-
-    public static void DefinirVolume(float valor)
-    {
-        PlayerPrefs.SetFloat("VolumeMusica", valor);
-        VolumeMudou?.Invoke(valor);   // avisa os sons que j� existem
-    }
+    private AudioSource source;
+    private float volumeBase;    // o volume que puseste no Inspector
+    private float tempo;
 
     void Awake()
     {
-        audioSource = GetComponent<AudioSource>();
-        volumeOriginal = audioSource.volume;
-        Aplicar(VolumeGuardado);
-        VolumeMudou += Aplicar;
+        source = GetComponent<AudioSource>();
+        volumeBase = source.volume;
+        Update();
     }
 
-    void OnDestroy()
+    void Update()
     {
-        VolumeMudou -= Aplicar;
-    }
-
-    void Aplicar(float valor)
-    {
-        audioSource.volume = volumeOriginal * valor;
+        float fade = 1f;
+        if (fadeIn > 0f)
+        {
+            tempo += Mathf.Min(Time.unscaledDeltaTime, 0.05f);   // o 1º frame pode ser muito longo
+            fade = Mathf.Clamp01(tempo / fadeIn);
+        }
+        source.volume = volumeBase * GameSettings.Musica * fade;
     }
 }

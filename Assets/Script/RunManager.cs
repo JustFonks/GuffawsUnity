@@ -25,6 +25,7 @@ public class RunManager : MonoBehaviour
     public CanvasGroup fade;             // ecrã preto para as transições
     public float fadeTime = 0.3f;
     public string menuScene = "Main_Menu";
+    public AudioSource musicaSalas;      // música contínua das salas (não toca no início nem no boss)
 
     public int loop;                     // 0 = primeira volta, 1 = primeiro loop, ...
 
@@ -317,6 +318,7 @@ public class RunManager : MonoBehaviour
             Destroy(current);
         }
 
+        TrocarMusica(prefab);
         current = Instantiate(prefab, Vector3.zero, Quaternion.identity);
 
         RoomInfo info = current.GetComponent<RoomInfo>();
@@ -349,6 +351,19 @@ public class RunManager : MonoBehaviour
         player.canMove = true;
         busy = false;
         Debug.Log("[RUN] " + RoomLabel + " | loop " + loop + " | " + prefab.name);
+    }
+
+    // Pausa em vez de parar, para depois continuar no mesmo sítio
+    void TrocarMusica(GameObject sala)
+    {
+        if (musicaSalas == null) return;
+
+        if (sala == startRoom || sala == bossRoom) musicaSalas.Pause();
+        else
+        {
+            musicaSalas.UnPause();
+            if (!musicaSalas.isPlaying) musicaSalas.Play();
+        }
     }
 
     void ShowRoomName()

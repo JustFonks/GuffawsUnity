@@ -59,6 +59,7 @@ public class IntroSequence : MonoBehaviour
 
     void Start()
     {
+        volume *= GameSettings.Musica;
         Build();
         StartCoroutine(Play());
     }

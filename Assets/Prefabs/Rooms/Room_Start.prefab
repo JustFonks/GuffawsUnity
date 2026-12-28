@@ -946,6 +946,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1361974746211932892}
   - component: {fileID: 7179108876097825030}
+  - component: {fileID: 7100000000000000001}
   m_Layer: 0
   m_Name: Audio Source
   m_TagString: Untagged
@@ -2009,3 +2010,16 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4851405528331884191}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7100000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5331397875700875257}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 177cf763cc80d0046ad3539c6030ddaa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VolumeMusica
+  fadeIn: 0

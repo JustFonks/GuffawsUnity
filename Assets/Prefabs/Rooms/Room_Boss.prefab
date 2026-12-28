@@ -108,7 +108,7 @@ AudioSource:
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -202,7 +202,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 177cf763cc80d0046ad3539c6030ddaa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VolumeMusica
-  slider: {fileID: 0}
+  fadeIn: 1
 --- !u!1 &2507256574842758652
 GameObject:
   m_ObjectHideFlags: 0
