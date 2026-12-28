@@ -1654,7 +1654,7 @@ MonoBehaviour:
   playerSpawn: {fileID: 5218323270102189911}
   bounds: {fileID: 2952798748925915400}
   font: {fileID: 11400000, guid: 05622de3d988aa04badcc4a90ab01d8a, type: 2}
-  exitDoor: {fileID: 0}
+  exitDoor: {fileID: 6428273460914150780}
   loopDoor: {fileID: 1621783643838216396}
 --- !u!82 &4221154707178565309
 AudioSource:

@@ -2197,7 +2197,7 @@ MonoBehaviour:
   playerSpawn: {fileID: 5218323270102189911}
   bounds: {fileID: 2952798748925915400}
   font: {fileID: 11400000, guid: 05622de3d988aa04badcc4a90ab01d8a, type: 2}
-  exitDoor: {fileID: 0}
+  exitDoor: {fileID: 6428273460914150780}
   loopDoor: {fileID: 1621783643838216396}
 --- !u!82 &1268761460350156860
 AudioSource:
@@ -2308,6 +2308,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 177cf763cc80d0046ad3539c6030ddaa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VolumeMusica
+  fadeIn: 0
 --- !u!1001 &7873016475695456343
 PrefabInstance:
   m_ObjectHideFlags: 0

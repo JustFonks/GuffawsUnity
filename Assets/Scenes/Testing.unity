@@ -1927,16 +1927,18 @@ MonoBehaviour:
   - {fileID: 8103711560134816040, guid: 5c5bbd18e10b0e647b2886230f5c3db9, type: 3}
   - {fileID: -5924880301499292779, guid: 2aeb151f29956a042bf490cbe3c59195, type: 3}
   - {fileID: 6645402752705250587, guid: b571f02de63a75043aa7815a1a7de16d, type: 3}
-  sounds: []
+  sounds:
+  - {fileID: 8300000, guid: a48d22f07387f164c91c72c228ebe6aa, type: 3}
   volume: 1
   minDelay: 45
-  maxDelay: 150
+  maxDelay: 100
   chance: 0.7
   minRoomsCleared: 1
   skipBoss: 1
   showTime: 0.5
   fadeTime: 0.05
   shake: 40
+  soundFadeTime: 0.6
   startZoom: 0.8
   punchZoom: 1.35
   punchTime: 0.1
