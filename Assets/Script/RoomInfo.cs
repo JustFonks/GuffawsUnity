@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 public enum RoomType { Start, Puzzle, Combat, Boss }
 
@@ -8,6 +9,9 @@ public class RoomInfo : MonoBehaviour
     public RoomType type;
     public Transform playerSpawn;   // onde o jogador aparece ao entrar
     public Collider2D bounds;       // a caixa que limita a câmara nesta sala
+
+    [Header("Tipo de letra dos textos da sala")]
+    public TMP_FontAsset font;
 
     [Header("Só nas salas de puzzle/combate")]
     public Door exitDoor;           // a porta normal (para a sala seguinte)
@@ -29,6 +33,16 @@ public class RoomInfo : MonoBehaviour
             EnemySpawner.Instance.Spawn(this, loop);
 
         ScaleEnemies(loop);
+        ApplyFont();
+    }
+
+    // Aplica o tipo de letra a todos os textos da sala
+    void ApplyFont()
+    {
+        if (font == null) return;
+
+        foreach (TMP_Text text in GetComponentsInChildren<TMP_Text>(true))
+            text.font = font;
     }
 
     // A primeira porta da sala que não seja a de loop

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
 
 public class Safe : MonoBehaviour
@@ -8,6 +9,12 @@ public class Safe : MonoBehaviour
     public PuzzleRoom room;        // se ficar vazio, procura na própria sala
     public TMP_InputField input;   // se ficarem vazios, vêm do GameRefs
     public TMP_Text feedback;
+
+    [Header("Aspeto")]
+    public Image background;         // painel do cofre (se ficar vazio, procura sozinho)
+    public Sprite backgroundSprite;  // imagem de fundo
+    public TMP_FontAsset font;       // tipo de letra
+
     private bool solved;
 
     void Start()
@@ -19,6 +26,9 @@ public class Safe : MonoBehaviour
 
         if (input == null && GameRefs.Instance != null) input = GameRefs.Instance.safeInput;
         if (feedback == null && GameRefs.Instance != null) feedback = GameRefs.Instance.safeFeedback;
+        if (background == null && input != null) background = input.transform.parent.GetComponentInParent<Image>();
+
+        ApplyStyle();
 
         if (input != null)
         {
@@ -32,6 +42,26 @@ public class Safe : MonoBehaviour
             feedback.color = Color.white;
             feedback.text = "Introduz o Código";
         }
+    }
+
+    void ApplyStyle()
+    {
+        if (background != null && backgroundSprite != null)
+        {
+            background.sprite = backgroundSprite;
+            background.color = Color.white;  // para a imagem não ficar escurecida
+        }
+
+        if (font == null) return;
+
+        if (background != null)
+        {
+            foreach (TMP_Text text in background.GetComponentsInChildren<TMP_Text>(true))
+                text.font = font;
+        }
+
+        if (input != null) input.fontAsset = font;
+        if (feedback != null) feedback.font = font;
     }
 
     // Chamado pelo GameRefs.ConfirmSafe (botão "Confirmar")

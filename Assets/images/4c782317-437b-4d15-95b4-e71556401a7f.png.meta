@@ -1,10 +1,16 @@
 fileFormatVersion: 2
-guid: 15369fb5fcbd7e343a89b1904fa43f6c
+guid: d25d397ed828993418d50991323afa7c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -968125234592286308
-    second: "Captura de ecr\xE3 2026-12-27 170208_0"
+      213: 2284338977492605315
+    second: 4c782317-437b-4d15-95b4-e71556401a7f_0
+  - first:
+      213: -19466303454681500
+    second: 4c782317-437b-4d15-95b4-e71556401a7f_1
+  - first:
+      213: -8695923644369496089
+    second: 4c782317-437b-4d15-95b4-e71556401a7f_2
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +106,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "Captura de ecr\xE3 2026-12-27 170208_0"
+      name: 4c782317-437b-4d15-95b4-e71556401a7f_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 895
-        height: 521
+        width: 2143
+        height: 724
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +121,52 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c99f80e7a378092f0800000000000000
-      internalID: -968125234592286308
+      spriteID: 3899604723a93bf10800000000000000
+      internalID: 2284338977492605315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4c782317-437b-4d15-95b4-e71556401a7f_1
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 719
+        width: 14
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4666e790087dabff0800000000000000
+      internalID: -19466303454681500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4c782317-437b-4d15-95b4-e71556401a7f_2
+      rect:
+        serializedVersion: 2
+        x: 1303
+        y: 717
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e79f67b48fd15780800000000000000
+      internalID: -8695923644369496089
       vertices: []
       indices: 
       edges: []
@@ -135,7 +185,9 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      "Captura de ecr\xE3 2026-12-27 170208_0": -968125234592286308
+      4c782317-437b-4d15-95b4-e71556401a7f_0: 2284338977492605315
+      4c782317-437b-4d15-95b4-e71556401a7f_1: -19466303454681500
+      4c782317-437b-4d15-95b4-e71556401a7f_2: -8695923644369496089
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

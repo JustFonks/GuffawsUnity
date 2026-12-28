@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 0f25465a48fd7f34e92a5cab08dfe999
+guid: df8c4faddfec59a47958f1639e6933a3
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - VCR OSD Mono
+  - Silkscreen
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0
@@ -19,10 +19,3 @@ TrueTypeFontImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 408490
-  packageName: VCR OSD Mono + Turkic + Cyrillic
-  packageVersion: 1.0
-  assetPath: Assets/mrtcnbykl/VCR_OSD_Mono_+_Turkic_+_Cyrillic/VCR_OSD_Mono_+_Turkic_+_Cyrillic.ttf
-  uploadId: 1042722

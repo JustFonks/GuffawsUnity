@@ -56,6 +56,7 @@ MonoBehaviour:
   type: 3
   playerSpawn: {fileID: 5614842231748571850}
   bounds: {fileID: 4872433499856734250}
+  font: {fileID: 11400000, guid: 05622de3d988aa04badcc4a90ab01d8a, type: 2}
   exitDoor: {fileID: 758880943812191315}
   loopDoor: {fileID: 0}
 --- !u!1 &2507256574842758652
