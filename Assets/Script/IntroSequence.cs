@@ -34,6 +34,11 @@ public class IntroSequence : MonoBehaviour
     public float zoomSeconds = 20f;         // em quanto tempo
     public float audioFadeOut = 1.5f;       // fade out no fim de cada faixa quando ela acaba sozinha
 
+    [Header("Caixa de diálogo")]
+    public Sprite boxSprite;            // vazio = caixa preta de sempre
+    public float boxHeight = 200f;
+    public float textPadding = 30f;
+
     private Image[] layers = new Image[2];
     private int front;
     private Image blackOverlay;
@@ -89,11 +94,18 @@ public class IntroSequence : MonoBehaviour
         br.anchorMax = new Vector2(0.92f, 0f);
         br.pivot = new Vector2(0.5f, 0f);
         br.anchoredPosition = new Vector2(0f, 40f);
-        br.sizeDelta = new Vector2(0f, 200f);
+        br.sizeDelta = new Vector2(0f, boxHeight);
         dialogueBox = box.gameObject;
 
+        if (boxSprite != null)
+        {
+            box.sprite = boxSprite;
+            box.color = Color.white;
+            box.type = Image.Type.Sliced;
+        }
+
         dialogueText = UIKit.Label(box.transform, "", 38f, Color.white, TextAlignmentOptions.TopLeft, false);
-        UIKit.Stretch(dialogueText.rectTransform, 30f);
+        UIKit.Stretch(dialogueText.rectTransform, textPadding);
         dialogueText.textWrappingMode = TextWrappingModes.Normal;
 
         nextHint = UIKit.Label(box.transform, ">>", 34f, new Color(1f, 1f, 1f, 0.8f), TextAlignmentOptions.BottomRight, true);

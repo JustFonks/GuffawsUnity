@@ -22,6 +22,7 @@ public class JumpscareManager : MonoBehaviour
     public float showTime = 0.7f;       // quanto tempo fica totalmente visível
     public float fadeTime = 0.25f;      // quanto demora a desaparecer
     public float shake = 10f;           // tremor da imagem (pixéis)
+    public float soundFadeTime = 0.6f;  // fade out do som, começa quando a imagem começa a desaparecer
 
     [Header("Susto")]
     public float startZoom = 0.8f;      // tamanho no primeiro instante
@@ -37,6 +38,8 @@ public class JumpscareManager : MonoBehaviour
     private Image backdrop;
     private Image picture;
     private AudioSource audioSrc;
+    private float soundFade = 1f;       // 1 = volume normal, 0 = silêncio
+    private Coroutine soundRoutine;
     private float timer;
     private int lastIndex = -1;
     private bool playing;
@@ -72,6 +75,9 @@ public class JumpscareManager : MonoBehaviour
         Keyboard kb = Keyboard.current;
         if (testWithF9 && kb != null && kb.f9Key.wasPressedThisFrame) Trigger();
 #endif
+
+        // segue o slider SFX das Settings, mesmo que mude a meio do som
+        audioSrc.volume = volume * GameSettings.Efeitos * soundFade;
 
         if (playing) return;
 
@@ -116,7 +122,14 @@ public class JumpscareManager : MonoBehaviour
         if (sounds != null && sounds.Length > 0)
         {
             AudioClip clip = sounds[Random.Range(0, sounds.Length)];
-            if (clip != null) audioSrc.PlayOneShot(clip, volume);
+            if (clip != null)
+            {
+                if (soundRoutine != null) StopCoroutine(soundRoutine);   // cancela o fade do susto anterior
+                soundFade = 1f;
+                audioSrc.clip = clip;
+                audioSrc.volume = volume * GameSettings.Efeitos;
+                audioSrc.Play();
+            }
         }
 
         // aparece de repente e treme
@@ -136,6 +149,9 @@ public class JumpscareManager : MonoBehaviour
         }
         picture.rectTransform.anchoredPosition = Vector2.zero;
 
+        // o som faz fade out à parte, para poder durar mais do que a imagem
+        soundRoutine = StartCoroutine(FadeOutSound());
+
         // desaparece
         t = 0f;
         while (t < fadeTime)
@@ -147,6 +163,19 @@ public class JumpscareManager : MonoBehaviour
 
         canvas.gameObject.SetActive(false);
         playing = false;
+    }
+
+    IEnumerator FadeOutSound()
+    {
+        float t = 0f;
+        while (t < soundFadeTime)
+        {
+            t += Time.unscaledDeltaTime;
+            soundFade = 1f - Mathf.Clamp01(t / soundFadeTime);
+            yield return null;
+        }
+        soundFade = 0f;
+        audioSrc.Stop();
     }
 
     void SetAlpha(float a)

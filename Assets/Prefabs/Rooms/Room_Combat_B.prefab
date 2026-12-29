@@ -127,7 +127,7 @@ BoxCollider2D:
   m_UsedByEffector: 1
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.35579395, y: 0.36934635}
+  m_Offset: {x: 0.35579395, y: 0.23586501}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -137,7 +137,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 19.337103, y: 1.3165739}
+  m_Size: {x: 19.337103, y: 1.0496111}
   m_EdgeRadius: 0
 --- !u!251 &6592554508043522938
 PlatformEffector2D:
@@ -285,7 +285,7 @@ BoxCollider2D:
   m_UsedByEffector: 1
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.41694736, y: 0.31211942}
+  m_Offset: {x: 0.41694736, y: 0.15685019}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -295,7 +295,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 19.30168, y: 1.6242388}
+  m_Size: {x: 19.30168, y: 1.3137002}
   m_EdgeRadius: 0
 --- !u!251 &553891480211036927
 PlatformEffector2D:
@@ -878,7 +878,7 @@ BoxCollider2D:
   m_UsedByEffector: 1
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.36907768, y: 0.37196428}
+  m_Offset: {x: 0.36907768, y: 0.29426584}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -888,7 +888,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 18.917198, y: 0.94277155}
+  m_Size: {x: 18.917198, y: 0.7873747}
   m_EdgeRadius: 0
 --- !u!251 &4264754124778885247
 PlatformEffector2D:
@@ -2102,7 +2102,7 @@ BoxCollider2D:
   m_UsedByEffector: 1
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.30176544, y: 0.32665315}
+  m_Offset: {x: 0.30176544, y: 0.24273604}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -2112,7 +2112,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 19.160599, y: 1.2177682}
+  m_Size: {x: 19.160599, y: 1.049934}
   m_EdgeRadius: 0
 --- !u!251 &2255280710274894599
 PlatformEffector2D:
@@ -2197,7 +2197,7 @@ MonoBehaviour:
   playerSpawn: {fileID: 5218323270102189911}
   bounds: {fileID: 2952798748925915400}
   font: {fileID: 11400000, guid: 05622de3d988aa04badcc4a90ab01d8a, type: 2}
-  exitDoor: {fileID: 0}
+  exitDoor: {fileID: 6428273460914150780}
   loopDoor: {fileID: 1621783643838216396}
 --- !u!82 &1268761460350156860
 AudioSource:
@@ -2308,6 +2308,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 177cf763cc80d0046ad3539c6030ddaa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VolumeMusica
+  fadeIn: 0
 --- !u!1001 &7873016475695456343
 PrefabInstance:
   m_ObjectHideFlags: 0

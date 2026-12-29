@@ -128,7 +128,7 @@ Tenho muito tempo para pensar."
     new Entrada
     {
         titulo = "20 de novembro de 2006",
-        loops = 12,
+        loops = 11,
         texto = @"O Guffaw está sozinho.
 
 O Guffaw não tem a quem fazer sorrisos.
@@ -156,7 +156,7 @@ As portas fecharam."
     new Entrada
     {
         titulo = "7 de abril de 2008",
-        loops = 15,
+        loops = 13,
         texto = @"Já não tenho a certeza de quanto tempo passou.
 
 Os funcionários diziam que eu estava diferente. Agora já não estão cá para o dizer.
@@ -179,7 +179,7 @@ O Guffaw promete!"
     new Entrada
     {
         titulo = "12 de maio de 2010",
-        loops = 18,
+        loops = 15,
         texto = @"O Guffaw está diferente,
 pronto para tudo de si apresentar.
 

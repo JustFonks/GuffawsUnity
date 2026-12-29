@@ -1626,7 +1626,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0}
-    oldSize: {x: 5.3677344, y: 5.41}
+    oldSize: {x: 5.36, y: 5.41}
     newSize: {x: 5.36, y: 5.41}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -1646,7 +1646,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa77e45ffc33f3d438f60f209bf2d01a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerParry
-  window: 0.25
+  window: 0.35
   cooldown: 0.8
   juggler: 0
 --- !u!1 &827958474
@@ -1927,16 +1927,18 @@ MonoBehaviour:
   - {fileID: 8103711560134816040, guid: 5c5bbd18e10b0e647b2886230f5c3db9, type: 3}
   - {fileID: -5924880301499292779, guid: 2aeb151f29956a042bf490cbe3c59195, type: 3}
   - {fileID: 6645402752705250587, guid: b571f02de63a75043aa7815a1a7de16d, type: 3}
-  sounds: []
+  sounds:
+  - {fileID: 8300000, guid: a48d22f07387f164c91c72c228ebe6aa, type: 3}
   volume: 1
   minDelay: 45
-  maxDelay: 150
+  maxDelay: 100
   chance: 0.7
   minRoomsCleared: 1
   skipBoss: 1
   showTime: 0.5
   fadeTime: 0.05
   shake: 40
+  soundFadeTime: 0.6
   startZoom: 0.8
   punchZoom: 1.35
   punchTime: 0.1
@@ -2660,8 +2662,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 145.37881, y: -9}
-  m_SizeDelta: {x: 247.1461, y: 49.0266}
+  m_AnchoredPosition: {x: 165.6377, y: -9}
+  m_SizeDelta: {x: 287.6639, y: 49.0266}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1857111796
 MonoBehaviour:
