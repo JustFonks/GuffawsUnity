@@ -143,7 +143,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -23.210001, y: 5}
+  m_AnchoredPosition: {x: -23.210001, y: 5.28}
   m_SizeDelta: {x: 7.5, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &1220794749831967159
@@ -171,7 +171,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 5011407139722006141, guid: 05622de3d988aa04badcc4a90ab01d8a, type: 2}
+  - {fileID: -8651397228960308483, guid: a823d4bb648ad484c9e15ccfdb82e9d5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -217,8 +217,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Ataca com LMB para derrotar inimigos
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 05622de3d988aa04badcc4a90ab01d8a, type: 2}
-  m_sharedMaterial: {fileID: 5011407139722006141, guid: 05622de3d988aa04badcc4a90ab01d8a, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: a823d4bb648ad484c9e15ccfdb82e9d5, type: 2}
+  m_sharedMaterial: {fileID: -8651397228960308483, guid: a823d4bb648ad484c9e15ccfdb82e9d5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -316,7 +316,7 @@ Transform:
   m_GameObject: {fileID: 645134397662053078}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -19.5338, y: 3.47, z: 0}
+  m_LocalPosition: {x: -19.47, y: 3.63, z: 0}
   m_LocalScale: {x: 1.9257526, y: 1.3752894, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -624,7 +624,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 5011407139722006141, guid: 05622de3d988aa04badcc4a90ab01d8a, type: 2}
+  - {fileID: -8651397228960308483, guid: a823d4bb648ad484c9e15ccfdb82e9d5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -671,8 +671,8 @@ MonoBehaviour:
   m_text: Acerta um Parry com RMB no timing correto para negar dano ou dar stun a
     inimigos
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 05622de3d988aa04badcc4a90ab01d8a, type: 2}
-  m_sharedMaterial: {fileID: 5011407139722006141, guid: 05622de3d988aa04badcc4a90ab01d8a, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: a823d4bb648ad484c9e15ccfdb82e9d5, type: 2}
+  m_sharedMaterial: {fileID: -8651397228960308483, guid: a823d4bb648ad484c9e15ccfdb82e9d5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1112,7 +1112,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 5011407139722006141, guid: 05622de3d988aa04badcc4a90ab01d8a, type: 2}
+  - {fileID: -8651397228960308483, guid: a823d4bb648ad484c9e15ccfdb82e9d5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1158,8 +1158,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Pressiona o Espa\xE7o\npara saltar mais\nalto"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 05622de3d988aa04badcc4a90ab01d8a, type: 2}
-  m_sharedMaterial: {fileID: 5011407139722006141, guid: 05622de3d988aa04badcc4a90ab01d8a, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: a823d4bb648ad484c9e15ccfdb82e9d5, type: 2}
+  m_sharedMaterial: {fileID: -8651397228960308483, guid: a823d4bb648ad484c9e15ccfdb82e9d5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1462,7 +1462,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 5011407139722006141, guid: 05622de3d988aa04badcc4a90ab01d8a, type: 2}
+  - {fileID: -8651397228960308483, guid: a823d4bb648ad484c9e15ccfdb82e9d5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1508,8 +1508,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Mexe-te com A/D
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 05622de3d988aa04badcc4a90ab01d8a, type: 2}
-  m_sharedMaterial: {fileID: 5011407139722006141, guid: 05622de3d988aa04badcc4a90ab01d8a, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: a823d4bb648ad484c9e15ccfdb82e9d5, type: 2}
+  m_sharedMaterial: {fileID: -8651397228960308483, guid: a823d4bb648ad484c9e15ccfdb82e9d5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1615,7 +1615,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1.5, y: 5.71}
+  m_AnchoredPosition: {x: 1.41, y: 6.59}
   m_SizeDelta: {x: 7.5, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &8669894089057599255
@@ -1643,7 +1643,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 5011407139722006141, guid: 05622de3d988aa04badcc4a90ab01d8a, type: 2}
+  - {fileID: -8651397228960308483, guid: a823d4bb648ad484c9e15ccfdb82e9d5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1689,8 +1689,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Entra numa porta normal para progredir o jogo
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 05622de3d988aa04badcc4a90ab01d8a, type: 2}
-  m_sharedMaterial: {fileID: 5011407139722006141, guid: 05622de3d988aa04badcc4a90ab01d8a, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: a823d4bb648ad484c9e15ccfdb82e9d5, type: 2}
+  m_sharedMaterial: {fileID: -8651397228960308483, guid: a823d4bb648ad484c9e15ccfdb82e9d5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1926,8 +1926,8 @@ Transform:
   m_GameObject: {fileID: 5825816551485542995}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -32, y: -0.86, z: 0}
-  m_LocalScale: {x: 2, y: 1.5, z: 1}
+  m_LocalPosition: {x: -31.97, y: -0.67, z: 0}
+  m_LocalScale: {x: 0.24433924, y: 0.22810683, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5867916987023664758}
@@ -1981,8 +1981,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.7660377, g: 0.2066856, b: 0.2259716, a: 1}
+  m_Sprite: {fileID: -7185548837588168376, guid: 2ae160de50a1a8b4e8a9955a9274e935, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -2029,7 +2029,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 14.25, y: 10.62}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -2589,7 +2589,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -6.5, y: 7.98}
+  m_AnchoredPosition: {x: -6.42, y: 9.84}
   m_SizeDelta: {x: 7.5, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &8996294979146966722
@@ -2617,7 +2617,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 5011407139722006141, guid: 05622de3d988aa04badcc4a90ab01d8a, type: 2}
+  - {fileID: -8651397228960308483, guid: a823d4bb648ad484c9e15ccfdb82e9d5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2663,8 +2663,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Entra numa porta de loop para ganhar recompensas e dificultar o jogo
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 05622de3d988aa04badcc4a90ab01d8a, type: 2}
-  m_sharedMaterial: {fileID: 5011407139722006141, guid: 05622de3d988aa04badcc4a90ab01d8a, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: a823d4bb648ad484c9e15ccfdb82e9d5, type: 2}
+  m_sharedMaterial: {fileID: -8651397228960308483, guid: a823d4bb648ad484c9e15ccfdb82e9d5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3071,6 +3071,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4974537554596684191, guid: c7979471183a38748bc4d57d1a118847, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5645028990184694809, guid: c7979471183a38748bc4d57d1a118847, type: 3}
       propertyPath: m_Name
       value: Sacker
@@ -3142,6 +3146,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3773915434051542548, guid: 5a0eea77489f7344fadbc273cd35a801, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5989763402798969030, guid: 5a0eea77489f7344fadbc273cd35a801, type: 3}
+      propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6359604314357986624, guid: 5a0eea77489f7344fadbc273cd35a801, type: 3}
