@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: eb0f16c0f6128f9429d7cdc307b1bbaa
+guid: 2bac17b10aa50a84ba5ba621ce4c8630
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5764432725389560685
-    second: d7bf809c-296f-4d37-b0fb-b83847dd7727_0
+      213: 1259768410228603496
+    second: "Captura de ecr\xE3 2026-12-29 124624_0"
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: d7bf809c-296f-4d37-b0fb-b83847dd7727_0
+      name: "Captura de ecr\xE3 2026-12-29 124624_0"
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 972
-        height: 1619
+        width: 302
+        height: 127
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d6b4b70c5016fff40800000000000000
-      internalID: 5764432725389560685
+      spriteID: 86a3feec1b89b7110800000000000000
+      internalID: 1259768410228603496
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      d7bf809c-296f-4d37-b0fb-b83847dd7727_0: 5764432725389560685
+      "Captura de ecr\xE3 2026-12-29 124624_0": 1259768410228603496
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

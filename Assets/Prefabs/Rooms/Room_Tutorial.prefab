@@ -143,7 +143,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -23.210001, y: 5.28}
+  m_AnchoredPosition: {x: -24.89, y: 5.82}
   m_SizeDelta: {x: 7.5, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &1220794749831967159
@@ -316,8 +316,8 @@ Transform:
   m_GameObject: {fileID: 645134397662053078}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -19.47, y: 3.63, z: 0}
-  m_LocalScale: {x: 1.9257526, y: 1.3752894, z: 1}
+  m_LocalPosition: {x: -21.11, y: 5.7065, z: 0}
+  m_LocalScale: {x: 2.4020946, y: 2.2603714, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5867916987023664758}
@@ -371,7 +371,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 1472316383472003251, guid: 4d1fef60eb3336449aa17f09fa249947, type: 3}
+  m_Sprite: {fileID: 2313369832549690324, guid: 09884522b08afa746a5db07eabef2d26, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -596,7 +596,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -15, y: 5.54}
+  m_AnchoredPosition: {x: -14.58, y: 7.33}
   m_SizeDelta: {x: 7.5, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &5894656689839446455
@@ -1084,8 +1084,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -31.97, y: 5}
-  m_SizeDelta: {x: 7.5, y: 5}
+  m_AnchoredPosition: {x: -32.6, y: 6.45}
+  m_SizeDelta: {x: 10.3671, y: 5.9819}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &2218014381758838340
 MeshRenderer:
@@ -1434,7 +1434,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -40.7, y: 5}
+  m_AnchoredPosition: {x: -42.83, y: 2.73}
   m_SizeDelta: {x: 7.5, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &7979291257959989741
@@ -1615,7 +1615,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1.41, y: 6.59}
+  m_AnchoredPosition: {x: -0.81, y: 6.55}
   m_SizeDelta: {x: 7.5, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &8669894089057599255
@@ -1926,7 +1926,7 @@ Transform:
   m_GameObject: {fileID: 5825816551485542995}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -31.97, y: -0.67, z: 0}
+  m_LocalPosition: {x: -33.54, y: -0.83, z: 0}
   m_LocalScale: {x: 0.24433924, y: 0.22810683, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2025,7 +2025,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: -0.04224825, y: 0.40726972}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -2035,7 +2035,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 11.899304, y: 9.597807}
   m_EdgeRadius: 0
 --- !u!1 &5921613120105158146
 GameObject:
@@ -2120,7 +2120,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.23529413, g: 0.17254902, b: 0.121568635, a: 1}
+  m_Color: {r: 0.08627451, g: 0.08627451, b: 0.1254902, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

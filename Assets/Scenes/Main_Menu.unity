@@ -743,8 +743,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 597, y: -111}
-  m_SizeDelta: {x: 235.35876, y: 89.410034}
+  m_AnchoredPosition: {x: -788, y: 446}
+  m_SizeDelta: {x: 111.5645, y: 45.5459}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1649591120
 MonoBehaviour:
@@ -767,7 +767,7 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.1012388, g: 0.90943396, b: 0.12620278, a: 1}
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -815,14 +815,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.6830188, g: 0.65337837, b: 0.65337837, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -8605645539181391653, guid: b656ea5ef73f7d643badac0416cb5936, type: 3}
+  m_Sprite: {fileID: 1259768410228603496, guid: 2bac17b10aa50a84ba5ba621ce4c8630, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
