@@ -127,7 +127,7 @@ BoxCollider2D:
   m_UsedByEffector: 1
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.35579395, y: 0.36934635}
+  m_Offset: {x: 0.35579395, y: 0.23586501}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -137,7 +137,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 19.337103, y: 1.3165739}
+  m_Size: {x: 19.337103, y: 1.0496111}
   m_EdgeRadius: 0
 --- !u!251 &6592554508043522938
 PlatformEffector2D:
@@ -285,7 +285,7 @@ BoxCollider2D:
   m_UsedByEffector: 1
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.41694736, y: 0.31211942}
+  m_Offset: {x: 0.41694736, y: 0.15685019}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -295,7 +295,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 19.30168, y: 1.6242388}
+  m_Size: {x: 19.30168, y: 1.3137002}
   m_EdgeRadius: 0
 --- !u!251 &553891480211036927
 PlatformEffector2D:
@@ -878,7 +878,7 @@ BoxCollider2D:
   m_UsedByEffector: 1
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.36907768, y: 0.37196428}
+  m_Offset: {x: 0.36907768, y: 0.29426584}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -888,7 +888,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 18.917198, y: 0.94277155}
+  m_Size: {x: 18.917198, y: 0.7873747}
   m_EdgeRadius: 0
 --- !u!251 &4264754124778885247
 PlatformEffector2D:
@@ -2102,7 +2102,7 @@ BoxCollider2D:
   m_UsedByEffector: 1
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.30176544, y: 0.32665315}
+  m_Offset: {x: 0.30176544, y: 0.24273604}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -2112,7 +2112,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 19.160599, y: 1.2177682}
+  m_Size: {x: 19.160599, y: 1.049934}
   m_EdgeRadius: 0
 --- !u!251 &2255280710274894599
 PlatformEffector2D:

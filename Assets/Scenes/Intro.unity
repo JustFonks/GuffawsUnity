@@ -347,6 +347,9 @@ MonoBehaviour:
   zoomAmount: 0.06
   zoomSeconds: 20
   audioFadeOut: 1.5
+  boxSprite: {fileID: 0}
+  boxHeight: 150
+  textPadding: 30
 --- !u!4 &1164301204
 Transform:
   m_ObjectHideFlags: 0

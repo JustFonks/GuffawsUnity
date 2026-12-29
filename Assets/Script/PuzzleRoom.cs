@@ -4,6 +4,7 @@ public class PuzzleRoom : MonoBehaviour
 {
     public Door exitDoor;
     public int codeLength = 3;
+    public int cura = 1;   // vida recuperada ao resolver o puzzle
     public string Code { get; private set; }   // código sorteado nesta tentativa
     public bool IsSolved { get; private set; }
 
@@ -37,8 +38,18 @@ public class PuzzleRoom : MonoBehaviour
         }
 
         if (shakeOnSolve) CameraFollows.Shake(0.18f, 0.3f);
-        if (Notificacao.Instance != null && !string.IsNullOrEmpty(solvedMessage))
-            Notificacao.Instance.Mostrar(solvedMessage, new Color(0.45f, 1f, 0.55f));
+
+        string mensagem = solvedMessage;
+
+        Health vida = GameRefs.Instance.player.GetComponent<Health>();
+        if (vida.Current < vida.Max)
+        {
+            vida.Heal(cura);
+            mensagem += " +" + cura + " VIDA";
+        }
+
+        if (Notificacao.Instance != null && !string.IsNullOrEmpty(mensagem))
+            Notificacao.Instance.Mostrar(mensagem, new Color(0.45f, 1f, 0.55f));
 
         if (exitDoor != null) exitDoor.Open();
         else Debug.LogError("[RUN] PuzzleRoom sem porta de saída!");
