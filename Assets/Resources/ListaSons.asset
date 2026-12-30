@@ -16,6 +16,7 @@ MonoBehaviour:
   - nome: acerto
     clips:
     - {fileID: 8300000, guid: 2b5c979b190d26940a86cce8185dfc24, type: 3}
+    - {fileID: 8300000, guid: 0c275138de78b624f9058bce18efe761, type: 3}
     volume: 0.7
   - nome: cornea_ataque
     clips:
@@ -28,6 +29,7 @@ MonoBehaviour:
   - nome: dano
     clips:
     - {fileID: 8300000, guid: af1fe054e259eac40b342c2146de16ca, type: 3}
+    - {fileID: 8300000, guid: e43fe31f8d46c5f4f8d2a5f82d752c63, type: 3}
     volume: 1
   - nome: guffaw_aterra
     clips:
@@ -39,11 +41,11 @@ MonoBehaviour:
     volume: 1
   - nome: guffaw_investida
     clips:
-    - {fileID: 8300000, guid: d86df1b7f0e45014bb4d63f1e0ef912f, type: 3}
+    - {fileID: 8300000, guid: 89e8aaaddf326f741aa308266f78b5a5, type: 3}
     volume: 1
   - nome: guffaw_morte
     clips:
-    - {fileID: 8300000, guid: a6828f0e98731a34995f76cc94a9fc4c, type: 3}
+    - {fileID: 8300000, guid: c8645d1c4aaa63f4b83b48fad4e19005, type: 3}
     volume: 1
   - nome: guffaw_passo
     clips:
@@ -95,6 +97,7 @@ MonoBehaviour:
   - nome: sacker_bola
     clips:
     - {fileID: 8300000, guid: f5e7440d007a3404c915b542414404aa, type: 3}
+    - {fileID: 8300000, guid: dcf47c46767b75244863439ef09a67d2, type: 3}
     volume: 1
   - nome: salto
     clips:
@@ -103,12 +106,62 @@ MonoBehaviour:
   - nome: soco
     clips:
     - {fileID: 8300000, guid: 0e9fc86188ac32e43b019538b78d70ee, type: 3}
-    volume: 0
+    - {fileID: 8300000, guid: 9ad2c388357e4694a95889e28bf2e442, type: 3}
+    - {fileID: 8300000, guid: dff53f9e60a636a43a35537ca4ca3de7, type: 3}
+    volume: 0.5
   - nome: trampolim
     clips:
-    - {fileID: 8300000, guid: dd48bde842627b84ebfb297770ed6c7a, type: 3}
+    - {fileID: 8300000, guid: 1a2e17fb1add8294d90c33bb1f9a3ac0, type: 3}
+    - {fileID: 8300000, guid: fec9234d9a77fcb4a90a4435aad9efc1, type: 3}
     volume: 1
   - nome: guffaw_riso
     clips:
     - {fileID: 8300000, guid: 4c5bf53f25abf3045816d83864e0d619, type: 3}
+    - {fileID: 8300000, guid: 6aeb0f8347ed9234f9706e1632523b06, type: 3}
+    volume: 1
+  - nome: alavanca
+    clips:
+    - {fileID: 8300000, guid: 76cd929e0257c4248ac680aaa11ab2b0, type: 3}
+    - {fileID: 8300000, guid: 49fafc95bc32d244695fe6a09525e0fe, type: 3}
+    - {fileID: 8300000, guid: 0cccd42837c611e4fb745816c5169138, type: 3}
+    volume: 1
+  - nome: puzzle_certo
+    clips:
+    - {fileID: 8300000, guid: 9551a18bb07d07d43b332430f1496106, type: 3}
+    volume: 0.6
+  - nome: puzzle_errado
+    clips:
+    - {fileID: 8300000, guid: b6eb9786a0bec73408a8a9e8094e3b33, type: 3}
+    volume: 1
+  - nome: queda_madeira
+    clips:
+    - {fileID: 8300000, guid: 0d732900c045e924089ff8a482b06f19, type: 3}
+    - {fileID: 8300000, guid: a5fcf6545f633b84183849cdde3e3caa, type: 3}
+    volume: 1
+  - nome: queda_relva
+    clips:
+    - {fileID: 8300000, guid: 6a6f323e8fd0a854b8479786ebf42c4b, type: 3}
+    - {fileID: 8300000, guid: 150e50cc550e7d04aa71bef1569ad807, type: 3}
+    - {fileID: 8300000, guid: 91159df2869d55943ae3c45598c6894d, type: 3}
+    volume: 1
+  - nome: salto_madeira
+    clips:
+    - {fileID: 8300000, guid: f64d8af9bf4ecbb45af9c5ecf74ee751, type: 3}
+    - {fileID: 8300000, guid: 6990d7ae4ddc6584192ab6f5c4ce5ba7, type: 3}
+    volume: 1
+  - nome: salto_relva
+    clips:
+    - {fileID: 8300000, guid: 81fc4bfef8aeac44ba811ac13051c6ba, type: 3}
+    - {fileID: 8300000, guid: f048dab09edc303498ed94fb36087326, type: 3}
+    - {fileID: 8300000, guid: df61ebb26500a254aa5525c987115593, type: 3}
+    volume: 1
+  - nome: simbolo
+    clips:
+    - {fileID: 8300000, guid: 44ccd2e8b412ac44d99bd32f76a29363, type: 3}
+    - {fileID: 8300000, guid: 0cb8c33d5867a2849abfec11b05e772f, type: 3}
+    volume: 0.2
+  - nome: teclado
+    clips:
+    - {fileID: 8300000, guid: c36b10b3edb8f0046b051861535f8c19, type: 3}
+    - {fileID: 8300000, guid: b3557fdbb4019a14baaed69f8e66b712, type: 3}
     volume: 1
