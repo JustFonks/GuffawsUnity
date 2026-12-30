@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 
 // Cornea: uma jester de cartão. Enquanto olhas para ela é só um boneco (parada e imune).
@@ -16,6 +16,7 @@ public class Cornea : Enemy
     private SpriteRenderer playerSr;
     private float watched;            // há quanto tempo estás a olhar
     private float awakeUntil;
+    private float proximoSom;
 
     // Valores iniciais quando adicionas o componente no editor
     void Reset()
@@ -73,6 +74,7 @@ public class Cornea : Enemy
         if (distance > attackRange || !SameHeight())
         {
             SetState("APROXIMAR", distance);
+            if (Time.time >= proximoSom) { Sons.Tocar("cornea_mexe"); proximoSom = Time.time + 0.3f; }
             rb.linearVelocity = new Vector2(toPlayer * chaseSpeed, rb.linearVelocity.y);
         }
         else
@@ -100,6 +102,7 @@ public class Cornea : Enemy
         sr.color = baseColor;
 
         // 2. Golpe
+        Sons.Tocar("cornea_ataque");
         float d = DirectionToPlayer();
         rb.linearVelocity = new Vector2(d * lungeDistance / lungeTime, rb.linearVelocity.y);
 

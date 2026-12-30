@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 // Sorteia os inimigos de cada sala de combate: quantos, de que tipo e onde.
@@ -49,6 +49,7 @@ public class EnemySpawner : MonoBehaviour
 
         // 2. Quantos: sorteia entre 1 e o máximo deste loop
         int max = Mathf.Max(1, Mathf.Min(startMax + loop * extraPerLoop, absoluteMax));
+        Sons.Tocar("inimigos_aparecem");
         int count = Random.Range(1, max + 1);
 
         // 3. Onde: uma faixa ao longo do chão da sala

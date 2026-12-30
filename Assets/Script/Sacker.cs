@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 
 // Inimigo de longe: mantém distância e atira bolas. Herda tudo do Enemy (vida, patrulha, direção),
@@ -71,6 +71,7 @@ public class Sacker : Enemy
         Vector3 target = player.position + Vector3.up * aimHeight;
         Vector2 velocity = ((Vector2)(target - origin)).normalized * ballSpeed;
 
+        Sons.Tocar("sacker_bola");
         Projectile.Spawn(ballSprite, sr.sharedMaterial, origin, velocity, damage, name, ballScale, ballGravity, transform.parent);
 
         // 3. Recuperação

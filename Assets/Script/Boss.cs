@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -81,6 +81,7 @@ public class Boss : Enemy
     private bool dying;
     private float nextAction;
     private float stuckTimer, lastX;
+    private float proximoPasso;
     private Move lastMove = Move.Summon;
     private Sprite standSprite;               // o sprite normal, para voltar a ele
     private readonly List<Enemy> minions = new List<Enemy>();
@@ -114,6 +115,7 @@ public class Boss : Enemy
     IEnumerator Intro()
     {
         attacking = true;   // parado durante a apresentação
+        Sons.Tocar("guffaw_riso");
         for (float t = 0f; t < introTime; t += Time.deltaTime)
         {
             barGroup.alpha = Mathf.Clamp01(t / (introTime * 0.5f));
@@ -143,6 +145,7 @@ public class Boss : Enemy
         bool close = dist <= Reach;
         SetState(close ? "PERTO" : "PERSEGUIR", dist);
         rb.linearVelocity = new Vector2(close ? 0f : toPlayer * Speed, rb.linearVelocity.y);
+        if (!close && Time.time >= proximoPasso) { Sons.Tocar("guffaw_passo"); proximoPasso = Time.time + (phase2 ? 0.38f : 0.52f); }
 
         if (walkFrames != null && walkFrames.Length > 0)
         {
@@ -238,6 +241,7 @@ public class Boss : Enemy
         rb.linearVelocity = new Vector2(d * slamLungeDistance / slamLungeTime, rb.linearVelocity.y);
         if (frames) sr.sprite = slamFrames[2];
 
+        Sons.Tocar("guffaw_golpe");
         bool parried = false;
         if (Mathf.Abs(player.position.x - transform.position.x) <= Reach * 1.1f) parried = HitPlayer();
         CameraFollows.Shake(0.25f, 0.2f);
@@ -278,6 +282,7 @@ public class Boss : Enemy
 
         float limit = d > 0f ? b.max.x - half : b.min.x + half;
 
+        Sons.Tocar("guffaw_investida");
         SetPassThrough(true);   // atravessa o jogador: se saltares, não levas dano
         bool hit = false, parried = false;
 
@@ -341,6 +346,7 @@ public class Boss : Enemy
 
         // Aterrou
         Stop();
+        Sons.Tocar("guffaw_aterra");
         CameraFollows.Shake(0.6f, 0.4f);
 
         bool parried = false;
@@ -360,6 +366,7 @@ public class Boss : Enemy
 
     IEnumerator Summon()
     {
+        Sons.Tocar("guffaw_riso");
         yield return StartCoroutine(Telegraph(summonTime, summonColor, false));
 
         Bounds b = room.bounds.bounds;
@@ -389,6 +396,7 @@ public class Boss : Enemy
     {
         attacking = true;
         phase2 = true;
+        Sons.Tocar("guffaw_riso");
         Stop();
         if (Notificacao.Instance != null) Notificacao.Instance.Mostrar(bossName + " ENFURECEU-SE", new Color(1f, 0.25f, 0.25f));
         CameraFollows.Shake(0.4f, 0.8f);
@@ -636,6 +644,7 @@ public class Boss : Enemy
     {
         if (dying) return;
         dying = true;
+        Sons.Tocar("guffaw_morte");
 
         StopAllCoroutines();
         attacking = true;                 // o Update deixa de decidir ataques

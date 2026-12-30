@@ -53,6 +53,7 @@ public class InventoryUI : MonoBehaviour
     void Open()
     {
         IsOpen = true;
+        Sons.Tocar("inventario");
         player.canMove = false;
         Time.timeScale = 0f;
         Refresh();

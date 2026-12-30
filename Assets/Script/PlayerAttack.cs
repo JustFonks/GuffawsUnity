@@ -48,6 +48,7 @@ public class PlayerAttack : MonoBehaviour
     void Attack()
     {
         anim.SetTrigger("Attack");
+        Sons.Tocar("soco");
         // Zona à frente do jogador, para o lado em que está virado
         Vector2 point = (Vector2)transform.position + new Vector2(facing * FinalRange, attackHeight);
         Debug.Log("[JOGADOR] Atacou. Zona em " + point + " com raio " + FinalRadius);
@@ -76,6 +77,7 @@ public class PlayerAttack : MonoBehaviour
             }
         }
 
+        if (acertou) Sons.Tocar("acerto");
         if (!acertou) Debug.Log("[JOGADOR] O ataque não acertou em nenhum inimigo.");
 
         // O azar do dado só conta se acertaste, e nunca te mata

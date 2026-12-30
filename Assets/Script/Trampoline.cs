@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 // Lança o jogador quando aterra em cima, e os inimigos quando passam por lá
 public class Trampoline : MonoBehaviour
@@ -15,6 +15,7 @@ public class Trampoline : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D other)
     {
+        if (other.gameObject.CompareTag("Player")) Sons.Tocar("trampolim");
         if (other.gameObject.CompareTag("Player")) Launch(other.rigidbody, force);
     }
 

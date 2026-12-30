@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 
 public class Enemy : MonoBehaviour
@@ -89,6 +89,7 @@ public class Enemy : MonoBehaviour
 
         // 2. Golpe: a direção fica bloqueada; avança lungeDistance unidades durante lungeTime
         sr.color = attackColor;
+        Sons.Tocar("mimed_ataque");
         float lungeSpeed = lungeDistance / lungeTime;
         rb.linearVelocity = new Vector2(d * lungeSpeed, rb.linearVelocity.y);
         float dx = Mathf.Abs(player.position.x - transform.position.x);

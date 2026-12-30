@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -57,6 +57,7 @@ public class Door : MonoBehaviour
         if (openSound != null && !instant)
             AudioSource.PlayClipAtPoint(openSound, transform.position);
 
+        if (!instant) Sons.Tocar("porta");
         if (sr.sprite == null)
         {
             sr.color = openColor;                // placeholder sem desenho: só muda de cor

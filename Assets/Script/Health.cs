@@ -93,6 +93,7 @@ public class Health : MonoBehaviour
         Debug.Log(name + " vida: " + current);
 
         UpdateText();
+        if (isPlayer) Sons.Tocar("dano");
         StartCoroutine(Flash());
 
         if (current <= 0) Die();
@@ -171,6 +172,7 @@ public class Health : MonoBehaviour
 
         string type = string.IsNullOrEmpty(displayName) ? name : displayName;
         bool boss = isBoss || name.ToLower().Contains("boss");
+        if (!boss) Sons.Tocar("inimigo_morre");
         RunStats.AddKill(type, boss);
 
         // Dentes de Vampiro

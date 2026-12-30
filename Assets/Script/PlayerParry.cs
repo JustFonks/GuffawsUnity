@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
 // Parry: clique direito. Se o golpe chegar dentro da janela, não levas dano.
@@ -30,6 +30,7 @@ public class PlayerParry : MonoBehaviour
             activeUntil = Time.time + window;
             nextParry = Time.time + cooldown;
             anim.SetTrigger("Parry");
+            Sons.Tocar("parry_gesto");
         }
     }
 
@@ -39,6 +40,7 @@ public class PlayerParry : MonoBehaviour
         if (Time.time > activeUntil) return false;
 
         nextParry = Time.time;   // acertaste no tempo: podes fazer outro parry logo
+        Sons.Tocar("parry");
         if (Notificacao.Instance != null) Notificacao.Instance.Mostrar("PARRY!", Color.cyan);
         return true;
     }

@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using TMPro;
 
 public enum RoomType { Start, Puzzle, Combat, Boss }
@@ -29,6 +29,7 @@ public class RoomInfo : MonoBehaviour
         }
 
         // Salas de combate: o jogo sorteia os inimigos (tem de ser antes de ScaleEnemies, para os loops os reforçarem)
+        Sons.relva = type == RoomType.Start;
         if (type == RoomType.Combat && EnemySpawner.Instance != null)
             EnemySpawner.Instance.Spawn(this, loop);
 
