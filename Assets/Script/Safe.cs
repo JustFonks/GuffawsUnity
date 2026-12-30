@@ -35,6 +35,9 @@ public class Safe : MonoBehaviour
             input.contentType = TMP_InputField.ContentType.IntegerNumber;
             if (room != null) input.characterLimit = room.codeLength;
             input.text = "";
+
+            input.onValueChanged.RemoveListener(SomTecla);
+            input.onValueChanged.AddListener(SomTecla);
         }
 
         if (feedback != null)
@@ -42,6 +45,10 @@ public class Safe : MonoBehaviour
             feedback.color = Color.white;
             feedback.text = "Introduz o Código";
         }
+    }
+    static void SomTecla(string texto)
+    {
+        if (texto != "") Sons.Tocar("teclado");
     }
 
     void ApplyStyle()
@@ -81,6 +88,8 @@ public class Safe : MonoBehaviour
         }
         else
         {
+            Sons.Tocar("puzzle_errado");
+
             if (feedback != null)
             {
                 feedback.color = new Color(1f, 0.35f, 0.35f);

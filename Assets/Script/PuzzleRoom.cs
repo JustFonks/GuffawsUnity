@@ -31,6 +31,8 @@ public class PuzzleRoom : MonoBehaviour
         if (IsSolved) return;
         IsSolved = true;
 
+        Sons.Tocar("puzzle_certo");
+
         if (exitDoor == null)
         {
             RoomInfo info = GetComponentInParent<RoomInfo>();

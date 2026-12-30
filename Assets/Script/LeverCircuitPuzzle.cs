@@ -110,6 +110,8 @@ public class LeverCircuitPuzzle : MonoBehaviour
     {
         if (IsSolved || resetting || lv == null) return;
 
+        Sons.Tocar("alavanca");
+
         int expected = order[stepIndex];
         if (lv.leverIndex == expected)
         {
@@ -138,6 +140,8 @@ public class LeverCircuitPuzzle : MonoBehaviour
         resetting = true;
         pulled.SetStateAnimated(true);
         if (pulled.prompt != null) pulled.prompt.SetActive(false);
+
+        Sons.Tocar("puzzle_errado");
 
         CameraFollows.Shake(0.16f, 0.25f);
         if (Notificacao.Instance != null)

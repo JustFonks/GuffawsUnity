@@ -21,6 +21,10 @@ public class Tutorial : MonoBehaviour
         Parar(boneco);
         Parar(sacker);
         boneco.GetComponent<Health>().dropPrefab = null;
+
+        Health vidaSacker = sacker.GetComponent<Health>();
+        vidaSacker.ScaleMaxHealth(1000f);    // os socos nunca chegam para o matar
+        if (vidaSacker.healthBar != null) vidaSacker.healthBar.gameObject.SetActive(false);
     }
 
     // Sem o script Enemy/Sacker ligado não anda nem ataca

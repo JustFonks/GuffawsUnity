@@ -211,6 +211,8 @@ public class LogicOrderPuzzle : MonoBehaviour
     {
         if (IsSolved || p == null) return;
 
+        Sons.Tocar("simbolo");
+
         int next = (p.CurrentSymbol + 1) % symbols.Length;
         p.SetSymbol(next, true);
         CheckState();
@@ -254,6 +256,8 @@ public class LogicOrderPuzzle : MonoBehaviour
 
     IEnumerator WrongFlash()
     {
+        Sons.Tocar("puzzle_errado");
+
         CameraFollows.Shake(0.08f, 0.14f);
         if (Notificacao.Instance != null)
             Notificacao.Instance.Mostrar("A ORDEM AINDA NÃO ESTÁ CERTA", new Color(1f, 0.5f, 0.4f));
